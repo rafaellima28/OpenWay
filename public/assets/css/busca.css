@@ -1,8 +1,14 @@
-/* OpenWay - tela de busca de locais */
+/* OpenWay - resultados da busca de locais */
 
 .busca-topo {
     display: grid;
-    gap: 14px;
+    gap: 8px;
+}
+
+.busca-label {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--azul-escuro);
 }
 
 .ini .busca-form {
@@ -12,7 +18,52 @@
 .busca-resumo {
     margin: 0;
     color: var(--azul-texto);
+    font-size: 0.92rem;
     font-weight: 600;
+}
+
+/* Filtros (Todos, Blocos, Salas) */
+.busca-filtros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.busca-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 48px;
+    padding: 0 18px;
+    border: 2px solid var(--azul-borda);
+    border-radius: 999px;
+    background: #fff;
+    color: var(--azul-escuro);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.busca-chip:hover {
+    border-color: var(--azul);
+}
+
+.busca-chip--ativo {
+    background: var(--azul);
+    border-color: var(--azul);
+    color: #fff;
+}
+
+.busca-chip svg {
+    width: 18px;
+    height: 18px;
+}
+
+/* Grade: lista de locais + coluna lateral */
+.busca-grade {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: 20px;
+    align-items: start;
 }
 
 .busca-lista {
@@ -20,17 +71,36 @@
     margin: 0;
     padding: 0;
     display: grid;
-    gap: 12px;
+    gap: 16px;
+    min-width: 0;
 }
 
+.busca-lateral {
+    display: grid;
+    gap: 20px;
+    min-width: 0;
+}
+
+.ini-mapa-previa.busca-planta {
+    min-height: 120px;
+}
+
+/* Cartão de um local */
 .busca-item {
-    display: flex;
-    align-items: flex-start;
+    display: grid;
     gap: 14px;
-    padding: 16px;
+    padding: 20px;
     background: #fff;
-    border: 2px solid var(--azul-borda);
+    border: 1px solid var(--azul-borda);
     border-radius: var(--raio);
+    box-shadow: 0 6px 20px rgba(10, 42, 94, 0.06);
+}
+
+.busca-item-topo {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 16px;
 }
 
 .busca-icone {
@@ -50,16 +120,183 @@
 }
 
 .busca-texto {
+    flex: 1 1 200px;
     min-width: 0;
+}
+
+.busca-nome {
+    margin: 0;
+    font-size: 1.05rem;
 }
 
 .busca-meta {
     margin: 2px 0 0;
     color: var(--azul-texto);
-    font-size: 0.92rem;
+    font-size: 0.88rem;
     font-weight: 600;
 }
 
+.busca-botoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.busca-botoes--centro {
+    justify-content: center;
+}
+
 .busca-descricao {
-    margin: 6px 0 0;
+    margin: 0;
+}
+
+/* Recursos do local */
+.busca-sub {
+    margin: 0;
+    font-size: 0.95rem;
+    font-weight: 800;
+}
+
+.busca-recursos {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 4px;
+}
+
+.busca-recurso {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px 16px;
+    min-height: 48px;
+    padding: 4px 0;
+}
+
+.busca-recurso-nome {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 600;
+}
+
+.busca-recurso-nome svg {
+    flex: none;
+    width: 22px;
+    height: 22px;
+    color: var(--azul);
+}
+
+.busca-recurso-status {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 12px;
+}
+
+.busca-recurso-data {
+    color: var(--azul-texto);
+    font-size: 0.85rem;
+}
+
+.busca-sem-recursos {
+    margin: 0;
+    color: var(--azul-texto);
+}
+
+/* Selos de estado (se trajetos.css já existir, repetir não faz mal) */
+.selo {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px 4px 8px;
+    border: 2px solid;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.selo svg {
+    flex: none;
+    width: 16px;
+    height: 16px;
+}
+
+.selo--livre {
+    background: #e3f6e8;
+    border-color: #2e8b57;
+    color: #0d4a22;
+}
+
+.selo--atencao {
+    background: #fff4cc;
+    border-color: #e0b400;
+    color: #4a3800;
+}
+
+.selo--interditado {
+    background: #fde8e6;
+    border-color: var(--erro);
+    color: #5c1410;
+}
+
+.selo--antiga {
+    background: #eef1f6;
+    border-color: #9aa8bd;
+    color: #33415a;
+}
+
+/* Nenhum resultado */
+.busca-vazio {
+    justify-items: center;
+    padding: 48px 20px;
+    text-align: center;
+}
+
+.busca-vazio-icone {
+    width: 56px;
+    height: 56px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--azul-claro);
+    color: var(--azul-escuro);
+}
+
+.busca-vazio-icone svg {
+    width: 28px;
+    height: 28px;
+}
+
+.busca-vazio h2 {
+    font-size: 1.35rem;
+}
+
+.busca-vazio p {
+    margin: 0;
+    color: var(--azul-texto);
+}
+
+/* Responsivo */
+@media (max-width: 1000px) {
+    .busca-grade {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .busca-item {
+        padding: 16px;
+    }
+
+    .busca-botoes {
+        width: 100%;
+    }
+
+    .busca-botoes .ini-btn {
+        flex: 1 1 140px;
+    }
 }

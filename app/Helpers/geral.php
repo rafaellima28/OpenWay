@@ -32,3 +32,18 @@ function url(string $pagina, array $parametros = []): string
 {
     return BASE_URL . '/index.php?' . http_build_query(['pagina' => $pagina] + $parametros);
 }
+
+/**
+ * Data banco (YYYY-MM-DD)  em  DD/MM/YYYY. Devolve '' se vier vazia ou inválida
+ */
+
+function dataBancoParaTela(?string $bancoData):string
+
+{
+    if(($bancoData === null) || ($bancoData === '')){
+        return '';
+    }
+
+    $time= strtotime($bancoData);
+    return $time === false ? '' : date('d/m/Y', $time);
+}

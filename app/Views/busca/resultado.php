@@ -1,17 +1,30 @@
-<?php $total = count($resultados); ?>
+<?php
+$total = count($resultados);
+$mostrarFiltros = $q !== '' && !$erro && ($total > 0 || $tipo !== '');
+$iconePorTipo = ['bloco' => 'predio', 'sala' => 'entrada'];
+?>
 <div class="ini">
 
     <header class="busca-topo">
-        <h1 id="titulo" tabindex="-1">Buscar local</h1>
+        <h1 id="titulo" tabindex="-1">Resultados da busca</h1>
 
+        <label class="busca-label" for="busca-q">Buscar por bloco ou sala</label>
         <form class="ini-busca busca-form" data-recentes role="search" action="<?= BASE_URL ?>/index.php" method="get">
             <input type="hidden" name="pagina" value="buscar">
             <?= icone('busca') ?>
-            <label class="sr-only" for="busca-q">Buscar bloco ou sala</label>
             <input id="busca-q" name="q" type="search" maxlength="60" autocomplete="off"
                    placeholder="Buscar bloco ou sala" value="<?= e($q) ?>">
             <button class="ini-btn ini-btn--primario ini-busca-btn" type="submit">Buscar</button>
         </form>
+
+<?php if ($q !== '' && !$erro): ?>
+        <p class="busca-resumo" role="status">
+            <?= $total ?> <?= $total === 1 ? 'local encontrado' : 'locais encontrados' ?> para “<?= e($q) ?>”<?= $tipo !== '' ? ' · ' . e($tiposFiltro[$tipo]) : '' ?>
+<?php if ($total >= 30): ?>
+            · Mostrando os 30 primeiros. Digite mais letras para refinar.
+<?php endif; ?>
+        </p>
+<?php endif; ?>
     </header>
 
 <?php if ($q === ''): ?>
@@ -23,46 +36,130 @@
         <span><strong>Não foi possível buscar agora.</strong> Tente novamente em instantes.</span>
     </p>
 
-<?php elseif ($total === 0): ?>
-    <section class="ini-cartao" aria-labelledby="h-vazio">
-        <h2 id="h-vazio">Nenhum local encontrado</h2>
-        <p class="busca-resumo" role="status">Não encontramos nada para “<?= e($q) ?>”. Confira a escrita ou busque só pelo nome do bloco.</p>
-        <a class="ini-btn ini-btn--contorno" href="<?= e(URL_INICIO) ?>">Voltar ao início</a>
-    </section>
-
 <?php else: ?>
-    <p class="busca-resumo" role="status">
-        <?= $total ?> <?= $total === 1 ? 'local encontrado' : 'locais encontrados' ?> para “<?= e($q) ?>”.
-<?php if ($total >= 30): ?>
-        Mostrando os 30 primeiros. Digite mais letras para refinar a busca.
-<?php endif; ?>
-    </p>
 
-    <ul class="busca-lista">
+<?php if ($mostrarFiltros): ?>
+    <nav class="busca-filtros" aria-label="Filtrar por tipo de local">
+<?php foreach (['' => 'Todos'] + $tiposFiltro as $valor => $rotulo): ?>
+<?php $ativo = $tipo === (string) $valor; ?>
+        <a class="busca-chip<?= $ativo ? ' busca-chip--ativo' : '' ?>"
+           href="<?= e(url('buscar', $valor === '' ? ['q' => $q] : ['q' => $q, 'tipo' => $valor])) ?>"<?= $ativo ? ' aria-current="true"' : '' ?>>
+<?php if ($ativo): ?>
+            <?= icone('check') ?>
+<?php endif; ?>
+            <span><?= e($rotulo) ?></span>
+        </a>
+<?php endforeach; ?>
+    </nav>
+<?php endif; ?>
+
+<?php if ($total > 0): ?>
+    <div class="busca-grade">
+
+        <ul class="busca-lista">
 <?php foreach ($resultados as $local): ?>
 <?php
-        $meta = array_filter([
-            $local['tipo'] ?? '',
-            !empty($local['bloco']) ? 'Bloco: ' . $local['bloco'] : '',
-            !empty($local['andar']) ? 'Andar: ' . $local['andar'] : '',
-        ]);
+            $meta = array_filter([
+                $local['tipo'] ?? '',
+                !empty($local['bloco']) ? 'Bloco: ' . $local['bloco'] : '',
+                !empty($local['andar']) ? 'Andar: ' . $local['andar'] : '',
+            ]);
+            $iconeLocal = $iconePorTipo[strtolower((string) $local['tipo'])] ?? 'pin';
+            $listaRecursos = $recursos[(int) $local['id']] ?? [];
 ?>
-        <li class="busca-item">
-            <span class="busca-icone"><?= icone('pin') ?></span>
-            <div class="busca-texto">
-                <!-- TODO: quando a ficha do local (tela 4) existir, transformar o nome em link:
-                     url('local', ['id' => $local['id']]) -->
-                <h2 class="busca-nome"><?= e($local['nome']) ?></h2>
+            <li class="busca-item">
+                <div class="busca-item-topo">
+                    <span class="busca-icone"><?= icone($iconeLocal) ?></span>
+
+                    <div class="busca-texto">
+                        <h2 class="busca-nome"><?= e($local['nome']) ?></h2>
 <?php if ($meta): ?>
-                <p class="busca-meta"><?= e(implode(' · ', $meta)) ?></p>
+                        <p class="busca-meta"><?= e(implode(' · ', $meta)) ?></p>
 <?php endif; ?>
+                    </div>
+
+                    <div class="busca-botoes">
+                        <a class="ini-btn ini-btn--primario" href="<?= e(url('local', ['id' => $local['id']])) ?>">
+                            Ver ficha do local<span class="sr-only"> de <?= e($local['nome']) ?></span>
+                        </a>
+                        <a class="ini-btn ini-btn--contorno" href="<?= e(url('mapa', ['local' => $local['id']])) ?>">
+                            Ver no mapa<span class="sr-only"> de <?= e($local['nome']) ?></span>
+                        </a>
+                    </div>
+                </div>
+
 <?php if (!empty($local['descricao'])): ?>
                 <p class="busca-descricao"><?= e($local['descricao']) ?></p>
 <?php endif; ?>
-            </div>
-        </li>
+
+<?php if ($recursosOk): ?>
+<?php if ($listaRecursos): ?>
+                <h3 class="busca-sub">Recursos de acessibilidade neste local</h3>
+                <ul class="busca-recursos">
+<?php foreach ($listaRecursos as $recurso): ?>
+<?php
+                    $st = $statusRecurso[$recurso['status_oficial']] ?? $statusRecurso['nao_verificado'];
+                    $iconeRecurso = $categorias[$recurso['categoria']]['icone'] ?? 'pin';
+                    $data = dataBr($recurso['verificado_em'] ?? null);
+?>
+                    <li class="busca-recurso">
+                        <span class="busca-recurso-nome">
+                            <?= icone($iconeRecurso) ?>
+                            <?= e($recurso['nome']) ?>
+                        </span>
+                        <span class="busca-recurso-status">
+                            <span class="selo selo--<?= e($st[2]) ?>">
+                                <?= icone($st[1]) ?>
+                                <?= e($st[0]) ?>
+                            </span>
+<?php if ($data !== ''): ?>
+                            <span class="busca-recurso-data">verificado em <?= e($data) ?></span>
+<?php endif; ?>
+                        </span>
+                    </li>
 <?php endforeach; ?>
-    </ul>
+                </ul>
+<?php else: ?>
+                <p class="busca-sem-recursos">Nenhum recurso de acessibilidade cadastrado neste local ainda.</p>
+<?php endif; ?>
+<?php endif; ?>
+            </li>
+<?php endforeach; ?>
+        </ul>
+
+        <aside class="busca-lateral" aria-label="Informações do campus">
+            <section class="ini-cartao" aria-labelledby="h-planta">
+                <h2 id="h-planta">Planta do campus</h2>
+                <div class="ini-mapa-previa busca-planta">
+                    <div>
+                        <?= icone('mapa') ?>
+                        <p><strong>Planta do campus em preparação</strong></p>
+                    </div>
+                </div>
+                <a class="ini-btn ini-btn--contorno" href="<?= e(URL_MAPA) ?>">Ver tudo no mapa</a>
+            </section>
+
+            <section class="ini-cartao ini-contribua" aria-labelledby="h-contribua">
+                <h2 id="h-contribua">Ajude a manter o guia atualizado</h2>
+                <p>Encontrou um elevador parado ou uma rampa interditada? Avise para a equipe do campus.</p>
+                <a class="ini-btn ini-btn--claro" href="<?= e(url('reportar')) ?>">Avisar um problema</a>
+            </section>
+        </aside>
+
+    </div>
+
+<?php else: ?>
+    <section class="ini-cartao busca-vazio" aria-labelledby="h-vazio">
+        <span class="busca-vazio-icone"><?= icone('busca') ?></span>
+        <h2 id="h-vazio">Nenhum local encontrado para “<?= e($q) ?>”</h2>
+        <p>Confira se o nome do bloco ou da sala está certo, ou tente buscar só pelo bloco.</p>
+        <div class="busca-botoes busca-botoes--centro">
+            <a class="ini-btn ini-btn--primario" href="<?= e(URL_MAPA) ?>">Ver tudo no mapa</a>
+            <a class="ini-btn ini-btn--contorno" href="<?= e(URL_INICIO) ?>">Voltar ao início</a>
+        </div>
+    </section>
+<?php endif; ?>
+
 <?php endif; ?>
 
 </div>

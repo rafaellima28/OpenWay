@@ -13,6 +13,7 @@ return [
     'trajetos'          => ['PaginaController', 'trajetos'],
     'ajuda'             => ['PaginaController', 'ajuda'],
     'reportar'          => ['PaginaController', 'reportar'],
+    'local'             => ['PaginaController', 'local'],
 
     // Tela antiga (será adaptada para "Avisar um problema")
     'feedback/cadastro' => ['FeedbackController', 'cadastro'],

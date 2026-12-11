@@ -43,4 +43,11 @@ class PaginaController
         require BASE_PATH . '/app/Views/pagina/em_breve.php';
         require BASE_PATH . '/app/Views/layouts/footer.php';
     }
+
+
+        public function local(): void
+    {
+        $this->emBreve('Ficha do local', 'inicio', 'Aqui ficará a ficha completa do local, com os recursos de acessibilidade e as medidas.');
+    }
 }
+
