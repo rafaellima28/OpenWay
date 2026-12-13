@@ -1,0 +1,118 @@
+/* OpenWay - tela de Login (o que é só dela; o resto está em auth.css) */
+
+:where(.cartao--login) .cartao__subtitulo {
+    padding-bottom: calc(25 * var(--u));
+    border-bottom: 1px solid #d3e0f4;
+}
+
+:where(.cartao--login) .form {
+    margin-top: calc(36 * var(--u));
+}
+
+:where(.cartao--login) .campo {
+    height: calc(65 * var(--u));
+    margin-bottom: calc(17 * var(--u));
+}
+
+/* Lembrar acesso / esqueci a senha */
+:where(.cartao--login) .form__opcoes {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: calc(24 * var(--u));
+    margin-top: calc(24 * var(--u));
+}
+
+:where(.cartao--login) .lembrar {
+    display: inline-flex;
+    align-items: center;
+    gap: calc(14 * var(--u));
+    font-size: calc(18 * var(--u));
+    color: #28539d;
+    cursor: pointer;
+}
+
+:where(.cartao--login) .lembrar__caixa {
+    appearance: none;
+    -webkit-appearance: none;
+    flex: none;
+    width: calc(22 * var(--u));
+    height: calc(22 * var(--u));
+    margin: 0;
+    background: #fff;
+    border: 1px solid #90aad4;
+    border-radius: calc(4 * var(--u));
+    cursor: pointer;
+}
+
+:where(.cartao--login) .lembrar__caixa:checked {
+    background: #086ee5 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 80% no-repeat;
+    border-color: #086ee5;
+}
+
+/* Botão Entrar */
+:where(.cartao--login) .botao {
+    margin-top: calc(32 * var(--u));
+}
+
+:where(.cartao--login) .botao img {
+    width: calc(29 * var(--u));
+    height: calc(28 * var(--u));
+}
+
+/* Ou acesse com */
+:where(.cartao--login) .separador {
+    display: flex;
+    align-items: center;
+    gap: calc(16 * var(--u));
+    margin-top: calc(23 * var(--u));
+    font-size: calc(17 * var(--u));
+    line-height: 1;
+    color: #2c559d;
+}
+
+:where(.cartao--login) .separador::before,
+:where(.cartao--login) .separador::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: #d3e0f4;
+}
+
+:where(.cartao--login) .sociais {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: calc(13.5 * var(--u));
+    margin-top: calc(20.5 * var(--u));
+}
+
+:where(.cartao--login) .social {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: calc(10 * var(--u));
+    height: calc(54.5 * var(--u));
+    font-family: inherit;
+    font-size: calc(18.5 * var(--u));
+    font-weight: 600;
+    color: #28539d;
+    background: #ffffff;
+    border: 1px solid #c7d7f2;
+    border-radius: calc(10 * var(--u));
+    cursor: pointer;
+    transition: border-color 0.15s, background-color 0.15s;
+}
+
+:where(.cartao--login) .social img {
+    width: calc(24 * var(--u));
+    height: calc(24 * var(--u));
+}
+
+:where(.cartao--login) .social:hover {
+    background: #f4f9ff;
+    border-color: #9fbbe8;
+}
+
+:where(.cartao--login) .cartao__troca {
+    margin-top: calc(23 * var(--u));
+}

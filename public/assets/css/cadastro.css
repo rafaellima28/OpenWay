@@ -1,0 +1,395 @@
+/* OpenWay - tela de Cadastro em 3 passos (o que é só dela; o resto está em auth.css) */
+
+.cartao:where(.cartao--cadastro) {
+    padding-top: calc(45 * var(--u));
+}
+
+:where(.cartao--cadastro) .cartao__subtitulo {
+    margin-top: calc(8 * var(--u));
+}
+
+/* ---------- Indicador de passos ---------- */
+:where(.cartao--cadastro) .passos {
+    display: flex;
+    gap: calc(10 * var(--u));
+    margin: calc(28.5 * var(--u)) 0 0;
+    padding: 0 0 calc(29.5 * var(--u));
+    list-style: none;
+    border-bottom: 1px solid #d3e0f4;
+}
+
+:where(.cartao--cadastro) .passo {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: calc(9 * var(--u));
+    height: calc(56 * var(--u));
+    font-size: calc(16 * var(--u));
+    color: #40577d;
+    background: #f5f8fd;
+    border: 1px solid #d3e0f4;
+    border-radius: calc(12 * var(--u));
+    white-space: nowrap;
+    transition: background-color 0.35s, border-color 0.35s, color 0.35s;
+}
+
+:where(.cartao--cadastro) .passo__numero {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: calc(24 * var(--u));
+    height: calc(24 * var(--u));
+    font-size: calc(13 * var(--u));
+    font-weight: 700;
+    color: #40577d;
+    background: #e4edfa;
+    border-radius: 50%;
+    transition: background-color 0.35s, color 0.35s;
+}
+
+/* Passo atual: azul e em destaque */
+:where(.cartao--cadastro) .passo--ativo {
+    font-weight: 700;
+    color: #074aa3;
+    background: #e8f2ff;
+    border-color: #75a8e9;
+}
+
+:where(.cartao--cadastro) .passo--ativo .passo__numero {
+    color: #ffffff;
+    background: #086ee5;
+}
+
+/* ---------- Formulário e troca de passos ---------- */
+:where(.cartao--cadastro) .form {
+    margin-top: calc(29 * var(--u));
+}
+
+/*
+ * O "palco" corta o que sai do formulário (o passo que vai embora desliza para
+ * fora). Ele é 6 px maior que o formulário em cada lado só para não cortar o
+ * brilho do foco dos campos; os painéis ficam 6 px para dentro para compensar.
+ */
+:where(.cartao--cadastro) .palco {
+    position: relative;
+    overflow: hidden;
+    height: calc(392 * var(--u));
+    margin: calc(-6 * var(--u)) calc(-6 * var(--u)) 0;
+}
+
+:where(.cartao--cadastro) .painel {
+    position: absolute;
+    top: calc(6 * var(--u));
+    left: calc(6 * var(--u));
+    right: calc(6 * var(--u));
+    height: calc(380 * var(--u));
+    opacity: 0;
+    visibility: hidden;
+    transition:
+        transform 0.5s cubic-bezier(0.65, 0, 0.35, 1),
+        opacity 0.35s ease,
+        visibility 0s linear 0.5s;
+}
+
+:where(.cartao--cadastro) .painel--atual {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition-delay: 0s;
+}
+
+/* Passos anteriores esperam à esquerda e os próximos à direita */
+:where(.cartao--cadastro) .painel--antes {
+    transform: translateX(-110%);
+}
+
+:where(.cartao--cadastro) .painel--depois {
+    transform: translateX(110%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :where(.cartao--cadastro) .painel,
+:where(.cartao--cadastro) .passo,
+:where(.cartao--cadastro) .passo__numero {
+        transition: none;
+    }
+}
+
+/* Parte de cima do painel: tem altura fixa para o botão ficar sempre no mesmo lugar */
+:where(.cartao--cadastro) .painel__corpo {
+    position: relative;
+    height: calc(252.5 * var(--u));
+}
+
+:where(.cartao--cadastro) .campo {
+    height: calc(64 * var(--u));
+    margin-bottom: calc(16 * var(--u));
+}
+
+:where(.cartao--cadastro) .campo__icone--email {
+    left: calc(25.5 * var(--u));
+    width: calc(27.6 * var(--u));
+    height: calc(21.5 * var(--u));
+}
+
+/* No design do cadastro o texto dos campos é um pouco mais escuro que no login */
+:where(.cartao--cadastro) .campo__entrada::placeholder {
+    color: #4c6a9d;
+}
+
+/* ---------- Títulos dos passos 2 e 3 ---------- */
+:where(.cartao--cadastro) .painel__titulo {
+    margin: 0;
+    font-size: calc(25 * var(--u));
+    font-weight: 700;
+    line-height: calc(30 * var(--u));
+    color: #0a285f;
+}
+
+:where(.cartao--cadastro) .painel__titulo:focus {
+    outline: none;
+}
+
+:where(.cartao--cadastro) .painel__dica {
+    margin: calc(4 * var(--u)) 0 0;
+    font-size: calc(18 * var(--u));
+    line-height: calc(22 * var(--u));
+    color: #4c6a9d;
+}
+
+:where(.cartao--cadastro) .painel__corpo--vinculo .painel__titulo {
+    padding-top: calc(4 * var(--u));
+}
+
+:where(.cartao--cadastro) .painel__corpo--deficiencia .painel__titulo {
+    padding-top: calc(1.5 * var(--u));
+}
+
+/* ---------- Opções (círculo e quadrado de marcar) ---------- */
+:where(.cartao--cadastro) .opcoes {
+    position: absolute;
+    left: 0;
+    right: 0;
+}
+
+:where(.cartao--cadastro) .opcao {
+    position: relative;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    font-size: calc(22 * var(--u));
+    color: #0a285f;
+    background: transparent;
+    border: 1px solid #c7d7f2;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
+:where(.cartao--cadastro) .opcao:hover {
+    border-color: #9fbbe8;
+}
+
+:where(.cartao--cadastro) .opcao:has(input:checked) {
+    background: #e8f2ff;
+    border-color: #75a8e9;
+}
+
+:where(.cartao--cadastro) .opcao:has(input:focus-visible) {
+    outline: 2px solid #086ee5;
+    outline-offset: 2px;
+}
+
+:where(.cartao--cadastro) .opcao__marca {
+    position: relative;
+    flex: none;
+    box-sizing: border-box;
+    border: 2px solid #086ee5;
+    background: #fff;
+}
+
+:where(.cartao--cadastro) .opcao__marca::after {
+    content: "";
+    position: absolute;
+    opacity: 0;
+    transition: opacity 0.15s;
+}
+
+:where(.cartao--cadastro) input:checked + .opcao__marca::after {
+    opacity: 1;
+}
+
+/* Lista de uma opção só (passo 2) */
+:where(.cartao--cadastro) .opcoes--lista {
+    top: calc(80 * var(--u));
+}
+
+:where(.cartao--cadastro) .opcoes--lista .opcao {
+    height: calc(64 * var(--u));
+    margin-bottom: calc(16 * var(--u));
+    padding-left: calc(21.5 * var(--u));
+    gap: calc(15 * var(--u));
+    border-radius: calc(12 * var(--u));
+}
+
+:where(.cartao--cadastro) .opcao__marca--redonda {
+    width: calc(23 * var(--u));
+    height: calc(23 * var(--u));
+    border-radius: 50%;
+}
+
+:where(.cartao--cadastro) .opcao__marca--redonda::after {
+    inset: calc(3.5 * var(--u));
+    background: #086ee5;
+    border-radius: 50%;
+}
+
+/* Grade de duas colunas (passo 3) */
+:where(.cartao--cadastro) .opcoes--grade {
+    top: calc(72 * var(--u));
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: calc(10 * var(--u)) calc(12.5 * var(--u));
+}
+
+:where(.cartao--cadastro) .opcoes--grade .opcao {
+    height: calc(44 * var(--u));
+    padding-left: calc(15.5 * var(--u));
+    gap: calc(11 * var(--u));
+    font-size: calc(20.2 * var(--u));
+    border-radius: calc(10 * var(--u));
+}
+
+:where(.cartao--cadastro) .opcao__marca--quadrada {
+    width: calc(21 * var(--u));
+    height: calc(21 * var(--u));
+    border-radius: calc(5 * var(--u));
+}
+
+:where(.cartao--cadastro) .opcao__marca--quadrada::after {
+    inset: 0;
+    background: #086ee5 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 80% no-repeat;
+    border-radius: calc(2.5 * var(--u));
+}
+
+/* ---------- Botão e links de baixo ---------- */
+:where(.cartao--cadastro) .botao {
+    gap: calc(15 * var(--u));
+    padding: 0 calc(4 * var(--u)) 0 0;
+}
+
+:where(.cartao--cadastro) .botao--final {
+    padding: 0;
+}
+
+:where(.cartao--cadastro) .botao img {
+    width: calc(17 * var(--u));
+    height: calc(13.5 * var(--u));
+}
+
+:where(.cartao--cadastro) .cartao__troca {
+    margin-top: calc(28.5 * var(--u));
+}
+
+/* Link "Voltar para ..." (é um botão com cara de link) */
+:where(.cartao--cadastro) .link--botao {
+    padding: 0;
+    font-family: inherit;
+    font-size: calc(18 * var(--u));
+    font-weight: 700;
+    line-height: calc(26 * var(--u));
+    color: #006be8;
+    background: none;
+    border: 0;
+    cursor: pointer;
+}
+
+/* ---------- Aviso de cadastro concluído ---------- */
+.cartao:where(.cartao--cadastro) {
+    position: relative;
+}
+
+/* some o título, os passos e o formulário */
+.cartao--concluido > :not(.sucesso) {
+    display: none;
+}
+
+.sucesso {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    padding: calc(47 * var(--u));
+}
+
+.sucesso__meio {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: calc(30 * var(--u));
+    text-align: center;
+}
+
+.sucesso__icone {
+    width: calc(132 * var(--u));
+    height: calc(132 * var(--u));
+    animation: sucesso-icone 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.sucesso__circulo {
+    fill: #086ee5;
+}
+
+.sucesso__check {
+    fill: none;
+    stroke: #fff;
+    stroke-width: 8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+    animation: sucesso-check 0.45s ease-out 0.45s both;
+}
+
+.sucesso__titulo {
+    max-width: calc(440 * var(--u));
+    text-wrap: balance;
+    margin: 0;
+    font-size: calc(34.8 * var(--u));
+    font-weight: 700;
+    line-height: calc(44 * var(--u));
+    color: #0a285f;
+    animation: sucesso-subir 0.5s ease-out 0.6s both;
+}
+
+
+
+.sucesso__titulo:focus {
+    outline: none;
+}
+
+.sucesso :where(.sucesso__botao) {
+    flex: none;
+}
+
+.sucesso__botao {
+    text-decoration: none;
+    animation: sucesso-subir 0.5s ease-out 0.8s both;
+}
+
+@keyframes sucesso-icone {
+    from { opacity: 0; transform: scale(0.4); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes sucesso-check {
+    from { stroke-dashoffset: 1; opacity: 0; }
+    1% { opacity: 1; }
+    to { stroke-dashoffset: 0; opacity: 1; }
+}
+
+@keyframes sucesso-subir {
+    from { opacity: 0; transform: translateY(calc(14 * var(--u))); }
+    to { opacity: 1; transform: none; }
+}

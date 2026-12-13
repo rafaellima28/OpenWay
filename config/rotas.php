@@ -14,6 +14,9 @@ return [
     'ajuda'             => ['PaginaController', 'ajuda'],
     'reportar'          => ['PaginaController', 'reportar'],
     'local'             => ['PaginaController', 'local'],
+        // Acesso
+    'login'    => ['AuthController', 'login'],
+    'cadastro' => ['AuthController', 'cadastro'],
 
     // Tela antiga (será adaptada para "Avisar um problema")
     'feedback/cadastro' => ['FeedbackController', 'cadastro'],
