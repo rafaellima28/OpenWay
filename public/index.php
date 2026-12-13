@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 /**
@@ -7,6 +8,7 @@ declare(strict_types=1);
  * Rotas disponíveis:
  *   index.php?pagina=feedback/cadastro   -> tela de avaliação da rota
  *   index.php?pagina=feedback/salvar     -> recebe o envio do formulário (POST)
+ *   index.php?pagina=cadastro            -> tela de cadastro (passo 1 de 3)
  */
 
 define('BASE_PATH', dirname(__DIR__));
@@ -35,6 +37,14 @@ session_start([
 $pagina = is_string($_GET['pagina'] ?? null) ? $_GET['pagina'] : 'feedback/cadastro';
 
 switch ($pagina) {
+    case 'login':
+        (new AuthController())->login();
+        break;
+
+    case 'cadastro':
+        (new AuthController())->cadastro();
+        break;
+
     case 'feedback/cadastro':
         (new FeedbackController())->cadastro();
         break;

@@ -1,0 +1,356 @@
+/* OpenWay - base compartilhada das telas de acesso (login e cadastro)
+ *
+ * Como o tamanho funciona: o design foi feito com 1672 x 941 px. A variável --u
+ * vale "1 px do design" e cresce/diminui junto com a janela (a tela inteira se
+ * ajusta a monitores diferentes mantendo as proporções).
+ * Exemplo: width: calc(94 * var(--u)) = 94 px no design.
+ *
+ * O que muda de uma tela para outra fica em login.css e cadastro.css.
+ */
+
+.auth {
+    --u: min(100vw / 1672, 100vh / 941);
+
+    --azul-forte: #0671e8;
+    --azul-escuro: #08275f;
+    --azul-texto: #345da7;
+    --azul-link: #006fe8;
+
+    font-family: "Nunito Sans", system-ui, sans-serif;
+    background: linear-gradient(180deg, #e5f1ff 0%, #f7fbff 100%);
+    color: var(--azul-escuro);
+    overflow-x: hidden;
+}
+
+.tela {
+    position: relative;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+.tela img {
+    display: block;
+}
+
+/* ---------- Decoração de fundo ---------- */
+.tela__arco {
+    position: absolute;
+    top: 0;
+    left: calc(635 * var(--u));
+    width: calc(268 * var(--u));
+    height: calc(941 * var(--u));
+    pointer-events: none;
+}
+
+.tela__nuvem-topo {
+    position: absolute;
+    top: calc(262 * var(--u));
+    left: calc(560 * var(--u));
+    width: calc(174 * var(--u));
+    pointer-events: none;
+}
+
+.tela__nuvens {
+    position: absolute;
+    bottom: calc(226 * var(--u));
+    left: calc(525 * var(--u));
+    width: calc(335 * var(--u));
+    pointer-events: none;
+}
+
+.tela__campus {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: calc(893 * var(--u));
+    pointer-events: none;
+}
+
+/* ---------- Lado esquerdo ---------- */
+.apresentacao {
+    position: relative;
+    z-index: 1;
+    padding: calc(53 * var(--u)) 0 0 calc(76 * var(--u));
+}
+
+.marca {
+    display: flex;
+    align-items: center;
+    gap: calc(24 * var(--u));
+}
+
+.marca__simbolo {
+    width: calc(94 * var(--u));
+    height: calc(115 * var(--u));
+    margin-left: calc(-2 * var(--u));
+}
+
+.marca > div {
+    padding-top: calc(2 * var(--u));
+}
+
+.marca__nome {
+    margin: 0;
+    font-size: calc(38 * var(--u));
+    font-weight: 700;
+    line-height: 1;
+    color: #075797;
+}
+
+.marca__local {
+    margin: calc(7 * var(--u)) 0 0;
+    font-size: calc(24 * var(--u));
+    line-height: 1;
+    color: #4874b4;
+}
+
+.destaque {
+    margin: calc(35 * var(--u)) 0 0;
+    font-family: "Nunito", "Nunito Sans", sans-serif;
+    font-weight: 800;
+    font-size: calc(72 * var(--u));
+    line-height: calc(65 * var(--u));
+    letter-spacing: -0.023em;
+    color: var(--azul-escuro);
+}
+
+.destaque__linha {
+    display: block;
+}
+
+.destaque__linha--azul {
+    color: var(--azul-forte);
+}
+
+.intro {
+    margin: calc(35 * var(--u)) 0 0;
+    font-size: calc(24 * var(--u));
+    line-height: calc(28 * var(--u));
+    color: var(--azul-escuro);
+}
+
+.intro strong {
+    font-weight: 700;
+}
+
+.pontos {
+    margin: calc(24 * var(--u)) 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.ponto {
+    display: flex;
+    align-items: center;
+    gap: calc(23 * var(--u));
+    height: calc(76 * var(--u));
+}
+
+.ponto__icone {
+    width: calc(68 * var(--u));
+    height: calc(68 * var(--u));
+    flex: none;
+    object-fit: contain;
+    background: #cae3fd;
+    border-radius: 50%;
+}
+
+.ponto__titulo {
+    margin: 0;
+    font-size: calc(20.4 * var(--u));
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--azul-escuro);
+}
+
+.ponto__texto {
+    margin: calc(2 * var(--u)) 0 0;
+    font-size: calc(16.5 * var(--u));
+    line-height: 1.2;
+    color: var(--azul-texto);
+}
+
+/* ---------- Lado direito ---------- */
+.direita {
+    position: absolute;
+    z-index: 1;
+    right: calc(82 * var(--u));
+    top: calc(50% - 333 * var(--u));
+    width: calc(673 * var(--u));
+}
+
+.cartao {
+    padding: calc(48 * var(--u)) calc(47 * var(--u)) 0 calc(46.5 * var(--u));
+    height: calc(686 * var(--u));
+    background: #fcfdff;
+    border: 1px solid #d8e4f5;
+    border-radius: calc(36 * var(--u));
+    box-shadow: 0 calc(10 * var(--u)) calc(30 * var(--u)) rgba(11, 107, 222, 0.07);
+}
+
+.cartao__titulo {
+    margin: 0;
+    text-align: center;
+    font-size: calc(34.8 * var(--u));
+    font-weight: 700;
+    line-height: calc(46 * var(--u));
+    color: #0a285f;
+}
+
+.cartao__subtitulo {
+    margin: calc(13 * var(--u)) 0 0;
+    text-align: center;
+    font-size: calc(23 * var(--u));
+    line-height: calc(30 * var(--u));
+    color: #6381b9;
+}
+
+/* Campos */
+.campo {
+    position: relative;
+}
+
+.campo__entrada {
+    width: 100%;
+    height: 100%;
+    padding: 0 calc(60 * var(--u)) 0 calc(76 * var(--u));
+    font-family: inherit;
+    font-size: calc(22 * var(--u));
+    color: var(--azul-escuro);
+    background: transparent;
+    border: 1px solid #c7d7f2;
+    border-radius: calc(12 * var(--u));
+}
+
+.campo__entrada::placeholder {
+    color: #6c87bb;
+    opacity: 1;
+}
+
+.campo__entrada:focus {
+    outline: none;
+    border-color: #086ee5;
+    box-shadow: 0 0 0 calc(3 * var(--u)) rgba(8, 110, 229, 0.18);
+}
+
+.campo__icone {
+    position: absolute;
+    top: 50%;
+    left: calc(24.5 * var(--u));
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+.campo__icone--usuario {
+    width: calc(29 * var(--u));
+    height: calc(32 * var(--u));
+}
+
+.campo__icone--senha {
+    width: calc(28 * var(--u));
+    height: calc(34 * var(--u));
+}
+
+.campo__icone--email {
+    width: calc(27 * var(--u));
+    height: calc(21 * var(--u));
+}
+
+.campo__olho {
+    position: absolute;
+    top: 50%;
+    right: calc(12.5 * var(--u));
+    transform: translateY(-50%);
+    padding: calc(8 * var(--u));
+    background: none;
+    border: 0;
+    border-radius: calc(8 * var(--u));
+    cursor: pointer;
+}
+
+.campo__olho img {
+    width: calc(32 * var(--u));
+    height: calc(28 * var(--u));
+}
+
+.campo__olho:focus-visible {
+    outline-offset: 0;
+}
+
+.link {
+    font-size: calc(18 * var(--u));
+}
+
+.link--sublinhado {
+    color: #006ff0;
+    text-decoration: underline;
+}
+
+.link--forte {
+    font-weight: 700;
+    color: #006be8;
+    text-decoration: underline;
+}
+
+/* Botão Entrar */
+.botao {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: calc(18 * var(--u));
+    width: 100%;
+    height: calc(58.5 * var(--u));
+    font-family: inherit;
+    font-size: calc(22 * var(--u));
+    font-weight: 700;
+    color: #ffffff;
+    background: #086ee5;
+    border: 0;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background-color 0.15s;
+}
+
+.botao:hover {
+    background: #065cc2;
+}
+
+.cartao__troca {
+    text-align: center;
+    font-size: calc(18.2 * var(--u));
+    line-height: calc(26 * var(--u));
+    color: #345da7;
+}
+
+.cartao__troca .link {
+    font-size: inherit;
+}
+
+/* Rodapé */
+.rodape {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: calc(11 * var(--u));
+    margin: calc(36 * var(--u)) 0 0;
+    font-size: calc(13.5 * var(--u));
+    line-height: calc(17 * var(--u));
+    text-align: center;
+    color: #345da7;
+    padding-right: calc(8 * var(--u));
+}
+
+.rodape span {
+    position: relative;
+    top: calc(1 * var(--u));
+}
+
+.rodape img {
+    width: calc(29 * var(--u));
+    height: calc(33 * var(--u));
+}
+
+/* Senha visível: o design só traz o olho cortado, então escurecemos um pouco o ícone como aviso */
+.campo__olho--ativo img {
+    opacity: 0.55;
+}
