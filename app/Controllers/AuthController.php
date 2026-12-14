@@ -25,6 +25,14 @@ class AuthController
         $csrf  = gerarCsrf();
         $passo = 1;
 
+        // Guarda para onde voltar depois de entrar ou se cadastrar (ex.: reportar/novo).
+        // Só aceita destinos da lista; sem o parâmetro, não há destino guardado.
+        if (is_string($_GET['voltar'] ?? null)) {
+            $_SESSION['voltar'] = destinoSeguro($_GET['voltar']);
+        } else {
+            unset($_SESSION['voltar']);
+        }
+
         require BASE_PATH . '/app/Views/auth/acesso.php';
     }
 }

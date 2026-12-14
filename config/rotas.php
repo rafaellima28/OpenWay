@@ -7,19 +7,25 @@ declare(strict_types=1);
  * (assim ninguém edita o mesmo trecho do index.php e não há conflito de merge).
  */
 return [
-    'inicio'            => ['InicioController', 'index'],
-    'mapa'              => ['PaginaController', 'mapa'],
-    'buscar'            => ['LocalController', 'buscar'],
-    'trajetos'          => ['PaginaController', 'trajetos'],
-    'ajuda'             => ['PaginaController', 'ajuda'],
-    'reportar'          => ['PaginaController', 'reportar'],
-    'local'             => ['PaginaController', 'local'],
-        // Acesso
-    'login'    => ['AuthController', 'login'],
-    'cadastro' => ['AuthController', 'cadastro'],
+    'inicio'             => ['InicioController', 'index'],
+    'mapa'               => ['PaginaController', 'mapa'],
+    'buscar'             => ['LocalController', 'buscar'],
+    'trajetos'           => ['PaginaController', 'trajetos'],
+    'ajuda'              => ['PaginaController', 'ajuda'],
+    'local'              => ['PaginaController', 'local'],
 
-    // Tela antiga (será adaptada para "Avisar um problema")
-    'feedback/cadastro' => ['FeedbackController', 'cadastro'],
-    'feedback/salvar'   => ['FeedbackController', 'salvar'],
+    // Avisar um problema (porta de entrada + tela 5 em desenvolvimento)
+    'reportar'           => ['ReportarController', 'index'],
+    'reportar/visitante' => ['ReportarController', 'visitante'],
+    'reportar/novo'      => ['ReportarController', 'novo'],
+
+    // Acesso
+    'login'              => ['AuthController', 'login'],
+    'cadastro'           => ['AuthController', 'cadastro'],
+
+    // Tela antiga de feedback (rota/nota/estrelas): DESATIVADA.
+    // A tabela feedbacks virou feedbacks_legado e foi substituída por ocorrencias.
+    // Os arquivos ficam como base para a tela 5 "Avisar um problema".
+    // 'feedback/cadastro' => ['FeedbackController', 'cadastro'],
+    // 'feedback/salvar'   => ['FeedbackController', 'salvar'],
 ];
-

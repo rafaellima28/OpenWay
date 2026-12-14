@@ -1,5 +1,12 @@
 <?php
 
+
+/**
+ * DESATIVADO: a tabela feedbacks virou feedbacks_legado e as rotas feedback/* saíram de config/rotas.php.
+ * Fica só como base para a tela 5 "Avisar um problema" (grava em ocorrencias via Ocorrencia::criar
+ * e validarOcorrencia). Apague este arquivo, feedback.js, feedback.css e Views/feedback quando a tela 5 existir.
+ */
+
 class FeedbackController
 {
     /** Pontos que o usuário pode marcar nas etapas 2 e 3 (chave => texto exibido). */

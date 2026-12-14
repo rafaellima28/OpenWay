@@ -1,0 +1,91 @@
+/* OpenWay - tela "Avisar um problema" (escolha: entrar, criar conta ou continuar sem conta) */
+
+.rep-cartao {
+    max-width: 560px;
+    gap: 0;
+    padding: 0;
+    overflow: hidden;
+}
+
+.rep-topo {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 24px 24px 20px;
+}
+
+.rep-topo p {
+    margin: 6px 0 0;
+    color: var(--azul-texto);
+}
+
+.rep-icone {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: #fff4cc;
+    border: 2px solid #e0b400;
+    color: #4a3800;
+}
+
+.rep-icone svg {
+    width: 26px;
+    height: 26px;
+}
+
+.rep-bloco {
+    display: grid;
+    gap: 10px;
+    padding: 20px 24px 24px;
+    border-top: 1px solid var(--azul-borda);
+}
+
+.rep-bloco p {
+    margin: 0;
+    color: var(--azul-texto);
+}
+
+.rep-bloco--visitante {
+    background: var(--azul-claro);
+}
+
+.rep-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 4px;
+}
+
+.rep-acoes .ini-btn {
+    flex: 1 1 160px;
+}
+
+.rep-bloco form {
+    margin-top: 4px;
+}
+
+/* Botão do visitante: discreto, mas com área de toque grande */
+.rep-btn-visitante {
+    width: 100%;
+    min-height: 48px;
+    background: transparent;
+    border: 2px dashed var(--azul);
+    color: var(--azul-escuro);
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.rep-btn-visitante:hover {
+    background: #fff;
+}
+
+@media (max-width: 480px) {
+    .rep-topo,
+    .rep-bloco {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+}

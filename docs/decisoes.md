@@ -9,3 +9,17 @@
 - **Foto:** opcional, JPG/PNG/WebP até 2 MB, salva em `storage/uploads/feedback/` (fora da pasta pública) com nome aleatório.
 - **Segurança:** token CSRF na sessão, PDO com prepared statements, whitelist dos pontos permitidos e validação no servidor.
 - **Pendências:** `URL_INICIO` e `URL_MAPA` em `config/config.php` ainda estão como `#` e a rota exibida (Centro → Museu de Arte) é fixa no `FeedbackController`; trocar quando as telas de início e de mapa existirem.
+
+
+
+## Banco de dados (schema de 13/12/2026)
+
+- **Um único banco, `openway`, com 11 tabelas** em `database/schema.sql`. Ele substitui a tabela `feedbacks` e o `tables_BD.sql` (banco `acessibilidade`, que nenhum código usava).
+- **Importar:** `mysql -u root < database/schema.sql` (ou phpMyAdmin > Importar). Pode ser repetido: usa `IF NOT EXISTS`, renomeia `feedbacks` para `feedbacks_legado` se ela existir e acrescenta `ocorrencias.usuario_id` se faltar.
+- **Dados de teste:** `database/seed.sql` (tudo marcado com `[TESTE]`, sem medidas nem fotos inventadas). `database/seed_limpar.sql` remove só o que é `[TESTE]`. Os dados reais virão do levantamento de campo.
+- **Primeiro administrador:** `php scripts/criar_admin.php` (senha perguntada no terminal, guardada só como hash).
+- **Desvio do documento de 3/12:** o documento dizia que não haveria cadastro de usuário comum no MVP. O grupo decidiu ter a tabela `usuarios` (login pelo e-mail) e `ocorrencias.usuario_id` opcional. Quem não tem conta continua podendo avisar um problema, sem foto e com limite de envios (regra aplicada no servidor). `deficiencia` é dado sensível (LGPD): opcional, e falta ainda uma caixa de consentimento no cadastro.
+- **Listas validadas no PHP, não no banco:** `recursos.categoria` (`config/categorias.php`), `ocorrencias.tipo_problema` (`config/problemas.php`) e `locais.tipo` (minúsculo e sem acento: `bloco`, `sala`, `area_externa`, `portaria`; a busca filtra por `bloco` e `sala`).
+- **Fotos:** o banco guarda só o nome (32 hex + extensão, no máximo 40 caracteres).
+- **Código ligado ao banco:** `Local` (busca), `Aviso` e `Ocorrencia` (tela inicial: faixa de avisos e "Atividade recente"). `Ocorrencia::criar` e `validarOcorrencia()` já estão prontos para a tela 5.
+- **Tela antiga de feedback desativada:** rotas `feedback/*` comentadas em `config/rotas.php`; os arquivos ficam como base da tela 5 e devem ser apagados depois dela.

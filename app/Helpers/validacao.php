@@ -113,3 +113,56 @@ function validarFoto(?array $arquivo): ?string
 
     return null;
 }
+
+
+/* ---------- Ocorrência (aviso de problema) ---------- */
+
+/**
+ * Valida o formulário "Avisar um problema".
+ *
+ * Regra do servidor: quem não tem conta NUNCA envia foto, mesmo que o formulário mande uma.
+ * O recurso_id precisa ser conferido no banco depois (Ocorrencia::recursoExiste).
+ *
+ * @param array<string,mixed>      $post        conteúdo de $_POST
+ * @param array<string,mixed>|null $arquivo     conteúdo de $_FILES['foto'] (ignorado para visitantes)
+ * @param array<string,mixed>      $problemas   config/problemas.php
+ * @param int|null                 $usuarioId   id do usuário logado, ou null para visitante
+ * @return array{0: array<string,mixed>, 1: array<string,string>} [dados limpos, erros por campo]
+ */
+function validarOcorrencia(array $post, ?array $arquivo, array $problemas, ?int $usuarioId): array
+{
+    $erros = [];
+
+    $recursoId = filter_var($post['recurso_id'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+    if ($recursoId === false) {
+        $erros['recurso_id'] = 'Escolha o recurso que está com problema.';
+    }
+
+    $tipo = $post['tipo_problema'] ?? null;
+    if (!is_string($tipo) || !isset($problemas[$tipo])) {
+        $erros['tipo_problema'] = 'Escolha o tipo de problema.';
+        $tipo = null;
+    }
+
+    $descricao = str_replace("\r\n", "\n", trim((string) ($post['descricao'] ?? '')));
+    if (mb_strlen($descricao) > COMENTARIO_MAX) {
+        $erros['descricao'] = 'A descrição pode ter no máximo ' . COMENTARIO_MAX . ' caracteres.';
+    }
+
+    if ($usuarioId !== null) {
+        $erroFoto = validarFoto($arquivo);
+        if ($erroFoto !== null) {
+            $erros['foto'] = $erroFoto;
+        }
+    }
+
+    $dados = [
+        'recurso_id'    => $recursoId === false ? null : $recursoId,
+        'tipo_problema' => $tipo,
+        'descricao'     => $descricao !== '' ? $descricao : null,
+        'foto'          => null,       // o controller preenche depois de guardar o arquivo (só com conta)
+        'usuario_id'    => $usuarioId,
+    ];
+
+    return [$dados, $erros];
+}

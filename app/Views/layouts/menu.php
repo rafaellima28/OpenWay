@@ -32,5 +32,12 @@ $paginaAtual = $paginaAtual ?? '';
         <span>Avisar um problema</span>
     </a>
 
+        <div class="menu-acesso">
+        <a class="ini-btn ini-btn--primario" href="<?= e(url('login')) ?>">Entrar</a>
+        <a class="ini-btn ini-btn--contorno" href="<?= e(url('cadastro')) ?>">Cadastrar</a>
+    </div>
+
     <p class="menu-rodape">Informações orientativas. Sempre confira a data de verificação.</p>
 </nav>
+
+<?php if (!podeAvisar()) { require BASE_PATH . '/app/Views/reportar/modal.php'; } ?>

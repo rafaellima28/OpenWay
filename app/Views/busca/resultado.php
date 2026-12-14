@@ -100,7 +100,7 @@ $iconePorTipo = ['bloco' => 'predio', 'sala' => 'entrada'];
 <?php
                     $st = $statusRecurso[$recurso['status_oficial']] ?? $statusRecurso['nao_verificado'];
                     $iconeRecurso = $categorias[$recurso['categoria']]['icone'] ?? 'pin';
-                    $data = dataBr($recurso['verificado_em'] ?? null);
+                    $data = dataBancoParaTela($recurso['verificado_em'] ?? null);
 ?>
                     <li class="busca-recurso">
                         <span class="busca-recurso-nome">

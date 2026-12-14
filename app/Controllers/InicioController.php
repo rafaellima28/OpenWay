@@ -13,11 +13,19 @@ class InicioController
         $hora = (int) date('G');
         $saudacao = $hora < 12 ? 'Bom dia!' : ($hora < 18 ? 'Boa tarde!' : 'Boa noite!');
 
-        // TODO: trocar pelas consultas ao banco quando as tabelas existirem.
         // Avisos: ['titulo' => '', 'texto' => '', 'nivel' => 'informativo|urgente']
-        $avisos = [];
         // Atividade: ['icone' => 'alerta', 'texto' => '', 'quando' => '']
+        // Se o banco estiver fora do ar, a tela abre normalmente, só sem esses blocos.
+        $avisos = [];
         $atividades = [];
+
+        try {
+            $pdo = conectar();
+            $avisos = Aviso::vigentes($pdo);
+            $atividades = $this->atividades($pdo);
+        } catch (Throwable $erro) {
+            registrarErro($erro);
+        }
 
         $tituloPagina = 'Início';
         $layout = 'app';
@@ -28,5 +36,27 @@ class InicioController
         require BASE_PATH . '/app/Views/layouts/header.php';
         require BASE_PATH . '/app/Views/inicio/inicio.php';
         require BASE_PATH . '/app/Views/layouts/footer.php';
+    }
+
+    /**
+     * Transforma os avisos de problema mais recentes em linhas de "Atividade recente".
+     *
+     * @return array<int,array{icone:string,texto:string,quando:string}>
+     */
+    private function atividades(PDO $pdo): array
+    {
+        $problemas = require BASE_PATH . '/config/problemas.php';
+        $linhas = [];
+
+        foreach (Ocorrencia::recentes($pdo) as $o) {
+            $tipo = $problemas[$o['tipo_problema']]['rotulo'] ?? 'Problema avisado';
+            $linhas[] = [
+                'icone'  => 'alerta',
+                'texto'  => sprintf('%s: %s (%s)', $tipo, $o['recurso_nome'], $o['local_nome']),
+                'quando' => tempoRelativo($o['created_at']),
+            ];
+        }
+
+        return $linhas;
     }
 }

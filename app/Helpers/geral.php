@@ -47,3 +47,71 @@ function dataBancoParaTela(?string $bancoData):string
     $time= strtotime($bancoData);
     return $time === false ? '' : date('d/m/Y', $time);
 }
+
+
+/* ---------- Acesso: quem é a pessoa e o que ela pode fazer ---------- */
+
+/** Telas para onde o login/cadastro pode devolver a pessoa (nunca admin/*). */
+const DESTINOS_PERMITIDOS = ['inicio', 'reportar/novo', 'buscar', 'local', 'trajetos', 'ajuda'];
+
+/** Pessoa com conta e sessão aberta. */
+function usuarioLogado(): bool
+{
+    return isset($_SESSION['usuario_id']) && is_int($_SESSION['usuario_id']);
+}
+
+/** Pessoa que escolheu "Continuar sem conta". */
+function modoVisitante(): bool
+{
+    return ($_SESSION['modo_visitante'] ?? false) === true;
+}
+
+/** Pode abrir o aviso: tem conta ou escolheu seguir como visitante. */
+function podeAvisar(): bool
+{
+    return usuarioLogado() || modoVisitante();
+}
+
+/**
+ * Aceita só destinos da lista. Qualquer outra coisa (inclusive endereço externo) vira 'inicio'.
+ */
+function destinoSeguro(?string $pagina): string
+{
+    return in_array($pagina, DESTINOS_PERMITIDOS, true) ? $pagina : 'inicio';
+}
+
+/**
+ * Endereço para onde levar a pessoa depois de entrar ou se cadastrar.
+ * Use no AuthController quando o login real existir. Consome o destino guardado.
+ */
+function urlDepoisDoAcesso(): string
+{
+    $destino = destinoSeguro(is_string($_SESSION['voltar'] ?? null) ? $_SESSION['voltar'] : null);
+    unset($_SESSION['voltar']);
+
+    return url($destino);
+}
+
+/* ---------- Banco: apoio às telas ---------- */
+
+/**
+ * Data/hora do banco em texto curto: "agora", "há 5 min", "há 3 h", "ontem", "há 4 dias" ou DD/MM/YYYY.
+ */
+function tempoRelativo(?string $dataHora, ?int $agora = null): string
+{
+    $momento = ($dataHora === null || $dataHora === '') ? false : strtotime($dataHora);
+    if ($momento === false) {
+        return '';
+    }
+
+    $segundos = ($agora ?? time()) - $momento;
+
+    return match (true) {
+        $segundos < 60         => 'agora',
+        $segundos < 3600       => 'há ' . intdiv($segundos, 60) . ' min',
+        $segundos < 86400      => 'há ' . intdiv($segundos, 3600) . ' h',
+        $segundos < 2 * 86400  => 'ontem',
+        $segundos < 30 * 86400 => 'há ' . intdiv($segundos, 86400) . ' dias',
+        default                => date('d/m/Y', $momento),
+    };
+}
