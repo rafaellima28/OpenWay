@@ -13,13 +13,13 @@
 
     <div class="opcoes opcoes--lista" role="radiogroup" aria-labelledby="titulo-vinculo">
         <label class="opcao">
-            <input class="sr-only" type="radio" name="vinculo" value="sim" required>
+            <input class="sr-only" type="radio" name="vinculo" value="sim" required<?= ($antigo['vinculo'] ?? '') === 'sim' ? ' checked' : '' ?>>
             <span class="opcao__marca opcao__marca--redonda" aria-hidden="true"></span>
             <span class="opcao__texto">Sim, tenho vínculo com o IFPE</span>
         </label>
 
         <label class="opcao">
-            <input class="sr-only" type="radio" name="vinculo" value="nao" required>
+            <input class="sr-only" type="radio" name="vinculo" value="nao" required<?= ($antigo['vinculo'] ?? '') === 'nao' ? ' checked' : '' ?>>
             <span class="opcao__marca opcao__marca--redonda" aria-hidden="true"></span>
             <span class="opcao__texto">Não, sou do público geral</span>
         </label>

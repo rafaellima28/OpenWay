@@ -19,7 +19,7 @@ $tiposDeDeficiencia = [
     <div class="opcoes opcoes--grade" role="group" aria-labelledby="titulo-deficiencia">
         <?php foreach ($tiposDeDeficiencia as $valor => $rotulo): ?>
             <label class="opcao">
-                <input class="sr-only" type="checkbox" name="deficiencia[]" value="<?= e($valor) ?>">
+                <input class="sr-only" type="checkbox" name="deficiencia[]" value="<?= e($valor) ?>"<?= in_array($valor, (array) ($antigo['deficiencia'] ?? []), true) ? ' checked' : '' ?>>
                 <span class="opcao__marca opcao__marca--quadrada" aria-hidden="true"></span>
                 <span class="opcao__texto"><?= e($rotulo) ?></span>
             </label>

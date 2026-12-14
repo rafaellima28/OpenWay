@@ -1,4 +1,7 @@
-<?php $layoutApp = ($layout ?? '') === 'app'; ?>
+<?php
+$layoutApp = ($layout ?? '') === 'app';
+$comAcesso = $layoutApp && !usuarioLogado(); // mesma regra de layouts/menu.php
+?>
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -14,6 +17,17 @@
 <?php if ($layoutApp): ?>
     <link rel="stylesheet" href="<?= BASE_URL ?>/assets/css/menu.css">
 <?php endif; ?>
+
+<?php if ($comAcesso): ?>
+    <!-- Janela de login e cadastro -->
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@800&amp;family=Nunito+Sans:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="<?= BASE_URL ?>/assets/css/auth.css">
+    <link rel="stylesheet" href="<?= BASE_URL ?>/assets/css/login.css">
+    <link rel="stylesheet" href="<?= BASE_URL ?>/assets/css/cadastro.css">
+    <link rel="stylesheet" href="<?= BASE_URL ?>/assets/css/acesso-modal.css">
+<?php endif; ?>
+
+
 <?php foreach (($css ?? []) as $arquivoCss): ?>
     <link rel="stylesheet" href="<?= BASE_URL ?>/assets/css/<?= e($arquivoCss) ?>">
 <?php endforeach; ?>

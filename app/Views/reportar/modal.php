@@ -3,6 +3,7 @@
  * Janela "Avisar um problema" (modal). Incluída no fim de layouts/menu.php,
  * por isso aparece em qualquer tela com menu, em cima da própria página.
  * Só é desenhada para quem ainda não pode avisar (sem conta e sem ter escolhido "sem conta").
+ * É desenhada para qualquer pessoa sem conta, e abre a cada clique em "Avisar um problema".
  */
 $repCsrf        = gerarCsrf();
 $repUrlEntrar   = url('login', ['voltar' => 'reportar/novo']);

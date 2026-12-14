@@ -92,6 +92,18 @@ function urlDepoisDoAcesso(): string
     return url($destino);
 }
 
+/** A requisição é um POST? */
+function metodoPost(): bool
+{
+    return ($_SERVER['REQUEST_METHOD'] ?? '') === 'POST';
+}
+
+/** O navegador pediu JSON (é o fetch do modal de login e cadastro)? */
+function querJson(): bool
+{
+    return str_contains((string) ($_SERVER['HTTP_ACCEPT'] ?? ''), 'application/json');
+}
+
 /* ---------- Banco: apoio às telas ---------- */
 
 /**

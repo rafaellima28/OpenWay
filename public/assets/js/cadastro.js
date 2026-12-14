@@ -102,10 +102,17 @@
     const sucesso = document.getElementById('cadastro-sucesso');
 
     function concluir() {
+            const botaoContinuar = document.getElementById('cadastro-continuar');
+
+    // A conta já foi criada e a pessoa já está logada. O botão "Continuar" leva para onde ela queria ir.
+    // Não redireciona sozinho, para quem usa leitor de tela ou precisa de mais tempo.
+    function concluir(destino) {
+        botaoContinuar.href = destino;
         cartao.classList.add('cartao--concluido');
         cartao.setAttribute('aria-labelledby', 'titulo-sucesso');
         sucesso.hidden = false;
         document.getElementById('titulo-sucesso').focus({ preventScroll: true });
+    }
     }
 
     // Deixa o cadastro zerado, no passo 1, para a próxima vez
@@ -113,6 +120,8 @@
         cartao.classList.remove('cartao--concluido');
         cartao.setAttribute('aria-labelledby', 'titulo-cadastro');
         sucesso.hidden = true;
+
+                window.OpenWayAcesso.mostrarErro(cartao, '');
 
         form.reset();
         form.querySelectorAll('.campo__olho--ativo').forEach(function (olho) {
@@ -142,27 +151,53 @@
         }
     });
 
-    form.addEventListener('submit', function (evento) {
+        let enviando = false;
+
+    form.addEventListener('submit', async function (evento) {
+        evento.preventDefault();
+
         // Enter dentro de um campo: nos passos 1 e 2 isso significa "Continuar"
         if (atual < total) {
-            evento.preventDefault();
             avancar();
+            return;
+        }
+
+        if (enviando) {
             return;
         }
 
         // Finalizar: confere todos os passos antes de enviar
         for (let i = 0; i < total; i++) {
             if (!validar(paineis[i])) {
-                evento.preventDefault();
                 mostrar(i + 1, false);
                 validar(paineis[i]);
                 return;
             }
         }
-        // TODO: falta o PHP receber e salvar o cadastro. Quando existir, envie os dados aqui
-        // (com fetch) e chame concluir() somente depois que o servidor confirmar.
-        evento.preventDefault();
-        concluir();
+
+        const botao = form.querySelector('button[type="submit"]');
+
+        enviando = true;
+        botao.disabled = true;
+        window.OpenWayAcesso.mostrarErro(cartao, '');
+
+        const resultado = await window.OpenWayAcesso.enviar(form);
+
+        enviando = false;
+        botao.disabled = false;
+
+        if (resultado && resultado.dados.ok) {
+            form.elements.senha.value = ''; // a senha não precisa mais ficar no formulário
+            concluir(resultado.dados.redirect);
+            return;
+        }
+
+        // Recusado: mostra o primeiro erro e volta para o passo onde está o problema
+        const dados = resultado ? resultado.dados : {};
+                const mensagem = dados.mensagem || Object.values(dados.erros || {})[0] || window.OpenWayAcesso.mensagemDeFalha;
+
+        window.OpenWayAcesso.mostrarErro(cartao, mensagem);
+        mostrar(dados.passo || 1, true);
     });
 
     mostrar(atual, false);

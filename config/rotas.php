@@ -22,6 +22,7 @@ return [
     // Acesso
     'login'              => ['AuthController', 'login'],
     'cadastro'           => ['AuthController', 'cadastro'],
+    'sair'               => ['AuthController', 'sair'],
 
     // Tela antiga de feedback (rota/nota/estrelas): DESATIVADA.
     // A tabela feedbacks virou feedbacks_legado e foi substituída por ocorrencias.

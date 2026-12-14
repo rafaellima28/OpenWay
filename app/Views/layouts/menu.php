@@ -32,12 +32,27 @@ $paginaAtual = $paginaAtual ?? '';
         <span>Avisar um problema</span>
     </a>
 
-        <div class="menu-acesso">
+        <?php if (usuarioLogado()): ?>
+    <div class="menu-conta">
+        <p class="menu-conta__nome">Olá, <strong><?= e((string) ($_SESSION['usuario_nome'] ?? '')) ?></strong></p>
+        <form method="post" action="<?= e(url('sair')) ?>">
+            <input type="hidden" name="csrf" value="<?= e(gerarCsrf()) ?>">
+            <button class="ini-btn ini-btn--contorno" type="submit">Sair</button>
+        </form>
+    </div>
+<?php else: ?>
+    <div class="menu-acesso">
         <a class="ini-btn ini-btn--primario" href="<?= e(url('login')) ?>">Entrar</a>
         <a class="ini-btn ini-btn--contorno" href="<?= e(url('cadastro')) ?>">Cadastrar</a>
     </div>
+<?php endif; ?>
 
     <p class="menu-rodape">Informações orientativas. Sempre confira a data de verificação.</p>
 </nav>
 
-<?php if (!podeAvisar()) { require BASE_PATH . '/app/Views/reportar/modal.php'; } ?>
+<?php
+if (!usuarioLogado()) {
+    require BASE_PATH . '/app/Views/reportar/modal.php';
+    require BASE_PATH . '/app/Views/auth/modal.php';
+}
+?>

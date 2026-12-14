@@ -37,7 +37,7 @@ WHERE NOT EXISTS (SELECT 1 FROM locais WHERE nome = '[TESTE] Pátio central');
 -- Recursos (um por categoria; status variados para ver os selos na busca)
 -- ---------------------------------------------------------------
 INSERT INTO recursos (local_id, categoria, nome, descricao, status_oficial, verificado_em)
-SELECT l.id, 'elevador', '[TESTE] Elevador do Bloco A', 'Recurso de teste.', 'com_problema', NOW() - INTERVAL 2 DAY FROM locais l
+SELECT l.id, 'bebedouro', '[TESTE] Bebedouro do Bloco A', 'Recurso de teste.', 'com_problema', NOW() - INTERVAL 2 DAY FROM locais l
 WHERE l.nome = '[TESTE] Bloco A'
   AND NOT EXISTS (SELECT 1 FROM recursos r WHERE r.local_id = l.id AND r.nome = '[TESTE] Elevador do Bloco A');
 

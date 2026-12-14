@@ -15,8 +15,8 @@ class ReportarController
 {
     public function index(): void
     {
-        // Quem já pode avisar não precisa escolher de novo.
-        if (podeAvisar()) {
+        // Só quem tem conta pula a escolha. Sem conta, a escolha aparece sempre.
+        if (usuarioLogado()) {
             header('Location: ' . url('reportar/novo'));
             exit;
         }

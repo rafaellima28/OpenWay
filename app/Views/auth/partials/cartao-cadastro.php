@@ -12,6 +12,10 @@
 /** @var string $tela */
 /** @var int $passo */
 
+$errosCadastro = $errosCadastro ?? [];
+$antigo        = $tela === 'cadastro' ? ($antigo ?? []) : [];
+$erroCadastro  = $errosCadastro === [] ? null : (string) reset($errosCadastro); // mostra um erro de cada vez
+
 $imgCadastro = BASE_URL . '/assets/img/cadastro';  // ícones só do cadastro
 
 $nomesDosPassos = [
@@ -23,7 +27,9 @@ $nomesDosPassos = [
 <section class="cartao cartao--cadastro" data-cartao="cadastro" aria-labelledby="titulo-cadastro"
          data-titulo="Cadastro · <?= e(APP_NOME) ?>" <?= $tela === 'cadastro' ? '' : 'hidden' ?>>
     <h2 class="cartao__titulo" id="titulo-cadastro">Crie sua conta no OpenWay</h2>
-    <p class="cartao__subtitulo">Preencha seus dados para começar o cadastro.</p>
+        <p class="cartao__subtitulo" data-subtitulo<?= $erroCadastro === null ? '' : ' hidden' ?>>Preencha seus dados para começar o cadastro.</p>
+    <!-- Erro do cadastro: ocupa o lugar do subtítulo (o cartão tem altura fixa) -->
+    <p class="cartao__subtitulo cartao__subtitulo--erro" role="alert" data-erro-cadastro<?= $erroCadastro === null ? ' hidden' : '' ?>><?= e($erroCadastro) ?></p>
 
     <!-- Indicador de passos: o passo atual fica azul e em destaque -->
     <ol class="passos" aria-label="Etapas do cadastro">
@@ -61,6 +67,6 @@ $nomesDosPassos = [
             <h2 class="sucesso__titulo" id="titulo-sucesso" tabindex="-1">Cadastro concluído com sucesso</h2>
         </div>
 
-        <a class="botao sucesso__botao" href="<?= BASE_URL ?>/index.php?pagina=login">Voltar para o login</a>
+                <a class="botao sucesso__botao" id="cadastro-continuar" href="<?= e(url('inicio')) ?>">Continuar</a>
     </div>
 </section>

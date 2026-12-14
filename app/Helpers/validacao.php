@@ -166,3 +166,76 @@ function validarOcorrencia(array $post, ?array $arquivo, array $problemas, ?int 
 
     return [$dados, $erros];
 }
+
+/* ---------- Cadastro de usuário ---------- */
+
+/** Opções do passo 3 do cadastro (mesmas chaves de auth/cadastro/passo-3.php). */
+const TIPOS_DEFICIENCIA = ['visual', 'auditiva', 'fisica_motora', 'intelectual', 'outra', 'nao_informar'];
+
+/**
+ * Valida os dados do cadastro em 3 passos.
+ *
+ * @return array{0: array<string,mixed>, 1: array<string,string>} [dados limpos, erros por campo]
+ */
+function validarCadastro(array $post): array
+{
+    $erros = [];
+
+    $nome = trim((string) preg_replace('/\s+/u', ' ', is_string($post['nome'] ?? null) ? $post['nome'] : ''));
+    if (mb_strlen($nome) < 2 || mb_strlen($nome) > 120) {
+        $erros['nome'] = 'Informe seu nome (de 2 a 120 caracteres).';
+    }
+
+    $email = mb_strtolower(trim(is_string($post['email'] ?? null) ? $post['email'] : ''));
+    if ($email === '' || mb_strlen($email) > 150 || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        $erros['email'] = 'Informe um e-mail válido.';
+    }
+
+    $senha = is_string($post['senha'] ?? null) ? $post['senha'] : '';
+    if (strlen($senha) < 8) {
+        $erros['senha'] = 'A senha precisa ter pelo menos 8 caracteres.';
+    } elseif (strlen($senha) > 72) {
+        // 72 bytes é o limite do bcrypt (password_hash padrão)
+        $erros['senha'] = 'A senha pode ter no máximo 72 caracteres.';
+    }
+
+    $vinculo = is_string($post['vinculo'] ?? null) ? $post['vinculo'] : '';
+    if (!in_array($vinculo, ['sim', 'nao'], true)) {
+        $erros['vinculo'] = 'Escolha se você tem vínculo com o IFPE.';
+    }
+
+    $deficiencia = [];
+    if (is_array($post['deficiencia'] ?? null)) {
+        foreach ($post['deficiencia'] as $valor) {
+            if (is_string($valor) && in_array($valor, TIPOS_DEFICIENCIA, true) && !in_array($valor, $deficiencia, true)) {
+                $deficiencia[] = $valor;
+            }
+        }
+    }
+    if ($deficiencia === []) {
+        $erros['deficiencia'] = 'Selecione pelo menos uma opção.';
+    } elseif (in_array('nao_informar', $deficiencia, true)) {
+        $deficiencia = ['nao_informar'];
+    }
+
+    return [
+        [
+            'nome'        => $nome,
+            'email'       => $email,
+            'senha'       => $senha,
+            'vinculo'     => $vinculo === 'sim',
+            'deficiencia' => $deficiencia,
+        ],
+        $erros,
+    ];
+}
+
+/** Passo do cadastro onde está o primeiro erro (para reabrir o cadastro no lugar certo). */
+function passoDoPrimeiroErro(array $erros): int
+{
+    if (isset($erros['nome']) || isset($erros['email']) || isset($erros['senha'])) {
+        return 1;
+    }
+
+    return isset($erros['vinculo']) ? 2 : 3;
+}

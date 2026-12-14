@@ -1,0 +1,98 @@
+/* OpenWay - janela modal de login e cadastro
+ *
+ * Os cartões usam auth.css, login.css e cadastro.css (tudo medido em "u").
+ * Na tela cheia, 1 u era 1 px do design e crescia com a janela do navegador. Aqui a janela
+ * tem tamanho próprio: 1 u = 1 px no computador e encolhe só quando a tela é pequena,
+ * para o cartão inteiro (673 x 686 u) sempre caber.
+ */
+
+.modal-acesso {
+    --u: min(1px, (100vw - 24px) / 673, (100dvh - 24px) / 686);
+
+    /* cores e fonte que auth.css definia no <body class="auth"> */
+    --azul-forte: #0671e8;
+    --azul-escuro: #08275f;
+    --azul-texto: #345da7;
+    --azul-link: #006fe8;
+
+    width: calc(673 * var(--u));
+    max-width: none;
+    max-height: none;
+    padding: 0;
+    margin: auto;
+    border: 0;
+    background: transparent;
+    color: var(--azul-escuro);
+    font-family: "Nunito Sans", system-ui, sans-serif;
+    overflow: visible; /* deixa a sombra do cartão aparecer */
+}
+
+.modal-acesso::backdrop {
+    background: rgba(10, 42, 94, 0.6);
+}
+
+.modal-acesso[open] {
+    animation: acesso-abrir 0.2s ease-out;
+}
+
+@keyframes acesso-abrir {
+    from { opacity: 0; transform: translateY(8px) scale(0.98); }
+    to   { opacity: 1; transform: none; }
+}
+
+body:has(.modal-acesso[open]) {
+    overflow: hidden;
+}
+
+.modal-acesso img {
+    display: block;
+}
+
+/* Botão X no canto do cartão */
+.modal-acesso__fechar {
+    position: absolute;
+    z-index: 2;
+    top: calc(14 * var(--u));
+    right: calc(14 * var(--u));
+    display: grid;
+    place-items: center;
+    width: max(36px, calc(44 * var(--u)));
+    height: max(36px, calc(44 * var(--u)));
+    padding: 0;
+    color: #345da7;
+    background: transparent;
+    border: 0;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.modal-acesso__fechar:hover {
+    background: #e8f2ff;
+}
+
+.modal-acesso__fechar svg {
+    width: 55%;
+    height: 55%;
+}
+
+/* A troca entre login e cadastro anima o cartão inteiro; o cartão que sai não pode receber clique */
+.modal-acesso .cartao[inert] {
+    pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .modal-acesso[open] {
+        animation: none;
+    }
+}
+
+/* ---------- Erro de login e cadastro ----------
+ * Ocupa o lugar do subtítulo (mesma altura), porque o cartão tem altura fixa. */
+.modal-acesso .cartao__subtitulo[hidden] {
+    display: none;
+}
+
+.modal-acesso .cartao__subtitulo--erro {
+    color: #b3261e;
+    font-weight: 700;
+}

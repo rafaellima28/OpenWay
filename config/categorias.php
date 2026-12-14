@@ -8,11 +8,10 @@ declare(strict_types=1);
  */
 return [
     'banheiro'    => ['rotulo' => 'Banheiro acessível', 'icone' => 'banheiro',    'atalho' => true],
-    'elevador'    => ['rotulo' => 'Elevador',           'icone' => 'elevador',    'atalho' => true],
     'rampa'       => ['rotulo' => 'Rampa',              'icone' => 'rampa',       'atalho' => true],
     'entrada'     => ['rotulo' => 'Entrada acessível',  'icone' => 'entrada',     'atalho' => true],
     'vaga_pcd'    => ['rotulo' => 'Vaga PCD',           'icone' => 'vaga_pcd',    'atalho' => true],
     'porta_larga' => ['rotulo' => 'Porta larga',        'icone' => 'porta_larga', 'atalho' => false],
-    'bebedouro'   => ['rotulo' => 'Bebedouro acessível','icone' => 'bebedouro',   'atalho' => false],
+    'bebedouro'   => ['rotulo' => 'Bebedouro acessível','icone' => 'bebedouro',   'atalho' => true],
     'descanso'    => ['rotulo' => 'Área de descanso',   'icone' => 'descanso',    'atalho' => false],
 ];

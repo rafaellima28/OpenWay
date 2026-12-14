@@ -141,7 +141,7 @@ $iconePorTipo = ['bloco' => 'predio', 'sala' => 'entrada'];
 
             <section class="ini-cartao ini-contribua" aria-labelledby="h-contribua">
                 <h2 id="h-contribua">Ajude a manter o guia atualizado</h2>
-                <p>Encontrou um elevador parado ou uma rampa interditada? Avise para a equipe do campus.</p>
+                <p>Encontrou um bebedouro quebrado ou uma rampa interditada? Avise para a equipe do campus.</p>
                 <a class="ini-btn ini-btn--claro" href="<?= e(url('reportar')) ?>">Avisar um problema</a>
             </section>
         </aside>
