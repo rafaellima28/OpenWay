@@ -44,6 +44,8 @@ class AuthController
 
         $this->guardarDestino();
         $this->abrirJanela('cadastro');
+    
+       
     }
 
     public function sair(): void
@@ -133,7 +135,7 @@ class AuthController
                 $this->recusar('cadastro', 409, null, ['email' => 'Este e-mail já tem cadastro. Faça login.'], $antigo, 1);
             }
 
-            $id = Usuario::criar($pdo, $dados);
+            Usuario::criar($pdo, $dados);
         } catch (PDOException $erro) {
             // Duas pessoas cadastrando o mesmo e-mail ao mesmo tempo: a chave única barra a segunda.
             if ($erro->getCode() === '23000') {
@@ -146,10 +148,28 @@ class AuthController
             registrarErro($erro);
             $this->recusar('cadastro', 500, 'Não foi possível criar a conta. Tente de novo.', [], $antigo, 3);
         }
+            // Conta criada, mas a pessoa NÃO entra sozinha: ela vai para o login e entra com e-mail e senha.
+            // O e-mail já vem preenchido no login (vale uma vez só; a senha nunca é guardada).
+            // O destino guardado em $_SESSION['voltar'] (ex.: avisar um problema) continua valendo
+            // e é usado quando ela fizer o login.
+            $_SESSION['acesso_flash'] = [
+                'tela'     => 'login',
+                'passo'    => 1,
+                'mensagem' => null,
+                'erros'    => [],
+                'antigo'   => ['email' => $dados['email']],
+            ];
 
-        // Conta criada: já entra e volta para o que a pessoa queria fazer (ex.: avisar um problema).
-        $this->abrirSessao($id, $dados['nome']);
-        $this->concluir();
+            $destino = url('inicio', ['acesso' => 'login']);
+
+            if (querJson()) {
+                $this->json(200, ['ok' => true, 'redirect' => $destino]);
+            }
+
+            header('Location: ' . $destino);
+            exit;
+    
+
     }
 
     /* ---------- respostas ---------- */

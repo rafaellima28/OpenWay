@@ -53,8 +53,30 @@
         }
     }
 
+        // Confirmação da senha: precisa ser igual à senha (a mensagem aparece como a de qualquer campo)
+    function conferirSenhas() {
+        const senha = form.elements.senha;
+        const confirmacao = form.elements.confirmar_senha;
+
+        if (!senha || !confirmacao) {
+            return;
+        }
+
+        confirmacao.setCustomValidity(
+            confirmacao.value !== '' && confirmacao.value !== senha.value ? 'As senhas não são iguais.' : ''
+        );
+    }
+
+    ['senha', 'confirmar_senha'].forEach(function (nome) {
+        if (form.elements[nome]) {
+            form.elements[nome].addEventListener('input', conferirSenhas);
+        }
+    });
+
     // Confere os campos do painel; mostra a mensagem do navegador no primeiro problema
     function validar(painel) {
+        conferirSenhas();
+
         const campos = Array.from(painel.querySelectorAll('input'));
 
         for (const campo of campos) {
@@ -98,22 +120,29 @@
     }
 
     // ---------- Aviso de cadastro concluído ----------
+    
+    // ---------- Aviso de cadastro concluído ----------
+    
+    // ---------- Aviso de cadastro concluído ----------
     const cartao = form.closest('.cartao');
     const sucesso = document.getElementById('cadastro-sucesso');
+    const botaoContinuar = document.getElementById('cadastro-continuar');
 
-    function concluir() {
-            const botaoContinuar = document.getElementById('cadastro-continuar');
-
-    // A conta já foi criada e a pessoa já está logada. O botão "Continuar" leva para onde ela queria ir.
-    // Não redireciona sozinho, para quem usa leitor de tela ou precisa de mais tempo.
+    // Exibe a animação e direciona para o login manual.
     function concluir(destino) {
         botaoContinuar.href = destino;
+
         cartao.classList.add('cartao--concluido');
         cartao.setAttribute('aria-labelledby', 'titulo-sucesso');
+
         sucesso.hidden = false;
-        document.getElementById('titulo-sucesso').focus({ preventScroll: true });
+
+        document.getElementById('titulo-sucesso').focus({
+            preventScroll: true
+        });
     }
-    }
+
+
 
     // Deixa o cadastro zerado, no passo 1, para a próxima vez
     function reiniciar() {
@@ -124,6 +153,7 @@
                 window.OpenWayAcesso.mostrarErro(cartao, '');
 
         form.reset();
+        conferirSenhas();
         form.querySelectorAll('.campo__olho--ativo').forEach(function (olho) {
             olho.click(); // volta a esconder a senha
         });
@@ -188,6 +218,7 @@
 
         if (resultado && resultado.dados.ok) {
             form.elements.senha.value = ''; // a senha não precisa mais ficar no formulário
+            form.elements.confirmar_senha.value = '';
             concluir(resultado.dados.redirect);
             return;
         }

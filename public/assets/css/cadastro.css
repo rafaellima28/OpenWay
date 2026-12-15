@@ -127,6 +127,20 @@
     margin-bottom: calc(16 * var(--u));
 }
 
+/*
+ * Passo 1 tem 4 campos (nome, e-mail, senha e confirmar senha). Eles ficam um pouco mais baixos
+ * (56 em vez de 64) para caberem na mesma altura de antes: o cartão, o palco e o botão não mudam.
+ * 4 x 56 + 3 x 9 = 251, dentro dos 252,5 do .painel__corpo.
+ */
+:where(.cartao--cadastro) .painel__corpo--dados .campo {
+    height: calc(56 * var(--u));
+    margin-bottom: calc(9 * var(--u));
+}
+
+:where(.cartao--cadastro) .painel__corpo--dados .campo:last-child {
+    margin-bottom: 0;
+}
+
 :where(.cartao--cadastro) .campo__icone--email {
     left: calc(25.5 * var(--u));
     width: calc(27.6 * var(--u));

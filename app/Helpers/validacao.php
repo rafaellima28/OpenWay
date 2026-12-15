@@ -199,6 +199,14 @@ function validarCadastro(array $post): array
         $erros['senha'] = 'A senha pode ter no máximo 72 caracteres.';
     }
 
+    // Confirmação da senha: obrigatória e igual à senha (a conferência acontece também no servidor)
+    $confirmacao = is_string($post['confirmar_senha'] ?? null) ? $post['confirmar_senha'] : '';
+    if ($confirmacao === '') {
+        $erros['confirmar_senha'] = 'Confirme sua senha.';
+    } elseif (!isset($erros['senha']) && !hash_equals($senha, $confirmacao)) {
+        $erros['confirmar_senha'] = 'As senhas não são iguais.';
+    }
+
     $vinculo = is_string($post['vinculo'] ?? null) ? $post['vinculo'] : '';
     if (!in_array($vinculo, ['sim', 'nao'], true)) {
         $erros['vinculo'] = 'Escolha se você tem vínculo com o IFPE.';
@@ -233,7 +241,7 @@ function validarCadastro(array $post): array
 /** Passo do cadastro onde está o primeiro erro (para reabrir o cadastro no lugar certo). */
 function passoDoPrimeiroErro(array $erros): int
 {
-    if (isset($erros['nome']) || isset($erros['email']) || isset($erros['senha'])) {
+    if (isset($erros['nome']) || isset($erros['email']) || isset($erros['senha']) || isset($erros['confirmar_senha'])) {
         return 1;
     }
 

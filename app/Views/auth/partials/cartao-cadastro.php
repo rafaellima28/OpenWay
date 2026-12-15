@@ -65,8 +65,11 @@ $nomesDosPassos = [
                 <path class="sucesso__check" d="M28 49.5l13.5 13.5L69 35.5" pathLength="1"/>
             </svg>
             <h2 class="sucesso__titulo" id="titulo-sucesso" tabindex="-1">Cadastro concluído com sucesso</h2>
+            <p class="sucesso__descricao">
+                Sua conta foi criada! Agora faça login para acessar o OpenWay.
+            </p>
         </div>
 
-                <a class="botao sucesso__botao" id="cadastro-continuar" href="<?= e(url('inicio')) ?>">Continuar</a>
+                <a class="botao sucesso__botao" id="cadastro-continuar" href="<?= e(url('inicio', ['acesso' => 'login'])) ?>">Fazer login</a>
     </div>
 </section>

@@ -4,22 +4,27 @@
 /** @var string $img */
 /** @var string $csrf */
 /** @var string $tela */
+/** @var string|null $erroLogin  mensagem de erro (só quando o login foi recusado sem JavaScript) */
+/** @var array<string,mixed> $antigo o que a pessoa digitou (nunca a senha) */
 
 ?>
 <section class="cartao cartao--login" data-cartao="login" aria-labelledby="titulo-login"
          data-titulo="Login · <?= e(APP_NOME) ?>" <?= $tela === 'login' ? '' : 'hidden' ?>>
     <h2 class="cartao__titulo" id="titulo-login">Bem-vindo(a) ao OpenWay!</h2>
-        <p class="cartao__subtitulo" data-subtitulo<?= empty($erroLogin) ? '' : ' hidden' ?>>Faça login para acessar o mapa do campus.</p>
-    <!-- Erro do login: ocupa o lugar do subtítulo (o cartão tem altura fixa) -->
+    <p class="cartao__subtitulo" data-subtitulo<?= empty($erroLogin) ? '' : ' hidden' ?>>Faça login para acessar o mapa do campus.</p>
+    <!-- Erro do login: ocupa o lugar do subtítulo (o cartão tem altura fixa). O auth.js preenche; sem JavaScript o servidor já manda pronto -->
     <p class="cartao__subtitulo cartao__subtitulo--erro" role="alert" data-erro-login<?= empty($erroLogin) ? ' hidden' : '' ?>><?= e($erroLogin ?? '') ?></p>
 
     <form class="form" id="form-login" action="<?= BASE_URL ?>/index.php?pagina=login" method="post" novalidate>
         <input type="hidden" name="csrf" value="<?= e($csrf) ?>">
 
-                    <label class="sr-only" for="login-email">E-mail</label>
+        <div class="campo">
+            <img class="campo__icone campo__icone--usuario" src="<?= $img ?>/usuario.svg" alt="">
+            <label class="sr-only" for="login-email">E-mail</label>
             <input class="campo__entrada" type="email" id="login-email" name="email"
                    placeholder="E-mail" autocomplete="username" required
                    value="<?= e($tela === 'login' ? (string) ($antigo['email'] ?? '') : '') ?>">
+        </div>
 
         <div class="campo">
             <img class="campo__icone campo__icone--senha" src="<?= $img ?>/senha.svg" alt="">
