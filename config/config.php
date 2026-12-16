@@ -26,6 +26,9 @@ define('URL_MAPA', BASE_URL . '/index.php?pagina=mapa');
 
 date_default_timezone_set('America/Recife');
 
+// Trajetos: depois de quantos dias a verificação de um trajeto é considerada antiga
+define('DIAS_VERIFICACAO_ANTIGA', 90);
+
 /**
  * Lê o arquivo .env (CHAVE=valor, uma por linha) e guarda em $_ENV.
  */

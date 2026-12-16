@@ -35,7 +35,7 @@
 <?php foreach ($categorias as $chave => $categoria): ?>
 <?php if (!empty($categoria['atalho'])): ?>
                     <li>
-                        <a class="ini-atalho" href="<?= e(url('mapa', ['categoria' => $chave])) ?>">
+                        <a class="ini-atalho" href="<?= e(url('recursos', ['categoria' => $chave])) ?>">
                             <span class="ini-atalho-icone"><?= icone($categoria['icone']) ?></span>
                             <span><?= e($categoria['rotulo']) ?></span>
                         </a>
@@ -82,7 +82,7 @@
                 <ul class="ini-recursos">
 <?php foreach ($categorias as $chave => $categoria): ?>
                     <li>
-                        <a class="ini-recurso" href="<?= e(url('mapa', ['categoria' => $chave])) ?>">
+                        <a class="ini-recurso" href="<?= e(url('recursos', ['categoria' => $chave])) ?>">
                             <?= icone($categoria['icone']) ?>
                             <span><?= e($categoria['rotulo']) ?></span>
                             <?= icone('chevron', 'ini-recurso-seta') ?>

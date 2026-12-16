@@ -10,9 +10,13 @@ return [
     'inicio'             => ['InicioController', 'index'],
     'mapa'               => ['PaginaController', 'mapa'],
     'buscar'             => ['LocalController', 'buscar'],
-    'trajetos'           => ['PaginaController', 'trajetos'],
+    'trajetos'           => ['TrajetoController', 'lista'],
+    'trajeto'            => ['TrajetoController', 'ver'],
+    'foto-trajeto'       => ['TrajetoController', 'foto'],
     'ajuda'              => ['PaginaController', 'ajuda'],
-    'local'              => ['PaginaController', 'local'],
+    'local'              => ['LocalController', 'ficha'],
+    'recurso'            => ['LocalController', 'fichaRecurso'],
+    'recursos'           => ['CategoriaController', 'index'],
 
     // Avisar um problema (porta de entrada + tela 5 em desenvolvimento)
     // Avisar um problema
