@@ -441,3 +441,32 @@
 .recentes-opcao[aria-selected="true"] {
     box-shadow: inset 4px 0 0 var(--azul);
 }
+
+/* Prévia funcional do mapa na tela inicial */
+.ini-mapa-mini {
+    overflow: hidden;
+    border: 2px solid var(--azul-borda);
+    border-radius: 14px;
+    background: #fff;
+}
+
+.ini-mapa-mini-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.ini-mapa-mini-svg a { cursor: pointer; }
+
+.ini-mapa-mini-svg a:hover circle,
+.ini-mapa-mini-svg a:focus-visible circle {
+    stroke: var(--azul-escuro);
+    stroke-width: 12;
+}
+
+.ini-mapa-mini-svg a:focus { outline: none; }
+
+.ini-mapa-texto {
+    margin: 0;
+    color: var(--azul-texto);
+}

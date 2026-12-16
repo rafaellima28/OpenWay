@@ -9,6 +9,7 @@ class InicioController
     public function index(): void
     {
         $categorias = require BASE_PATH . '/config/categorias.php';
+        $mapa = require BASE_PATH . '/config/mapa.php'; // planta e pontos da prévia do mapa
 
         $hora = (int) date('G');
         $saudacao = $hora < 12 ? 'Bom dia!' : ($hora < 18 ? 'Boa tarde!' : 'Boa noite!');

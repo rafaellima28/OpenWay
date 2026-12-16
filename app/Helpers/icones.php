@@ -29,6 +29,8 @@ function icone(string $nome, string $classe = ''): string
         'trajeto'     => '<circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h6a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h6"/>',
         'relogio'     => '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
         'predio'      => '<path d="M5 21V4a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v17"/><path d="M15 9h3a1 1 0 0 1 1 1v11"/><path d="M3 21h18"/><path d="M9 7h2M9 11h2M9 15h2"/>',
+        'escada'      => '<path d="M4 20h4v-4h4v-4h4V8h4"/><path d="M4 20h16"/>',
+        'piso_areia'  => '<path d="M3 17c3-3 6 3 9 0s6 3 9 0"/><path d="M3 12c3-3 6 3 9 0s6 3 9 0"/>',
         'proibido'    => '<circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/>',
 
         // Interface

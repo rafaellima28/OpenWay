@@ -53,13 +53,20 @@
 
             <section class="ini-cartao" aria-labelledby="h-mapa">
                 <h2 id="h-mapa">Mapa do campus</h2>
-                <div class="ini-mapa-previa">
-                    <div>
-                        <?= icone('mapa') ?>
-                        <p><strong>A planta do campus ainda está em preparação.</strong></p>
-                        <p>Ela depende do levantamento feito no IFPE Igarassu.</p>
-                    </div>
+                <div class="ini-mapa-mini">
+                    <svg class="ini-mapa-mini-svg" viewBox="0 0 <?= (int) $mapa['largura'] ?> <?= (int) $mapa['altura'] ?>" role="group" aria-label="Prévia da planta do campus IFPE Igarassu com os pontos de acessibilidade">
+                        <image href="<?= BASE_URL ?>/assets/img/mapa/campus-previa.webp" width="<?= (int) $mapa['largura'] ?>" height="<?= (int) $mapa['altura'] ?>" preserveAspectRatio="none"/>
+<?php foreach ($mapa['pontos'] as $ponto): ?>
+<?php if (isset($ponto['x'], $ponto['y'], $mapa['camadas'][$ponto['camada']])): ?>
+                        <a href="<?= e(url('mapa', ['categoria' => $ponto['camada']])) ?>">
+                            <title><?= e($ponto['nome']) ?></title>
+                            <circle cx="<?= (int) $ponto['x'] ?>" cy="<?= (int) $ponto['y'] ?>" r="30" fill="<?= e($mapa['camadas'][$ponto['camada']]['cor']) ?>" stroke="#fff" stroke-width="8"/>
+                        </a>
+<?php endif; ?>
+<?php endforeach; ?>
+                    </svg>
                 </div>
+                <p class="ini-mapa-texto">Toque em um ponto para ver só aquele tipo de recurso, ou abra o mapa completo para traçar o caminho. Dados lidos da planta, ainda não verificados em campo.</p>
                 <a class="ini-btn ini-btn--contorno" href="<?= e(URL_MAPA) ?>">Abrir mapa</a>
             </section>
 

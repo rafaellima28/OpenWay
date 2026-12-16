@@ -8,7 +8,7 @@ declare(strict_types=1);
  */
 return [
     'inicio'             => ['InicioController', 'index'],
-    'mapa'               => ['PaginaController', 'mapa'],
+    'mapa'               => ['MapaController', 'index'],
     'buscar'             => ['LocalController', 'buscar'],
     'trajetos'           => ['PaginaController', 'trajetos'],
     'ajuda'              => ['PaginaController', 'ajuda'],

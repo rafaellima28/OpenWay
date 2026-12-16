@@ -49,20 +49,11 @@ body.com-menu {
     text-decoration: none;
 }
 
-.menu-marca-icone {
+.menu-marca-logo {
     flex: none;
-    width: 44px;
-    height: 44px;
-    display: grid;
-    place-items: center;
-    border-radius: 14px;
-    background: var(--azul);
-    color: #fff;
-}
-
-.menu-marca-icone svg {
-    width: 26px;
-    height: 26px;
+    display: block;
+    width: 48px;
+    height: auto;
 }
 
 .menu-marca strong {

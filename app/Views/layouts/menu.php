@@ -9,7 +9,7 @@ $paginaAtual = $paginaAtual ?? '';
 ?>
 <nav class="menu" aria-label="Menu principal">
     <a class="menu-marca" href="<?= e(URL_INICIO) ?>">
-        <span class="menu-marca-icone"><?= icone('pin') ?></span>
+        <img class="menu-marca-logo" src="<?= BASE_URL ?>/assets/img/logo.svg" width="48" height="47" alt="Logo">
         <span>
             <strong><?= e(APP_NOME) ?></strong>
             <small>IFPE Igarassu</small>
