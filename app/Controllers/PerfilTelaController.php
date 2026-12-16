@@ -10,34 +10,103 @@ declare(strict_types=1);
  */
 class PerfilTelaController
 {
+    private const DEFICIENCIAS = [
+        'visual' => ['rotulo' => 'Visual', 'icone' => 'visual.svg', 'largura' => 20, 'altura' => 20],
+        'auditiva' => ['rotulo' => 'Auditiva', 'icone' => 'escudo.svg', 'largura' => 20, 'altura' => 20],
+        'fisica_motora' => ['rotulo' => 'Física ou motora', 'icone' => 'fisica-motora.svg', 'largura' => 18, 'altura' => 16],
+        'intelectual' => ['rotulo' => 'Intelectual', 'icone' => 'escudo.svg', 'largura' => 20, 'altura' => 20],
+        'outra' => ['rotulo' => 'Outra', 'icone' => 'escudo.svg', 'largura' => 20, 'altura' => 20],
+        'nao_informar' => ['rotulo' => 'Prefiro não informar', 'icone' => 'escudo.svg', 'largura' => 20, 'altura' => 20],
+    ];
+
     public function index(): void
     {
-        // Dados de exemplo (iguais aos da imagem do layout)
+        // Visitantes veem o estado de acesso, sem dados fictícios de uma conta.
+        if (!usuarioLogado()) {
+            $tituloPagina = 'Meu perfil';
+            $layout = 'app';
+            $paginaAtual = 'perfil';
+            $css = ['perfil-visitante.css'];
+
+            require BASE_PATH . '/app/Views/layouts/header.php';
+            require BASE_PATH . '/app/Views/perfil/visitante.php';
+            require BASE_PATH . '/app/Views/layouts/footer.php';
+            return;
+        }
+
+        try {
+            $pdo = conectar();
+            $usuario = Usuario::buscarPerfil($pdo, (int) $_SESSION['usuario_id']);
+
+            if (!$usuario || (int) ($usuario['ativo'] ?? 0) !== 1) {
+                unset($_SESSION['usuario_id'], $_SESSION['usuario_nome']);
+                session_regenerate_id(true);
+                header('Location: ' . url('perfil'));
+                exit;
+            }
+
+            $deficienciasSalvas = json_decode((string) ($usuario['deficiencia'] ?? '[]'), true);
+            if (!is_array($deficienciasSalvas)) {
+                $deficienciasSalvas = [];
+            }
+
+            $deficiencias = [];
+            foreach ($deficienciasSalvas as $chave) {
+                if (is_string($chave) && isset(self::DEFICIENCIAS[$chave])) {
+                    $deficiencias[] = self::DEFICIENCIAS[$chave];
+                }
+            }
+
+            $resumoRelatos = Ocorrencia::resumoPorUsuario($pdo, (int) $usuario['id']);
+            $relatosBanco = Ocorrencia::listarPorUsuario($pdo, (int) $usuario['id'], 5);
+        } catch (Throwable $erro) {
+            registrarErro($erro);
+            http_response_code(500);
+            echo 'Não foi possível carregar seu perfil agora. Tente novamente.';
+            return;
+        }
+
+        $nomesProblemas = require BASE_PATH . '/config/problemas.php';
+        $relatos = [];
+        foreach ($relatosBanco as $relato) {
+            $status = (string) $relato['status'];
+            $situacoes = [
+                'aberta' => ['Aberto', 'ambar'],
+                'em_analise' => ['Em análise', 'azul'],
+                'resolvida' => ['Resolvido', 'verde'],
+                'descartada' => ['Encerrado', 'ambar'],
+            ];
+            [$situacao, $tom] = $situacoes[$status] ?? ['Em acompanhamento', 'azul'];
+
+            $tipo = (string) $relato['tipo_problema'];
+            $definicaoProblema = is_array($nomesProblemas) ? ($nomesProblemas[$tipo] ?? null) : null;
+            $tituloRelato = is_array($definicaoProblema)
+                ? (string) ($definicaoProblema['rotulo'] ?? $tipo)
+                : $tipo;
+
+            $relatos[] = [
+                'titulo' => $tituloRelato . ' · ' . (string) $relato['recurso_nome'],
+                'local' => (string) $relato['local_nome'],
+                'situacao' => $situacao,
+                'tom' => $tom,
+            ];
+        }
+
         $perfil = [
-            'nome'          => 'Brim de Calcinha',
-            'email'         => 'brim.de.calcinha@ifpe.edu.br',
-            'vinculo'       => 'Estudante',
-            'campus'        => 'IFPE Igarassu',
-            'conta_ativa'   => true,
-            'deficiencias'  => [
-                ['rotulo' => 'Visual',          'icone' => 'visual.svg',        'largura' => 20, 'altura' => 20],
-                ['rotulo' => 'Física ou motora', 'icone' => 'fisica-motora.svg', 'largura' => 18, 'altura' => 16],
+            'nome' => trim((string) $usuario['nome'] . ' ' . (string) ($usuario['sobrenome'] ?? '')),
+            'email' => (string) $usuario['email'],
+            'vinculo' => (int) $usuario['vinculo_ifpe'] === 1 ? 'Vinculado ao IFPE' : 'Público geral',
+            'campus' => 'IFPE Igarassu',
+            'conta_ativa' => (int) $usuario['ativo'] === 1,
+            'deficiencias' => $deficiencias,
+            'resumo' => [
+                ['rotulo' => 'Rotas favoritas', 'valor' => 0, 'icone' => 'rotas-favoritas.svg'],
+                ['rotulo' => 'Problemas reportados', 'valor' => $resumoRelatos['pendentes'], 'icone' => 'problemas-reportados.svg'],
+                ['rotulo' => 'Contribuições', 'valor' => $resumoRelatos['total'], 'icone' => 'contribuicoes.svg'],
             ],
-            'resumo'        => [
-                ['rotulo' => 'Rotas favoritas',      'valor' => 2, 'icone' => 'rotas-favoritas.svg'],
-                ['rotulo' => 'Problemas reportados', 'valor' => 3, 'icone' => 'problemas-reportados.svg'],
-                ['rotulo' => 'Contribuições',        'valor' => 7, 'icone' => 'contribuicoes.svg'],
-            ],
-            // tom: ambar | verde | azul (cor da etiqueta de situação)
-            'relatos'       => [
-                ['titulo' => 'Rampa com obstrução',        'local' => 'Av. Central, IFPE Igarassu', 'situacao' => 'Em análise', 'tom' => 'ambar'],
-                ['titulo' => 'Piso irregular na passarela', 'local' => 'Campus IFPE Igarassu',       'situacao' => 'Resolvido',  'tom' => 'verde'],
-                ['titulo' => 'Falta de sinalização',        'local' => 'Biblioteca',                 'situacao' => 'Em análise', 'tom' => 'azul'],
-            ],
-            'rotas'         => [
-                ['origem' => 'Bloco A',      'destino' => 'Biblioteca', 'detalhe' => '2 trechos · rota acessível'],
-                ['origem' => 'Restaurante',  'destino' => 'Biblioteca', 'detalhe' => '1 trecho · rota acessível'],
-            ],
+            'relatos' => $relatos,
+            // O projeto ainda não possui tabela/funcionalidade para salvar rotas favoritas.
+            'rotas' => [],
         ];
 
         $tituloPagina = 'Meu perfil';

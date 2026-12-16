@@ -18,7 +18,7 @@ return [
     'recurso'            => ['LocalController', 'fichaRecurso'],
     'recursos'           => ['CategoriaController', 'index'],
 
-    // Meu perfil: tela só visual por enquanto (sem banco). A versão funcional é o PerfilController.
+    // Meu perfil: mantém o layout próprio e carrega os dados da conta autenticada.
     'perfil'             => ['PerfilTelaController', 'index'],
     
     // Avisar um problema (porta de entrada + tela 5 em desenvolvimento)

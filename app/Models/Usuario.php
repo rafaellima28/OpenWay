@@ -59,6 +59,7 @@ class Usuario
         $stmt = $pdo->prepare(
             'SELECT
                 id,
+                ativo,
                 nome,
                 sobrenome,
                 email,

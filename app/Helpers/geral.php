@@ -52,7 +52,7 @@ function dataBancoParaTela(?string $bancoData):string
 /* ---------- Acesso: quem é a pessoa e o que ela pode fazer ---------- */
 
 /** Telas para onde o login/cadastro pode devolver a pessoa (nunca admin/*). */
-const DESTINOS_PERMITIDOS = ['inicio', 'reportar/novo', 'buscar', 'local', 'trajetos', 'ajuda'];
+const DESTINOS_PERMITIDOS = ['inicio', 'reportar/novo', 'buscar', 'local', 'trajetos', 'ajuda', 'perfil'];
 
 /** Pessoa com conta e sessão aberta. */
 function usuarioLogado(): bool

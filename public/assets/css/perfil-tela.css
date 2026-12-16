@@ -516,3 +516,15 @@
         flex-wrap: wrap;
     }
 }
+
+/* Estados vazios das seções do perfil. */
+.pf-vazio {
+    display: block;
+    padding: 16px 18px;
+    border: 1px dashed var(--pf-borda);
+    border-radius: 14px;
+    color: var(--azul-texto);
+    background: #f8fbff;
+    font-size: 0.98rem;
+    line-height: 1.5;
+}

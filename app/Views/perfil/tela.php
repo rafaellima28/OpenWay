@@ -70,12 +70,16 @@ $iniciais = mb_strtoupper(
                         Deficiências informada(s)
                     </h3>
                     <ul class="pf-chips">
+<?php if ($perfil['deficiencias']): ?>
 <?php foreach ($perfil['deficiencias'] as $def): ?>
                         <li>
                             <img src="<?= e($img . $def['icone']) ?>" width="<?= (int) $def['largura'] ?>" height="<?= (int) $def['altura'] ?>" alt="">
                             <?= e($def['rotulo']) ?>
                         </li>
 <?php endforeach; ?>
+<?php else: ?>
+                        <li class="pf-vazio">Você ainda não informou essa informação.</li>
+<?php endif; ?>
                     </ul>
                 </div>
 
@@ -130,19 +134,22 @@ $iniciais = mb_strtoupper(
                 </div>
 
                 <ul class="pf-linhas">
+<?php if ($perfil['relatos']): ?>
 <?php foreach ($perfil['relatos'] as $relato): ?>
                     <li>
-                        <button class="pf-linha" type="button">
+                        <div class="pf-linha">
                             <img src="<?= e($img) ?>pin.svg" width="24" height="24" alt="">
                             <span class="pf-linha__texto">
                                 <strong><?= e($relato['titulo']) ?></strong>
                                 <small><?= e($relato['local']) ?></small>
                             </span>
                             <span class="pf-situacao pf-situacao--<?= e($relato['tom']) ?>"><?= e($relato['situacao']) ?></span>
-                            <?= icone('chevron', 'pf-chevron') ?>
-                        </button>
+                        </div>
                     </li>
 <?php endforeach; ?>
+<?php else: ?>
+                    <li class="pf-vazio">Você ainda não registrou nenhum relato no campus.</li>
+<?php endif; ?>
                 </ul>
             </section>
 
@@ -156,18 +163,21 @@ $iniciais = mb_strtoupper(
                 </div>
 
                 <ul class="pf-linhas">
+<?php if ($perfil['rotas']): ?>
 <?php foreach ($perfil['rotas'] as $rota): ?>
                     <li>
-                        <button class="pf-linha" type="button">
+                        <div class="pf-linha">
                             <img src="<?= e($img) ?>pin.svg" width="24" height="24" alt="">
                             <span class="pf-linha__texto">
                                 <strong><?= e($rota['origem']) ?> <span aria-hidden="true">→</span><span class="sr-only">para</span> <?= e($rota['destino']) ?></strong>
                                 <small><?= e($rota['detalhe']) ?></small>
                             </span>
-                            <?= icone('chevron', 'pf-chevron') ?>
-                        </button>
+                        </div>
                     </li>
 <?php endforeach; ?>
+<?php else: ?>
+                    <li class="pf-vazio">Você ainda não salvou nenhuma rota favorita.</li>
+<?php endif; ?>
                 </ul>
             </section>
         </div>
