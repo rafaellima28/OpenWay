@@ -15,6 +15,7 @@ require BASE_PATH . '/config/database.php';
 require BASE_PATH . '/app/Helpers/geral.php';
 require BASE_PATH . '/app/Helpers/icones.php';
 require BASE_PATH . '/app/Helpers/validacao.php';
+require BASE_PATH . '/app/Helpers/upload.php';
 
 spl_autoload_register(static function (string $classe): void {
     foreach (['Controllers', 'Models'] as $pasta) {

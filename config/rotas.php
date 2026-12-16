@@ -10,9 +10,13 @@ return [
     'inicio'             => ['InicioController', 'index'],
     'mapa'               => ['MapaController', 'index'],
     'buscar'             => ['LocalController', 'buscar'],
-    'trajetos'           => ['PaginaController', 'trajetos'],
+    'trajetos'           => ['TrajetoController', 'lista'],
+    'trajeto'            => ['TrajetoController', 'ver'],
+    'foto-trajeto'       => ['TrajetoController', 'foto'],
     'ajuda'              => ['PaginaController', 'ajuda'],
-    'local'              => ['PaginaController', 'local'],
+    'local'              => ['LocalController', 'ficha'],
+    'recurso'            => ['LocalController', 'fichaRecurso'],
+    'recursos'           => ['CategoriaController', 'index'],
 
     // Meu perfil: tela só visual por enquanto (sem banco). A versão funcional é o PerfilController.
     'perfil'             => ['PerfilTelaController', 'index'],

@@ -12,10 +12,7 @@ class PaginaController
         $this->emBreve('Buscar local', 'inicio', 'A busca por bloco ou sala ainda está em desenvolvimento.');
     }
 
-    public function trajetos(): void
-    {
-        $this->emBreve('Trajetos', 'trajetos', 'Aqui ficarão os trajetos descritos passo a passo.');
-    }
+    
 
     public function ajuda(): void
     {

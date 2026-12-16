@@ -80,7 +80,8 @@ $iconePorTipo = ['bloco' => 'predio', 'sala' => 'entrada'];
 
                     <div class="busca-botoes">
                         <a class="ini-btn ini-btn--primario" href="<?= e(url('local', ['id' => $local['id']])) ?>">
-                            Ver ficha do local<span class="sr-only"> de <?= e($local['nome']) ?></span>
+                            Ver ficha do local
+                            <span class="sr-only"> de <?= e($local['nome']) ?></span>
                         </a>
                         <a class="ini-btn ini-btn--contorno" href="<?= e(url('mapa', ['local' => $local['id']])) ?>">
                             Ver no mapa<span class="sr-only"> de <?= e($local['nome']) ?></span>

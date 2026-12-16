@@ -1,0 +1,371 @@
+/* OpenWay - lista de recursos por categoria
+   Usa também inicio.css (cartões, botões) e busca.css (chips e selos de status). */
+
+.rec {
+    gap: 18px;
+}
+
+/* Topo */
+
+.rec-topo {
+    display: grid;
+    gap: 6px;
+}
+
+.rec-topo p,
+.rec-cabecalho p {
+    margin: 0;
+    color: var(--azul-texto);
+}
+
+.rec-voltar {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    width: fit-content;
+    color: var(--azul);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.rec-voltar:hover {
+    text-decoration: underline;
+}
+
+.rec-voltar svg {
+    width: 20px;
+    height: 20px;
+    transform: rotate(180deg);
+}
+
+.rec-cabecalho {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.rec-cabecalho > div {
+    min-width: 0;
+}
+
+.rec-cabecalho-icone {
+    flex: none;
+    width: 64px;
+    height: 64px;
+    display: grid;
+    place-items: center;
+    border-radius: 20px;
+    background: var(--azul);
+    color: #fff;
+}
+
+.rec-cabecalho-icone svg {
+    width: 32px;
+    height: 32px;
+}
+
+/* Índice de categorias */
+
+.rec-categorias {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.rec-categoria {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px;
+    background: #fff;
+    border: 1px solid var(--azul-borda);
+    border-radius: var(--raio);
+    box-shadow: 0 6px 20px rgba(10, 42, 94, 0.06);
+    color: inherit;
+    text-decoration: none;
+}
+
+.rec-categoria:hover {
+    border-color: var(--azul);
+    background: #f8fbff;
+}
+
+.rec-categoria-icone {
+    flex: none;
+    width: 52px;
+    height: 52px;
+    display: grid;
+    place-items: center;
+    border-radius: 16px;
+    background: var(--azul-claro);
+    color: var(--azul);
+}
+
+.rec-categoria-icone svg {
+    width: 28px;
+    height: 28px;
+}
+
+.rec-categoria-texto {
+    flex: 1;
+    min-width: 0;
+    display: grid;
+    gap: 2px;
+}
+
+.rec-categoria-texto strong {
+    font-size: 1rem;
+}
+
+.rec-categoria-texto > span {
+    font-weight: 600;
+}
+
+.rec-categoria-texto small {
+    color: var(--azul-texto);
+    font-size: 0.82rem;
+}
+
+.rec-categoria .rec-categoria-seta {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    color: var(--azul-texto);
+}
+
+/* Filtros */
+
+.rec-chip-n {
+    min-width: 24px;
+    padding: 1px 8px;
+    border-radius: 999px;
+    background: var(--azul-claro);
+    color: var(--azul-escuro);
+    font-size: 0.8rem;
+    font-weight: 800;
+    text-align: center;
+}
+
+.busca-chip--ativo .rec-chip-n {
+    background: rgba(255, 255, 255, 0.24);
+    color: #fff;
+}
+
+.rec-opcoes {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 12px 16px;
+}
+
+.rec-campo {
+    display: grid;
+    gap: 4px;
+}
+
+.rec-campo label {
+    color: var(--azul-escuro);
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.rec-campo select {
+    min-height: 48px;
+    min-width: 200px;
+    padding: 0 14px;
+    border: 2px solid var(--azul-borda);
+    border-radius: 12px;
+    background: #fff;
+    color: var(--azul-escuro);
+    font-weight: 600;
+}
+
+.rec-campo select:hover {
+    border-color: var(--azul);
+}
+
+.rec-limpar {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    color: var(--azul);
+    font-weight: 700;
+}
+
+/* Lista */
+
+.rec-lista {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 14px;
+}
+
+.rec-item {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 20px;
+    background: #fff;
+    border: 1px solid var(--azul-borda);
+    border-radius: var(--raio);
+    box-shadow: 0 6px 20px rgba(10, 42, 94, 0.06);
+}
+
+.rec-item-icone {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    border-radius: 14px;
+    background: var(--azul-claro);
+    color: var(--azul);
+}
+
+.rec-item-icone svg {
+    width: 26px;
+    height: 26px;
+}
+
+.rec-item-texto {
+    min-width: 0;
+    display: grid;
+    gap: 6px;
+}
+
+.rec-item-texto p {
+    margin: 0;
+}
+
+.ini h2.rec-item-nome {
+    font-size: 1.02rem;
+    overflow-wrap: anywhere;
+}
+
+.rec-item-local {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    color: var(--azul-texto);
+    font-weight: 600;
+}
+
+.rec-item-local svg {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    margin-top: 3px;
+}
+
+.rec-item-local small {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 500;
+}
+
+.rec-item-estado {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 12px;
+}
+
+.rec-item-data {
+    color: var(--azul-texto);
+    font-size: 0.85rem;
+}
+
+.rec-item-botoes {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+/* Estados vazios e de erro */
+
+.rec-estado {
+    justify-items: center;
+    padding: 32px 20px;
+    text-align: center;
+}
+
+.rec-estado > svg {
+    width: 36px;
+    height: 36px;
+    color: var(--azul);
+}
+
+.rec-estado h1,
+.rec-estado h2,
+.rec-estado p {
+    margin: 0;
+}
+
+.rec-estado p {
+    color: var(--azul-texto);
+}
+
+/* Paginação */
+
+.rec-paginas {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.rec-paginas-atual {
+    color: var(--azul-texto);
+    font-weight: 700;
+}
+
+/* Telas menores */
+
+@media (max-width: 900px) {
+    .rec-categorias {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .rec-item {
+        grid-template-columns: auto minmax(0, 1fr);
+    }
+
+    .rec-item-botoes {
+        grid-column: 1 / -1;
+        justify-content: stretch;
+    }
+
+    .rec-item-botoes .ini-btn {
+        flex: 1 1 160px;
+    }
+}
+
+@media (max-width: 600px) {
+    .rec-categorias {
+        grid-template-columns: 1fr;
+    }
+
+    .rec-cabecalho-icone {
+        width: 52px;
+        height: 52px;
+        border-radius: 16px;
+    }
+
+    .rec-cabecalho-icone svg {
+        width: 28px;
+        height: 28px;
+    }
+
+    .rec-campo,
+    .rec-campo select,
+    .rec-opcoes .ini-btn {
+        width: 100%;
+    }
+}

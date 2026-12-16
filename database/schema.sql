@@ -216,6 +216,8 @@ CREATE TABLE IF NOT EXISTS trajetos (
     origem_local_id   INT UNSIGNED NOT NULL,
     destino_local_id  INT UNSIGNED NOT NULL,
     resumo            VARCHAR(255) NULL,
+    verificado_em     DATE         NULL,            -- sem ela, o trajeto aparece como "não verificado"
+    verificado_por    VARCHAR(100) NULL,            -- setor ou função, não o nome da pessoa
     ativo             TINYINT(1)   NOT NULL DEFAULT 1,
     created_at        TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at        TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
@@ -239,6 +241,8 @@ CREATE TABLE IF NOT EXISTS trajeto_passos (
     ordem       SMALLINT UNSIGNED NOT NULL,
     texto       VARCHAR(500) NOT NULL,
     foto        VARCHAR(40)  NULL,
+    foto_alt    VARCHAR(200) NULL,               -- descrição da foto, escrita pela equipe, para leitor de tela
+    aviso       VARCHAR(200) NULL,               -- barreira do trecho: degrau, piso irregular, porta estreita...
     recurso_id  INT UNSIGNED NULL,               -- opcional: avisa se o recurso está parado
     created_at  TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at  TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
@@ -293,6 +297,30 @@ PREPARE passo_usuario FROM @add_coluna;
 EXECUTE passo_usuario;
 DEALLOCATE PREPARE passo_usuario;
 
+
+-- ---------------------------------------------------------------
+-- 13. Migração: banco que já tinha "trajetos" e "trajeto_passos" sem as colunas novas
+--     Cada passo só altera se a coluna ainda não existir; pode rodar mais de uma vez.
+-- ---------------------------------------------------------------
+SET @add = (SELECT IF(EXISTS (SELECT 1 FROM information_schema.columns
+    WHERE table_schema = DATABASE() AND table_name = 'trajetos' AND column_name = 'verificado_em'),
+    'SELECT 1', 'ALTER TABLE trajetos ADD COLUMN verificado_em DATE NULL AFTER resumo'));
+PREPARE passo_traj1 FROM @add; EXECUTE passo_traj1; DEALLOCATE PREPARE passo_traj1;
+
+SET @add = (SELECT IF(EXISTS (SELECT 1 FROM information_schema.columns
+    WHERE table_schema = DATABASE() AND table_name = 'trajetos' AND column_name = 'verificado_por'),
+    'SELECT 1', 'ALTER TABLE trajetos ADD COLUMN verificado_por VARCHAR(100) NULL AFTER verificado_em'));
+PREPARE passo_traj2 FROM @add; EXECUTE passo_traj2; DEALLOCATE PREPARE passo_traj2;
+
+SET @add = (SELECT IF(EXISTS (SELECT 1 FROM information_schema.columns
+    WHERE table_schema = DATABASE() AND table_name = 'trajeto_passos' AND column_name = 'foto_alt'),
+    'SELECT 1', 'ALTER TABLE trajeto_passos ADD COLUMN foto_alt VARCHAR(200) NULL AFTER foto'));
+PREPARE passo_traj3 FROM @add; EXECUTE passo_traj3; DEALLOCATE PREPARE passo_traj3;
+
+SET @add = (SELECT IF(EXISTS (SELECT 1 FROM information_schema.columns
+    WHERE table_schema = DATABASE() AND table_name = 'trajeto_passos' AND column_name = 'aviso'),
+    'SELECT 1', 'ALTER TABLE trajeto_passos ADD COLUMN aviso VARCHAR(200) NULL AFTER foto_alt'));
+PREPARE passo_traj4 FROM @add; EXECUTE passo_traj4; DEALLOCATE PREPARE passo_traj4;
 -- ---------------------------------------------------------------
 -- Depois de validar tudo no projeto (nenhum código usa mais "feedbacks"):
 --   DROP TABLE feedbacks_legado;
