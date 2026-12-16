@@ -13,7 +13,7 @@ return [
     'trajetos'           => ['TrajetoController', 'lista'],
     'trajeto'            => ['TrajetoController', 'ver'],
     'foto-trajeto'       => ['TrajetoController', 'foto'],
-    'ajuda'              => ['PaginaController', 'ajuda'],
+    'ajuda'              => ['AjudaController', 'index'],
     'local'              => ['LocalController', 'ficha'],
     'recurso'            => ['LocalController', 'fichaRecurso'],
     'recursos'           => ['CategoriaController', 'index'],

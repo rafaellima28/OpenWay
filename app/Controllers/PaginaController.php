@@ -19,7 +19,7 @@ class PaginaController
 
     
 
-    public function ajuda(): void
+        public function ajuda(): void
     {
         $this->emBreve('Pedir ajuda', 'ajuda', 'Aqui ficarão os contatos do apoio do campus.');
     }
