@@ -43,6 +43,8 @@ function icone(string $nome, string $classe = ''): string
         'chevron'     => '<path d="M9 5.5l6.5 6.5L9 18.5"/>',
         'fechar'      => '<path d="M6 6l12 12M18 6L6 18"/>',
         'camera'      => '<path d="M4 8.5h3.2L9 6h6l1.8 2.5H20V19H4z"/><circle cx="12" cy="13.5" r="3.4"/>',
+        'usuario'     => '<circle cx="12" cy="8" r="3.8"/><path d="M4.5 20.5c.6-3.8 3.6-6 7.5-6s6.9 2.2 7.5 6"/>',
+        'editar'      => '<path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/><path d="M14.5 5.5l3 3"/>',
         'casa'        => '<path d="M3.5 11.5 12 4l8.5 7.5"/><path d="M5.5 10v10h13V10"/><path d="M10 20v-6h4v6"/>',
     ];
 

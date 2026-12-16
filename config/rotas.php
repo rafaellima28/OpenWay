@@ -14,6 +14,9 @@ return [
     'ajuda'              => ['PaginaController', 'ajuda'],
     'local'              => ['PaginaController', 'local'],
 
+    // Meu perfil: tela só visual por enquanto (sem banco). A versão funcional é o PerfilController.
+    'perfil'             => ['PerfilTelaController', 'index'],
+    
     // Avisar um problema (porta de entrada + tela 5 em desenvolvimento)
     // Avisar um problema
     'reportar'                => ['ReportarController', 'index'],

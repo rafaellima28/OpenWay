@@ -10,6 +10,17 @@
     var D;
     try { D = JSON.parse(brutos.textContent); } catch (e) { return; }
 
+    // O mapa só fica transparente durante sua inicialização.
+    quadro.classList.add('mapa-inicializando');
+
+    function revelarMapa() {
+        quadro.classList.remove('mapa-inicializando');
+        quadro.classList.add('mapa-pronto');
+    }
+
+    // Se ocorrer um erro durante a inicialização, não deixa o mapa escondido.
+    window.addEventListener('error', revelarMapa, { once: true });
+
     var NS = 'http://www.w3.org/2000/svg';
     var W = D.largura, H = D.altura;
     var MIN_W = 320;                                 // zoom máximo (largura visível, em unidades)
@@ -142,7 +153,7 @@
         if (contar() === 1) {
             var dx = ev.clientX - d.x, dy = ev.clientY - d.y;
             if (!arrasto.moveu && Math.hypot(dx, dy) < 5) { return; }
-            if (!arrasto.moveu) { try { quadro.setPointerCapture(ev.pointerId); } catch (e) {} }
+            if (!arrasto.moveu) { try { quadro.setPointerCapture(ev.pointerId); } catch (e) { } }
             arrasto.moveu = true;
             view.cx -= dx / p; view.cy -= dy / p;
             d.x = ev.clientX; d.y = ev.clientY;
@@ -405,6 +416,13 @@
         desenharRota();
     });
 
-    verTudo();
-    desenharRota();
+    requestAnimationFrame(function () {
+    try {
+        verTudo();
+        desenharRota();
+    } finally {
+        // Revela o mapa mesmo se o cálculo da rota falhar.
+        requestAnimationFrame(revelarMapa);
+    }
+});
 })();
