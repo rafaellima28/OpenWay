@@ -1,45 +1,37 @@
-<?php
-declare(strict_types=1);
 
-/**
- * "Avisar um problema": porta de entrada do aviso.
- *
- * - reportar            tela com Entrar / Criar conta / Continuar sem conta
- * - reportar/visitante  (POST) liga o modo visitante e segue para o aviso
- * - reportar/novo       formulário do aviso (tela 5, ainda em desenvolvimento)
- *
- * A regra é checada AQUI, no servidor: quem chamar reportar/novo direto, sem
- * conta e sem ter escolhido "Continuar sem conta", volta para a tela de escolha.
- */
+<?php
+
 class ReportarController
 {
     public function index(): void
     {
-        // Só quem tem conta pula a escolha. Sem conta, a escolha aparece sempre.
         if (usuarioLogado()) {
             header('Location: ' . url('reportar/novo'));
             exit;
         }
 
-        $csrf        = gerarCsrf();
-        $urlEntrar   = url('login', ['voltar' => 'reportar/novo']);
+        $csrf = gerarCsrf();
+        $urlEntrar = url('login', ['voltar' => 'reportar/novo']);
         $urlCadastro = url('cadastro', ['voltar' => 'reportar/novo']);
 
-        $this->desenhar('Avisar um problema', 'reportar/acesso.php', compact('csrf', 'urlEntrar', 'urlCadastro'), ['inicio.css', 'reportar.css']);
+        $this->desenhar(
+            'Avisar um problema',
+            'reportar/acesso.php',
+            compact('csrf', 'urlEntrar', 'urlCadastro'),
+            ['inicio.css', 'reportar.css']
+        );
     }
 
     public function visitante(): void
     {
-        if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+        if (!metodoPost()) {
             header('Location: ' . url('reportar'));
             exit;
         }
 
         if (!validarCsrf((string) ($_POST['csrf'] ?? ''))) {
             http_response_code(400);
-            header('Content-Type: text/plain; charset=utf-8');
-            echo 'Sessão expirada. Volte e tente de novo.';
-            exit;
+            exit('Sessão expirada. Volte e tente novamente.');
         }
 
         $_SESSION['modo_visitante'] = true;
@@ -50,28 +42,236 @@ class ReportarController
 
     public function novo(): void
     {
-               if (!podeAvisar()) {
-            // Abre a home já com a janela de escolha aberta.
+        if (!podeAvisar()) {
             header('Location: ' . url('inicio', ['avisar' => 1]));
             exit;
         }
-        $comConta = usuarioLogado();
-        $texto = $comConta
-            ? 'Aqui ficará o aviso em 3 etapas. Você está avisando com sua conta: poderá anexar foto e acompanhar o andamento.'
-            : 'Aqui ficará o aviso em 3 etapas. Você está avisando sem conta: o aviso não aceita foto e tem limite de envios.';
 
-        $this->desenhar('Avisar um problema', 'pagina/em_breve.php', ['texto' => $texto], ['inicio.css']);
+        $comConta = usuarioLogado();
+        $categorias = require BASE_PATH . '/config/categorias.php';
+        $problemas = require BASE_PATH . '/config/problemas.php';
+
+        $erroCarregamento = null;
+        $recursos = [];
+
+        try {
+            $recursos = Ocorrencia::recursosDisponiveis(conectar());
+        } catch (Throwable $erro) {
+            registrarErro($erro);
+            $erroCarregamento =
+                'Não foi possível carregar os recursos. Tente novamente.';
+        }
+
+        $categoriasDisponiveis = [];
+
+        foreach ($recursos as $recurso) {
+            $chave = (string) $recurso['categoria'];
+
+            if (isset($categorias[$chave])) {
+                $categoriasDisponiveis[$chave] = $categorias[$chave];
+            }
+        }
+
+        $csrf = gerarCsrf();
+
+        $this->desenhar(
+            'Avisar um problema',
+            'reportar/novo.php',
+            compact(
+                'comConta',
+                'categoriasDisponiveis',
+                'recursos',
+                'problemas',
+                'erroCarregamento',
+                'csrf'
+            ),
+            ['reportar.css'],
+            ['reportar.js']
+        );
     }
 
     /**
-     * @param array<string,mixed> $dados
-     * @param string[]            $css
+     * Recebe e registra o aviso no MySQL.
      */
-    private function desenhar(string $titulo, string $view, array $dados, array $css): void
+    public function salvar(): void
     {
+        if (!metodoPost()) {
+            header('Location: ' . url('reportar'));
+            exit;
+        }
+
+        if (!podeAvisar()) {
+            header('Location: ' . url('reportar'));
+            exit;
+        }
+
+        if (!validarCsrf((string) ($_POST['csrf'] ?? ''))) {
+            http_response_code(400);
+            exit('Sessão expirada. Atualize a página e tente novamente.');
+        }
+
+        $usuarioId = usuarioLogado()
+            ? (int) $_SESSION['usuario_id']
+            : null;
+
+        $problemas = require BASE_PATH . '/config/problemas.php';
+
+        [$dados, $erros] = validarOcorrencia(
+            $_POST,
+            $_FILES['foto'] ?? null,
+            $problemas,
+            $usuarioId
+        );
+
+        if ($erros !== []) {
+            http_response_code(422);
+            header('Content-Type: text/plain; charset=utf-8');
+            echo implode("\n", array_values($erros));
+            exit;
+        }
+
+        $pdo = conectar();
+
+        if (!Ocorrencia::recursoExiste(
+            $pdo,
+            (int) $dados['recurso_id']
+        )) {
+            http_response_code(422);
+            exit('O recurso selecionado não está mais disponível.');
+        }
+
+        $fotoSalva = null;
+
+        try {
+            if ($usuarioId !== null) {
+                $fotoSalva = $this->guardarFoto(
+                    $_FILES['foto'] ?? null
+                );
+            }
+
+            $dados['foto'] = $fotoSalva;
+
+            $ocorrenciaId = Ocorrencia::criar($pdo, $dados);
+
+            if ($ocorrenciaId < 1) {
+                throw new RuntimeException(
+                    'Não foi possível obter o ID da ocorrência.'
+                );
+            }
+
+            $_SESSION['ocorrencia_confirmada'] = $ocorrenciaId;
+
+            unset($_SESSION['modo_visitante']);
+
+            header('Location: ' . url('reportar/confirmacao'));
+            exit;
+
+        } catch (Throwable $erro) {
+            if ($fotoSalva !== null) {
+                $caminho = BASE_PATH
+                    . '/storage/uploads/ocorrencias/'
+                    . $fotoSalva;
+
+                if (is_file($caminho)) {
+                    unlink($caminho);
+                }
+            }
+
+            registrarErro($erro);
+
+            http_response_code(500);
+            exit(
+                'Não foi possível enviar seu aviso. '
+                . 'Verifique sua conexão e tente novamente.'
+            );
+        }
+    }
+
+    /**
+     * Salva a imagem enviada por usuário autenticado.
+     */
+    private function guardarFoto(?array $arquivo): ?string
+    {
+        if (
+            $arquivo === null
+            || ($arquivo['error'] ?? UPLOAD_ERR_NO_FILE)
+                === UPLOAD_ERR_NO_FILE
+        ) {
+            return null;
+        }
+
+        $erroFoto = validarFoto($arquivo);
+
+        if ($erroFoto !== null) {
+            throw new RuntimeException($erroFoto);
+        }
+
+        $info = getimagesize($arquivo['tmp_name']);
+
+        if ($info === false || !isset(TIPOS_FOTO[$info['mime']])) {
+            throw new RuntimeException('Formato de imagem inválido.');
+        }
+
+        $extensao = TIPOS_FOTO[$info['mime']];
+        $pasta = BASE_PATH . '/storage/uploads/ocorrencias';
+
+        if (
+            !is_dir($pasta)
+            && !mkdir($pasta, 0775, true)
+            && !is_dir($pasta)
+        ) {
+            throw new RuntimeException(
+                'Não foi possível criar a pasta de imagens.'
+            );
+        }
+
+        $nome = bin2hex(random_bytes(16)) . '.' . $extensao;
+
+        if (!move_uploaded_file(
+            $arquivo['tmp_name'],
+            $pasta . '/' . $nome
+        )) {
+            throw new RuntimeException(
+                'Não foi possível salvar a imagem.'
+            );
+        }
+
+        return $nome;
+    }
+
+    /**
+     * Exibe a confirmação apenas para um envio recém-registrado.
+     */
+    public function confirmacao(): void
+    {
+        $ocorrenciaId = $_SESSION['ocorrencia_confirmada'] ?? null;
+
+        if (!is_int($ocorrenciaId) || $ocorrenciaId < 1) {
+            header('Location: ' . url('inicio'));
+            exit;
+        }
+
+        unset($_SESSION['ocorrencia_confirmada']);
+
+        $this->desenhar(
+            'Aviso enviado',
+            'reportar/confirmacao.php',
+            compact('ocorrenciaId'),
+            ['reportar.css']
+        );
+    }
+
+    private function desenhar(
+        string $titulo,
+        string $view,
+        array $dados,
+        array $css,
+        array $js = []
+    ): void {
         $tituloPagina = $titulo;
-        $layout       = 'app';
-        $paginaAtual  = 'reportar';
+        $layout = 'app';
+        $paginaAtual = 'reportar';
+
         extract($dados, EXTR_SKIP);
 
         require BASE_PATH . '/app/Views/layouts/header.php';

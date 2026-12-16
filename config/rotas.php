@@ -15,9 +15,12 @@ return [
     'local'              => ['PaginaController', 'local'],
 
     // Avisar um problema (porta de entrada + tela 5 em desenvolvimento)
-    'reportar'           => ['ReportarController', 'index'],
-    'reportar/visitante' => ['ReportarController', 'visitante'],
-    'reportar/novo'      => ['ReportarController', 'novo'],
+    // Avisar um problema
+    'reportar'                => ['ReportarController', 'index'],
+    'reportar/visitante'      => ['ReportarController', 'visitante'],
+    'reportar/novo'           => ['ReportarController', 'novo'],
+    'reportar/salvar'         => ['ReportarController', 'salvar'],
+    'reportar/confirmacao'    => ['ReportarController', 'confirmacao'],
 
     // Acesso
     'login'              => ['AuthController', 'login'],
