@@ -23,7 +23,8 @@
     align-items: center;
     gap: 8px;
     width: fit-content;
-    color: var(--azul);
+    min-height: 48px;
+    color: var(--azul-hover);
     font-weight: 700;
     text-decoration: none;
 }
@@ -192,7 +193,7 @@
     display: inline-flex;
     align-items: center;
     min-height: 48px;
-    color: var(--azul);
+    color: var(--azul-hover);
     font-weight: 700;
 }
 

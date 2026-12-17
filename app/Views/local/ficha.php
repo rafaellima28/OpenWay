@@ -1,4 +1,3 @@
-
 <?php
 
 $tipos = [
@@ -161,6 +160,11 @@ $iconeLocal = $icones[$tipoChave] ?? 'pin';
                                 <?= icone($status[1]) ?>
                                 <?= e($status[0]) ?>
                             </span>
+
+                            <?php
+                            $verificadoEm = $recurso['verificado_em'] ?? null;
+                            require BASE_PATH . '/app/Views/local/_selo_verificacao.php';
+                            ?>
 
                             <?php if ($dataVerificacao !== ''): ?>
                                 <small>

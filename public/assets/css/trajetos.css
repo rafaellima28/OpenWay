@@ -209,7 +209,7 @@
     gap: 6px;
     min-height: 48px;
     font-weight: 700;
-    color: var(--azul);
+    color: var(--azul-hover);
 }
 
 .traj-voltar svg { width: 18px; height: 18px; transform: scaleX(-1); }

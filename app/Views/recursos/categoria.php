@@ -234,6 +234,7 @@ $filtrando = $status !== '' || $bloco !== '';
                         <?= icone($st[1]) ?>
                         <?= e($st[0]) ?>
                     </span>
+<?php $verificadoEm = $recurso['verificado_em'] ?? null; require BASE_PATH . '/app/Views/local/_selo_verificacao.php'; ?>
                     <span class="rec-item-data">
                         <?= $data !== '' ? 'verificado em ' . e($data) : 'ainda sem verificação' ?>
                     </span>

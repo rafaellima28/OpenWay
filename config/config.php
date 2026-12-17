@@ -11,6 +11,7 @@ const APP_NOME = 'OpenWay';
 // Regras do formulário de feedback
 const COMENTARIO_MAX = 500;
 const FOTO_MAX_BYTES = 2 * 1024 * 1024; // 2 MB (limite padrão do PHP é 2 MB)
+const FOTO_MAX_PIXELS = 16000000;       // largura x altura; acima disso o servidor não consegue reprocessar a foto
 const TIPOS_FOTO = [
     'image/jpeg' => 'jpg',
     'image/png'  => 'png',

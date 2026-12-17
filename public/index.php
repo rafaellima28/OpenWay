@@ -16,6 +16,7 @@ require BASE_PATH . '/app/Helpers/geral.php';
 require BASE_PATH . '/app/Helpers/icones.php';
 require BASE_PATH . '/app/Helpers/validacao.php';
 require BASE_PATH . '/app/Helpers/upload.php';
+require BASE_PATH . '/app/Helpers/seguranca.php';
 
 spl_autoload_register(static function (string $classe): void {
     foreach (['Controllers', 'Models'] as $pasta) {
@@ -27,9 +28,18 @@ spl_autoload_register(static function (string $classe): void {
     }
 });
 
+forcarHttps();
+enviarCabecalhosSeguranca();
+
+session_name('OPENWAYSID');
 session_start([
-    'cookie_httponly' => true,
-    'cookie_samesite' => 'Lax',
+    'cookie_httponly'  => true,
+    'cookie_samesite'  => 'Lax',
+    'cookie_secure'    => requisicaoHttps(),
+    'cookie_lifetime'  => 0,
+    'use_strict_mode'  => true,
+    'use_only_cookies' => true,
+    'use_trans_sid'    => false,
 ]);
 
 $rotas  = require BASE_PATH . '/config/rotas.php';

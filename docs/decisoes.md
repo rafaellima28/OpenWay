@@ -23,3 +23,12 @@
 - **Fotos:** o banco guarda só o nome (32 hex + extensão, no máximo 40 caracteres).
 - **Código ligado ao banco:** `Local` (busca), `Aviso` e `Ocorrencia` (tela inicial: faixa de avisos e "Atividade recente"). `Ocorrencia::criar` e `validarOcorrencia()` já estão prontos para a tela 5.
 - **Tela antiga de feedback desativada:** rotas `feedback/*` comentadas em `config/rotas.php`; os arquivos ficam como base da tela 5 e devem ser apagados depois dela.
+
+
+## Preferências de exibição (decisão de 16/12/2026)
+
+- **Não implementadas na v1.** O foco da primeira versão é pessoas com baixa mobilidade e cadeirantes, e o prazo de entrega termina em 17/12/2026. O tempo foi priorizado para trajetos, aviso de problemas e integração com o banco.
+- **Previsto para a v2:** controle de tamanho do texto (A− / A+) e alto contraste, guardados no `localStorage` para funcionar também sem conta.
+- **O que já atende a acessibilidade na v1:** fontes em `rem`, zoom liberado, foco visível, respeito a `prefers-reduced-motion`, botões com área de toque de 44 a 48 px e estados indicados por ícone e texto, não só por cor.
+- **Ajustes rápidos feitos na revisão de CSS:** áreas de toque mínimas nos links "Voltar" e nos botões de fechar, contraste dos links azuis e das cores de texto secundário, e fontes mínimas no mobile.
+- **Pendências conhecidas:** fontes em `calc(N * var(--u))` nas telas de login e cadastro não acompanham o tamanho de texto do usuário.

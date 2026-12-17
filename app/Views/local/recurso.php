@@ -1,4 +1,3 @@
-
 <?php
 $categoria = $categorias[$recurso['categoria']] ?? null;
 
@@ -86,6 +85,11 @@ $tiposLocal = [
                 <?= icone($status[1]) ?>
                 <?= e($status[0]) ?>
             </span>
+
+            <?php
+            $verificadoEm = $recurso['verificado_em'] ?? null;
+            require BASE_PATH . '/app/Views/local/_selo_verificacao.php';
+            ?>
         </div>
     </header>
 
@@ -184,6 +188,20 @@ $tiposLocal = [
                 <p>Última verificação: <?= e($dataVerificacao) ?></p>
             <?php else: ?>
                 <p>Este recurso ainda não possui uma data de verificação registrada.</p>
+            <?php endif; ?>
+
+            <?php if (Local::verificacaoVencida($recurso['verificado_em'] ?? null)): ?>
+                <div class="ini-aviso" role="status">
+                    <?= icone('relogio') ?>
+                    <span>
+                        <strong>Verificação antiga.</strong>
+                        Esta informação foi conferida há
+                        <?= (int) Local::diasDesdeVerificacao($recurso['verificado_em']) ?> dias
+                        (o ideal é menos de <?= (int) DIAS_VERIFICACAO_ANTIGA ?>).
+                        Confirme no local antes de depender dela e, se estiver diferente,
+                        <a href="<?= e(url('reportar')) ?>">avise a equipe</a>.
+                    </span>
+                </div>
             <?php endif; ?>
         </div>
 

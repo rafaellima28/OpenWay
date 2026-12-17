@@ -111,6 +111,10 @@ function validarFoto(?array $arquivo): ?string
         return 'Use uma foto nos formatos JPG, PNG ou WebP.';
     }
 
+    if ($info[0] * $info[1] > FOTO_MAX_PIXELS) {
+        return 'A foto tem resolução alta demais. Escolha uma imagem menor.';
+    }
+
     return null;
 }
 

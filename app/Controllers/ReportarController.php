@@ -1,4 +1,3 @@
-
 <?php
 
 class ReportarController
@@ -227,9 +226,11 @@ class ReportarController
 
         $nome = bin2hex(random_bytes(16)) . '.' . $extensao;
 
-        if (!move_uploaded_file(
+        // Grava a foto de novo, só com os pixels: some o EXIF (GPS, modelo do celular, data).
+        if (!salvarFotoSemExif(
             $arquivo['tmp_name'],
-            $pasta . '/' . $nome
+            $pasta . '/' . $nome,
+            $info['mime']
         )) {
             throw new RuntimeException(
                 'Não foi possível salvar a imagem.'

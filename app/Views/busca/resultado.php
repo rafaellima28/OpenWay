@@ -113,6 +113,7 @@ $iconePorTipo = ['bloco' => 'predio', 'sala' => 'entrada'];
                                 <?= icone($st[1]) ?>
                                 <?= e($st[0]) ?>
                             </span>
+<?php $verificadoEm = $recurso['verificado_em'] ?? null; require BASE_PATH . '/app/Views/local/_selo_verificacao.php'; ?>
 <?php if ($data !== ''): ?>
                             <span class="busca-recurso-data">verificado em <?= e($data) ?></span>
 <?php endif; ?>

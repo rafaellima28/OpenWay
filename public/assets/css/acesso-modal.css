@@ -56,8 +56,8 @@ body:has(.modal-acesso[open]) {
     right: calc(14 * var(--u));
     display: grid;
     place-items: center;
-    width: max(36px, calc(44 * var(--u)));
-    height: max(36px, calc(44 * var(--u)));
+    width: max(44px, calc(44 * var(--u)));
+    height: max(44px, calc(44 * var(--u)));
     padding: 0;
     color: #345da7;
     background: transparent;

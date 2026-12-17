@@ -31,7 +31,7 @@ class InicioController
         $layout = 'app';
         $paginaAtual = 'inicio';
         $css = ['inicio.css'];
-        $js = ['busca-recentes.js'];
+        $js = ['busca_recentes.js'];
 
         require BASE_PATH . '/app/Views/layouts/header.php';
         require BASE_PATH . '/app/Views/inicio/inicio.php';

@@ -1,4 +1,3 @@
-
 <?php
 
 
@@ -31,6 +30,39 @@ class Local
         'local'   => 'l.nome ASC, r.nome ASC, r.id ASC',
         'recente' => 'r.verificado_em IS NULL, r.verificado_em DESC, r.nome ASC, r.id ASC',
     ];
+
+    /**
+     * Quantos dias se passaram desde a última verificação de um recurso.
+     * Devolve null se o recurso nunca foi verificado (ou a data é inválida).
+     */
+    public static function diasDesdeVerificacao(?string $verificadoEm): ?int
+    {
+        if ($verificadoEm === null || $verificadoEm === '') {
+            return null;
+        }
+
+        try {
+            $hoje = new DateTimeImmutable('today');
+            $data = (new DateTimeImmutable($verificadoEm))->setTime(0, 0);
+        } catch (Exception) {
+            return null;
+        }
+
+        $diferenca = $hoje->diff($data);
+
+        return $diferenca->invert === 1 ? (int) $diferenca->days : 0;
+    }
+
+    /**
+     * A última verificação do recurso passou de DIAS_VERIFICACAO_ANTIGA dias (90)?
+     * Recurso nunca verificado devolve false: ele já aparece como "Não verificado".
+     */
+    public static function verificacaoVencida(?string $verificadoEm): bool
+    {
+        $dias = self::diasDesdeVerificacao($verificadoEm);
+
+        return $dias !== null && $dias > DIAS_VERIFICACAO_ANTIGA;
+    }
 
     /**
      * Busca locais ativos pelo nome ou bloco.
