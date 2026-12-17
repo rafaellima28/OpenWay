@@ -33,6 +33,31 @@
     var rotaAtual = null;                            // { nos: [...], extremos }
     var selecionado = null;
     var agendado = false;
+    var movimentoReduzido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Entrada dos pins: ordena pela coordenada X para começar à esquerda.
+    function animarPontos() {
+        if (movimentoReduzido) { return; }
+
+        var ordenados = pontosEl.slice().sort(function (a, b) {
+            return Number(a.dataset.x) - Number(b.dataset.x);
+        });
+
+        ordenados.forEach(function (g, i) {
+            var visual = g.querySelector('.pt-visual');
+            if (!visual || typeof visual.animate !== 'function') { return; }
+
+            visual.animate([
+                { opacity: 0, transform: 'translateY(-24px) scale(0.94)' },
+                { opacity: 1, transform: 'translateY(0) scale(1)' }
+            ], {
+                duration: 560,
+                delay: i * 42,
+                easing: 'cubic-bezier(0.2, 0.75, 0.25, 1)',
+                fill: 'both'
+            });
+        });
+    }
 
     function el(nome, attrs) {
         var n = document.createElementNS(NS, nome);
@@ -353,8 +378,30 @@
 
         var seq = [nDe].concat(passos.map(function (p) { return p.para; }));
         var pts = seq.map(function (n) { return no[n][0] + ',' + no[n][1]; }).join(' ');
-        camadaRota.appendChild(el('polyline', { points: pts, 'class': 'rota-casca' }));
-        camadaRota.appendChild(el('polyline', { points: pts, 'class': 'rota-linha' }));
+        var cascaRota = el('polyline', { points: pts, 'class': 'rota-casca' });
+        var linhaRota = el('polyline', { points: pts, 'class': 'rota-linha' });
+        camadaRota.appendChild(cascaRota);
+        camadaRota.appendChild(linhaRota);
+
+        // Desenha a rota progressivamente, do ponto A até o ponto B.
+        if (!movimentoReduzido && typeof linhaRota.animate === 'function') {
+            var comprimento = linhaRota.getTotalLength();
+            [cascaRota, linhaRota].forEach(function (linha) {
+                linha.style.strokeDasharray = comprimento;
+                linha.style.strokeDashoffset = comprimento;
+                var animacao = linha.animate([
+                    { strokeDashoffset: comprimento },
+                    { strokeDashoffset: 0 }
+                ], {
+                    duration: limitar(comprimento * 0.22, 700, 1600),
+                    easing: 'ease-in-out',
+                    fill: 'forwards'
+                });
+                animacao.onfinish = function () {
+                    linha.style.strokeDashoffset = '0';
+                };
+            });
+        }
 
         [[nDe, 'A'], [nPara, 'B']].forEach(function (x) {
             var g = el('g', { 'class': 'extremo', 'data-x': no[x[0]][0], 'data-y': no[x[0]][1] });
@@ -419,6 +466,7 @@
     requestAnimationFrame(function () {
     try {
         verTudo();
+        animarPontos();
         desenharRota();
     } finally {
         // Revela o mapa mesmo se o cálculo da rota falhar.

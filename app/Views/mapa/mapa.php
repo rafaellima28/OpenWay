@@ -95,9 +95,11 @@ $imagem = BASE_URL . '/assets/img/mapa/' . $mapa['imagem'];
                            aria-label="<?= e($p['nome'] . ', ' . $camada['rotulo'] . '. Não verificado em campo.') ?>"
                            style="--cor: <?= e($camada['cor']) ?>">
                             <circle class="pt-toque" r="26"/>
-                            <circle class="pt-aro" r="22"/>
-                            <circle class="pt-bola" r="17"/>
-                            <g class="pt-icone" transform="translate(-10 -10) scale(0.8333)"><?= $iconeInterno($camada['icone']) ?></g>
+                            <g class="pt-visual">
+                                <circle class="pt-aro" r="22"/>
+                                <circle class="pt-bola" r="17"/>
+                                <g class="pt-icone" transform="translate(-10 -10) scale(0.8333)"><?= $iconeInterno($camada['icone']) ?></g>
+                            </g>
                         </g>
 <?php endforeach; ?>
                     </g>

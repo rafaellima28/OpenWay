@@ -242,6 +242,12 @@
     outline: none;
 }
 
+/* O conteúdo visual anima sem deslocar a área clicável do pin. */
+.pt-visual {
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
 .pt-toque {
     fill: transparent;
 }
