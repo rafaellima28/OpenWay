@@ -5,7 +5,7 @@ declare(strict_types=1);
  * Dados do mapa do campus (tela "Mapa").
  *
  * Todas as posições (x, y) estão em "unidades da planta": pixels da imagem
- * public/assets/img/mapa/campus.webp redimensionada para 2089 x 1669.
+ * public/assets/img/mapa/planta-baixa-test.webp redimensionada para 2089 x 1669.
  * A imagem é um recorte da planta de implantação e paisagismo (prancha 01/08, escala 1:250,
  * IFPE Igarassu, out/2021), que já contém a planta baixa dos blocos.
  *
@@ -18,7 +18,7 @@ return [
     'altura'  => 1669,
     // Escala da planta: 1:250 em folha A0 => 1 unidade = 0,0882 m
     'metros_por_unidade' => 0.0882,
-    'imagem'  => 'campus.webp',
+    'imagem'  => 'planta-baixa-test.webp',
     'fonte'   => 'Planta de implantação e paisagismo (prancha 01/08, IFPE Igarassu, out/2021) e planta baixa do campus.',
 
     // Camadas do mapa. As quatro primeiras repetem as chaves de config/categorias.php.

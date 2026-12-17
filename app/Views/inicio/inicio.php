@@ -55,7 +55,7 @@
                 <h2 id="h-mapa">Mapa do campus</h2>
                 <div class="ini-mapa-mini">
                     <svg class="ini-mapa-mini-svg" viewBox="0 0 <?= (int) $mapa['largura'] ?> <?= (int) $mapa['altura'] ?>" role="group" aria-label="Prévia da planta do campus IFPE Igarassu com os pontos de acessibilidade">
-                        <image href="<?= BASE_URL ?>/assets/img/mapa/campus-previa.webp" width="<?= (int) $mapa['largura'] ?>" height="<?= (int) $mapa['altura'] ?>" preserveAspectRatio="none"/>
+                        <image href="<?= BASE_URL ?>/assets/img/mapa/planta-baixa-test.webp" width="<?= (int) $mapa['largura'] ?>" height="<?= (int) $mapa['altura'] ?>" preserveAspectRatio="none"/>
 <?php foreach ($mapa['pontos'] as $ponto): ?>
 <?php if (isset($ponto['x'], $ponto['y'], $mapa['camadas'][$ponto['camada']])): ?>
                         <a href="<?= e(url('mapa', ['categoria' => $ponto['camada']])) ?>">
