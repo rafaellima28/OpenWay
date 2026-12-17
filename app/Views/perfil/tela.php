@@ -112,11 +112,11 @@ $iniciais = mb_strtoupper(
                         </button>
                     </form>
 
-                    <button class="pf-acao pf-acao--compacta" type="button">
+                    <button class="pf-acao pf-acao--compacta" type="button" data-abrir-sobre-openway aria-haspopup="dialog" aria-controls="modal-sobre-openway">
                         <img src="<?= e($img) ?>escudo.svg" width="24" height="24" alt="">
                         <span class="pf-acao__texto">
-                            <strong>Gerenciar privacidade</strong>
-                            <small>Saiba mais sobre seus dados.</small>
+                            <strong>Sobre o OpenWay</strong>
+                            <small>Conheça o projeto e saiba como seus dados são utilizados.</small>
                         </span>
                         <?= icone('chevron', 'pf-chevron') ?>
                     </button>
@@ -289,5 +289,49 @@ $iniciais = mb_strtoupper(
     </form>
 </dialog>
 
-<script src="<?= e(BASE_URL) ?>/assets/js/perfil-editar.js?v=5" defer></script>
+<dialog class="pf-modal pf-modal--sobre" id="modal-sobre-openway" aria-labelledby="sobre-openway-titulo">
+    <div class="pf-modal__cartao pf-sobre__cartao">
+        <button class="pf-modal__fechar" type="button" aria-label="Fechar" data-fechar-sobre-openway>×</button>
+        <header class="pf-modal__cabecalho">
+            <h2 id="sobre-openway-titulo">Sobre o OpenWay e seus dados</h2>
+            <p>Conheça o projeto e entenda como suas informações fazem parte dele.</p>
+        </header>
+
+        <div class="pf-sobre__conteudo">
+            <section class="pf-sobre__secao">
+                <h3><img src="<?= e($img) ?>mapa.svg" alt=""> O que é o OpenWay?</h3>
+                <p>O OpenWay é um guia de acessibilidade e mobilidade do IFPE Campus Igarassu. Ele reúne orientações sobre os espaços do campus, recursos de acessibilidade e trajetos, além de permitir que a comunidade comunique problemas encontrados.</p>
+            </section>
+
+            <section class="pf-sobre__secao">
+                <h3><img src="<?= e($img) ?>usuario.svg" alt=""> Informações da sua conta</h3>
+                <p>As informações que você cadastra — como nome, e-mail, vínculo com o IFPE e necessidades de acessibilidade informadas — são utilizadas para identificar sua conta e apresentar os dados correspondentes no seu perfil.</p>
+                <p>Você pode revisar e atualizar as informações usando a opção <strong>Editar dados</strong> no seu perfil.</p>
+            </section>
+
+            <section class="pf-sobre__secao">
+                <h3><img src="<?= e($img) ?>relatos.svg" alt=""> Relatos e contribuições</h3>
+                <p>Quando você registra um problema no campus, as informações enviadas ajudam a documentar a situação e acompanhar seu andamento. Os relatos podem conter descrição e, quando disponível, uma foto do local.</p>
+                <p>As informações de acessibilidade e as condições dos espaços são orientativas e podem mudar.</p>
+            </section>
+
+            <section class="pf-sobre__secao">
+                <h3><img src="<?= e($img) ?>escudo.svg" alt=""> Proteção e cuidado com os dados</h3>
+                <p>O projeto adota medidas técnicas como validação das solicitações, consultas parametrizadas ao banco e armazenamento de senhas em hash.</p>
+                <p>Não compartilhe sua senha e encerre sua sessão em dispositivos compartilhados.</p>
+            </section>
+
+            <section class="pf-sobre__secao pf-sobre__nota">
+                <h3><img src="<?= e($img) ?>visitante/acessibilidade.svg" alt=""> Nosso compromisso</h3>
+                <p>O OpenWay busca tornar a circulação pelo campus mais acessível, com informações claras, recursos inclusivos e atenção aos relatos da comunidade.</p>
+            </section>
+        </div>
+
+        <div class="pf-modal__acoes pf-sobre__acoes">
+            <button class="pf-modal__salvar" type="button" data-fechar-sobre-openway>Entendi</button>
+        </div>
+    </div>
+</dialog>
+
+<script src="<?= e(BASE_URL) ?>/assets/js/perfil-editar.js?v=6" defer></script>
 

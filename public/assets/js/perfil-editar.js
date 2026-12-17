@@ -220,3 +220,51 @@
         });
     }
 })();
+
+(function () {
+    'use strict';
+    const modal = document.getElementById('modal-sobre-openway');
+    if (!modal || typeof modal.showModal !== 'function') return;
+
+    const reduzido = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let fechando = false;
+
+    function abrir() {
+        document.querySelectorAll('dialog[open]').forEach(function (outro) {
+            if (outro !== modal) outro.close();
+        });
+        modal.classList.remove('pf-modal--saindo');
+        modal.showModal();
+        const fecharBotao = modal.querySelector('[data-fechar-sobre-openway]');
+        if (fecharBotao) fecharBotao.focus({ preventScroll: true });
+    }
+
+    function fechar() {
+        if (fechando || !modal.open) return;
+        if (reduzido.matches) {
+            modal.close();
+            return;
+        }
+        fechando = true;
+        modal.classList.add('pf-modal--saindo');
+        window.setTimeout(function () {
+            modal.close();
+            modal.classList.remove('pf-modal--saindo');
+            fechando = false;
+        }, 180);
+    }
+
+    document.querySelectorAll('[data-abrir-sobre-openway]').forEach(function (botao) {
+        botao.addEventListener('click', abrir);
+    });
+    modal.querySelectorAll('[data-fechar-sobre-openway]').forEach(function (botao) {
+        botao.addEventListener('click', fechar);
+    });
+    modal.addEventListener('click', function (evento) {
+        if (evento.target === modal) fechar();
+    });
+    modal.addEventListener('cancel', function (evento) {
+        evento.preventDefault();
+        fechar();
+    });
+})();
