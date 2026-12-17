@@ -53,7 +53,11 @@ class PerfilTelaController
             $deficiencias = [];
             foreach ($deficienciasSalvas as $chave) {
                 if (is_string($chave) && isset(self::DEFICIENCIAS[$chave])) {
-                    $deficiencias[] = self::DEFICIENCIAS[$chave];
+                    $deficiencia = self::DEFICIENCIAS[$chave];
+                    if ($chave === 'outra' && !empty($usuario['deficiencia_outra'])) {
+                        $deficiencia['rotulo'] .= ': ' . (string) $usuario['deficiencia_outra'];
+                    }
+                    $deficiencias[] = $deficiencia;
                 }
             }
 
@@ -99,6 +103,9 @@ class PerfilTelaController
             'campus' => 'IFPE Igarassu',
             'conta_ativa' => (int) $usuario['ativo'] === 1,
             'deficiencias' => $deficiencias,
+            'deficiencia_chaves' => $deficienciasSalvas,
+            'deficiencia_outra' => (string) ($usuario['deficiencia_outra'] ?? ''),
+            'vinculo_ifpe' => (int) ($usuario['vinculo_ifpe'] ?? 0),
             'resumo' => [
                 ['rotulo' => 'Rotas favoritas', 'valor' => 0, 'icone' => 'rotas-favoritas.svg'],
                 ['rotulo' => 'Problemas reportados', 'valor' => $resumoRelatos['pendentes'], 'icone' => 'problemas-reportados.svg'],

@@ -52,7 +52,7 @@ $iniciais = mb_strtoupper(
                         <?= icone('usuario', 'pf-icone-titulo') ?>
                         Dados pessoais
                     </h2>
-                    <button class="pf-botao" type="button">
+                    <button class="pf-botao" type="button" data-abrir-editar-perfil>
                         <?= icone('editar') ?>
                         Editar dados
                     </button>
@@ -83,7 +83,7 @@ $iniciais = mb_strtoupper(
                     </ul>
                 </div>
 
-                <button class="pf-acao" type="button">
+                <button class="pf-acao" type="button" data-abrir-alterar-senha>
                     <img src="<?= e($img) ?>cadeado.svg" width="28" height="28" alt="">
                     <span class="pf-acao__texto">
                         <strong>Alterar senha</strong>
@@ -100,14 +100,17 @@ $iniciais = mb_strtoupper(
                 </h2>
 
                 <div class="pf-acoes-duplas">
-                    <button class="pf-acao pf-acao--compacta" type="button">
-                        <img src="<?= e($img) ?>sair.svg" width="22" height="23" alt="">
-                        <span class="pf-acao__texto">
-                            <strong>Sair da conta</strong>
-                            <small>Finalize sua sessão no OpenWay.</small>
-                        </span>
-                        <?= icone('chevron', 'pf-chevron') ?>
-                    </button>
+                    <form class="pf-acao-form" method="post" action="<?= e(url('sair')) ?>">
+                        <input type="hidden" name="csrf" value="<?= e(gerarCsrf()) ?>">
+                        <button class="pf-acao pf-acao--compacta" type="submit">
+                            <img src="<?= e($img) ?>sair.svg" width="22" height="23" alt="">
+                            <span class="pf-acao__texto">
+                                <strong>Sair da conta</strong>
+                                <small>Finalize sua sessão no OpenWay.</small>
+                            </span>
+                            <?= icone('chevron', 'pf-chevron') ?>
+                        </button>
+                    </form>
 
                     <button class="pf-acao pf-acao--compacta" type="button">
                         <img src="<?= e($img) ?>escudo.svg" width="24" height="24" alt="">
@@ -184,3 +187,107 @@ $iniciais = mb_strtoupper(
 
     </div>
 </div>
+
+<dialog class="pf-modal" id="modal-editar-perfil" aria-labelledby="pf-modal-titulo">
+    <form class="pf-modal__cartao" id="form-editar-perfil" method="post" action="<?= e(url('perfil/salvar')) ?>">
+        <input type="hidden" name="csrf" value="<?= e(gerarCsrf()) ?>">
+        <button class="pf-modal__fechar" type="button" aria-label="Fechar" data-fechar-editar-perfil>×</button>
+        <header class="pf-modal__cabecalho">
+            <h2 id="pf-modal-titulo">Editar perfil</h2>
+            <p>Atualize seus dados pessoais e preferências no OpenWay.</p>
+        </header>
+        <div class="pf-modal__conteudo" data-formulario-perfil>
+            <label class="pf-modal__campo">
+                <span class="sr-only">Nome completo</span>
+                <img src="<?= e($img) ?>usuario.svg" alt="" width="24" height="24">
+                <input type="text" name="nome" maxlength="241" required value="<?= e(trim((string) ($perfil['nome'] ?? ''))) ?>" placeholder="Seu nome completo">
+            </label>
+            <fieldset class="pf-modal__grupo">
+                <legend>Vínculo com o IFPE</legend>
+                <div class="pf-modal__opcoes pf-modal__opcoes--vinculo">
+                    <label><input type="radio" name="vinculo_ifpe" value="1"<?= (($perfil['vinculo_ifpe'] ?? null) !== null ? (int) $perfil['vinculo_ifpe'] === 1 : str_contains((string) ($perfil['vinculo'] ?? ''), 'IFPE')) ? ' checked' : '' ?>><span>Vinculado ao IFPE</span></label>
+                    <label><input type="radio" name="vinculo_ifpe" value="0"<?= (($perfil['vinculo_ifpe'] ?? null) !== null ? (int) $perfil['vinculo_ifpe'] === 0 : !str_contains((string) ($perfil['vinculo'] ?? ''), 'IFPE')) ? ' checked' : '' ?>><span>Público geral</span></label>
+                </div>
+            </fieldset>
+            <fieldset class="pf-modal__grupo">
+                <legend>Deficiências informada(s) <span class="pf-modal__info" title="Selecione todas as opções que se aplicam.">ⓘ</span></legend>
+                <div class="pf-modal__opcoes pf-modal__opcoes--deficiencias">
+                    <?php
+                    $rotulosChave = ['Visual' => 'visual', 'Física ou motora' => 'fisica_motora', 'Auditiva' => 'auditiva', 'Intelectual' => 'intelectual', 'Outra' => 'outra'];
+                    $selecionadas = (array) ($perfil['deficiencia_chaves'] ?? []);
+                    if (!$selecionadas) {
+                        foreach ((array) ($perfil['deficiencias'] ?? []) as $defAtual) {
+                            $chaveAtual = $rotulosChave[$defAtual['rotulo'] ?? ''] ?? null;
+                            if ($chaveAtual) $selecionadas[] = $chaveAtual;
+                        }
+                    }
+                    ?>
+                    <?php
+                    $iconesDeficiencia = ['visual' => 'visual.svg', 'fisica_motora' => 'fisica-motora.svg', 'auditiva' => 'auditiva.svg', 'intelectual' => 'intelectual.svg', 'outra' => 'outra.svg'];
+                    foreach (['visual' => 'Visual', 'fisica_motora' => 'Física ou motora', 'auditiva' => 'Auditiva', 'intelectual' => 'Intelectual', 'outra' => 'Outra'] as $chave => $rotulo): ?>
+                    <label><input type="checkbox" name="deficiencia[]" value="<?= e($chave) ?>"<?= in_array($chave, $selecionadas, true) ? ' checked' : '' ?>><span><img src="<?= e($img . $iconesDeficiencia[$chave]) ?>" alt="" width="19" height="19"> <?= e($rotulo) ?></span></label>
+                    <?php endforeach; ?>
+                </div>
+                <input class="pf-modal__outra" type="text" name="deficiencia_outra" maxlength="160" value="<?= e($perfil['deficiencia_outra'] ?? '') ?>" placeholder="Descreva sua deficiência"<?= in_array('outra', $selecionadas, true) ? '' : ' hidden' ?>>
+            </fieldset>
+        </div>
+        <div class="pf-modal__feedback" id="pf-modal-feedback" role="status" aria-live="polite" hidden></div>
+        <div class="pf-modal__acoes" data-acoes-perfil>
+            <button class="pf-modal__salvar" type="submit">Salvar alterações</button>
+            <button class="pf-modal__cancelar" type="button" data-fechar-editar-perfil>Cancelar</button>
+        </div>
+        <div class="pf-modal__sucesso" id="pf-modal-sucesso" hidden>
+            <div class="sucesso__meio">
+                <svg class="sucesso__icone" viewBox="0 0 96 96" aria-hidden="true" focusable="false">
+                    <circle class="sucesso__circulo" cx="48" cy="48" r="46"/>
+                    <path class="sucesso__check" d="M28 49.5l13.5 13.5L69 35.5" pathLength="1"/>
+                </svg>
+                <h2 class="sucesso__titulo">Perfil atualizado com sucesso!</h2>
+                <p class="sucesso__descricao">Suas informações foram salvas.</p>
+            </div>
+            <button class="pf-modal__salvar" type="button" data-fechar-editar-perfil>Concluir</button>
+        </div>
+    </form>
+</dialog>
+
+<dialog class="pf-modal pf-modal--senha" id="modal-alterar-senha" aria-labelledby="pf-senha-titulo">
+    <form class="pf-modal__cartao" id="form-alterar-senha" method="post" action="<?= e(url('perfil/senha')) ?>">
+        <input type="hidden" name="csrf" value="<?= e(gerarCsrf()) ?>">
+        <button class="pf-modal__fechar" type="button" aria-label="Fechar" data-fechar-senha>×</button>
+        <header class="pf-modal__cabecalho">
+            <h2 id="pf-senha-titulo">Alterar senha</h2>
+            <p>Mantenha sua conta segura atualizando sua senha periodicamente.</p>
+        </header>
+        <div class="pf-modal__conteudo" data-conteudo-senha>
+            <?php foreach ([['senha_atual', 'Digite sua senha atual', 'current-password'], ['nova_senha', 'Nova senha (mínimo 8 caracteres)', 'new-password'], ['confirmar_senha', 'Confirmar nova senha', 'new-password']] as [$campo, $placeholder, $autocomplete]): ?>
+                <label class="pf-senha__campo">
+                    <img src="<?= e($img) ?>cadeado.svg" alt="" width="24" height="24">
+                    <input type="password" name="<?= e($campo) ?>" placeholder="<?= e($placeholder) ?>" autocomplete="<?= e($autocomplete) ?>" required <?= $campo === 'nova_senha' ? 'minlength="8"' : '' ?>>
+                    <button class="pf-senha__olho" type="button" aria-label="Mostrar senha" data-alternar-senha>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="pf-senha__olho-risco" d="M3 3l18 18"/></svg>
+                    </button>
+                </label>
+            <?php endforeach; ?>
+            <p class="pf-senha__dica">A senha deve conter pelo menos 8 caracteres, incluindo letras e números.</p>
+        </div>
+        <div class="pf-modal__feedback" data-feedback-senha role="status" aria-live="polite" hidden></div>
+        <div class="pf-modal__acoes" data-acoes-senha>
+            <button class="pf-modal__salvar" type="submit">Salvar nova senha</button>
+            <button class="pf-modal__cancelar" type="button" data-fechar-senha>Cancelar</button>
+        </div>
+        <div class="pf-modal__sucesso" data-sucesso-senha hidden>
+            <div class="sucesso__meio">
+                <svg class="sucesso__icone" viewBox="0 0 96 96" aria-hidden="true" focusable="false">
+                    <circle class="sucesso__circulo" cx="48" cy="48" r="46"/>
+                    <path class="sucesso__check" d="M28 49.5l13.5 13.5L69 35.5" pathLength="1"/>
+                </svg>
+                <h2 class="sucesso__titulo">Senha alterada com sucesso!</h2>
+                <p class="sucesso__descricao">Sua nova senha já está protegendo sua conta.</p>
+            </div>
+            <button class="pf-modal__salvar" type="button" data-fechar-senha>Concluir</button>
+        </div>
+    </form>
+</dialog>
+
+<script src="<?= e(BASE_URL) ?>/assets/js/perfil-editar.js?v=5" defer></script>
+

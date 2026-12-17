@@ -20,6 +20,8 @@ return [
 
     // Meu perfil: mantém o layout próprio e carrega os dados da conta autenticada.
     'perfil'             => ['PerfilTelaController', 'index'],
+    'perfil/salvar'      => ['PerfilController', 'salvar'],
+    'perfil/senha'       => ['PerfilController', 'senha'],
     
     // Avisar um problema (porta de entrada + tela 5 em desenvolvimento)
     // Avisar um problema

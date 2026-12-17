@@ -65,6 +65,7 @@ class Usuario
                 email,
                 vinculo_ifpe,
                 deficiencia,
+                deficiencia_outra,
                 preferencias_rota,
                 foto_perfil,
                 contato_emergencia_nome,
@@ -95,6 +96,7 @@ class Usuario
                 sobrenome = :sobrenome,
                 vinculo_ifpe = :vinculo,
                 deficiencia = :deficiencia,
+                deficiencia_outra = :deficiencia_outra,
                 preferencias_rota = :preferencias,
                 contato_emergencia_nome = :contato_nome,
                 contato_emergencia_telefone = :contato_telefone
@@ -105,6 +107,7 @@ class Usuario
             ':sobrenome' => $dados['sobrenome'],
             ':vinculo' => $dados['vinculo_ifpe'],
             ':deficiencia' => $dados['deficiencia'],
+            ':deficiencia_outra' => $dados['deficiencia_outra'] ?? null,
             ':preferencias' => $dados['preferencias_rota'],
             ':contato_nome' => $dados['contato_emergencia_nome'],
             ':contato_telefone' => $dados['contato_emergencia_telefone'],
