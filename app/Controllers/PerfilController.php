@@ -77,10 +77,8 @@ private const PREFERENCIAS = [
     {
         $this->exigirLogin();
 
-        header('Content-Type: application/json; charset=utf-8');
-
         if (!validarCsrf((string) ($_POST['csrf'] ?? ''))) {
-            $this->responder(400, [
+            $this->responderSalvar(400, [
                 'ok' => false,
                 'mensagem' => 'Sua sessão expirou. Atualize a página.'
             ]);
@@ -88,8 +86,16 @@ private const PREFERENCIAS = [
 
         $id = (int) $_SESSION['usuario_id'];
 
-        $nome = trim((string) ($_POST['nome'] ?? ''));
-        $sobrenome = trim((string) ($_POST['sobrenome'] ?? ''));
+        $nomeCompleto = trim((string) ($_POST['nome'] ?? ''));
+        if (array_key_exists('sobrenome', $_POST)) {
+            $nome = $nomeCompleto;
+            $sobrenome = trim((string) $_POST['sobrenome']);
+        } else {
+            $partesNome = preg_split('/\s+/', $nomeCompleto, 2) ?: [];
+            $nome = trim((string) ($partesNome[0] ?? ''));
+            $sobrenome = trim((string) ($partesNome[1] ?? ''));
+        }
+        $deficienciaOutra = trim((string) ($_POST['deficiencia_outra'] ?? ''));
 
         $deficiencia = array_values(array_intersect(
             (array) ($_POST['deficiencia'] ?? []),
@@ -117,10 +123,12 @@ private const PREFERENCIAS = [
             $nome === '' ||
             mb_strlen($nome) > 120 ||
             mb_strlen($sobrenome) > 120 ||
+            mb_strlen($deficienciaOutra) > 160 ||
+            (in_array('outra', $deficiencia, true) && $deficienciaOutra === '') ||
             mb_strlen($contatoNome) > 120 ||
             mb_strlen($contatoTelefone) > 30
         ) {
-            $this->responder(422, [
+            $this->responderSalvar(422, [
                 'ok' => false,
                 'mensagem' => 'Confira os campos. Nome é obrigatório e os demais devem respeitar os limites indicados.'
             ]);
@@ -144,6 +152,7 @@ private const PREFERENCIAS = [
                     $deficiencia,
                     JSON_THROW_ON_ERROR
                 ),
+                'deficiencia_outra' => in_array('outra', $deficiencia, true) ? $deficienciaOutra : null,
                 'preferencias_rota' => json_encode(
                     $preferencias,
                     JSON_THROW_ON_ERROR
@@ -156,14 +165,16 @@ private const PREFERENCIAS = [
 
             $_SESSION['usuario_nome'] = $nome;
 
-            $this->responder(200, [
+            $this->responderSalvar(200, [
                 'ok' => true,
                 'mensagem' => 'Perfil atualizado com sucesso.',
-                'nome' => $nome
+                'nome' => $nome,
+                'nome_completo' => trim($nome . ' ' . $sobrenome),
+                'vinculo_ifpe' => $vinculo
             ]);
 
         } catch (InvalidArgumentException $erro) {
-            $this->responder(422, [
+            $this->responderSalvar(422, [
                 'ok' => false,
                 'mensagem' => $erro->getMessage()
             ]);
@@ -171,7 +182,7 @@ private const PREFERENCIAS = [
         } catch (Throwable $erro) {
             registrarErro($erro);
 
-            $this->responder(500, [
+            $this->responderSalvar(500, [
                 'ok' => false,
                 'mensagem' => 'Não foi possível salvar seu perfil. Tente novamente.'
             ]);
@@ -193,11 +204,19 @@ private const PREFERENCIAS = [
 
         $atual = (string) ($_POST['senha_atual'] ?? '');
         $nova = (string) ($_POST['nova_senha'] ?? '');
+        $confirmar = (string) ($_POST['confirmar_senha'] ?? '');
 
-        if (strlen($nova) < 8 || strlen($nova) > 200) {
+        if ($nova !== $confirmar) {
             $this->responder(422, [
                 'ok' => false,
-                'mensagem' => 'A nova senha deve ter entre 8 e 200 caracteres.'
+                'mensagem' => 'A confirmação não corresponde à nova senha.'
+            ]);
+        }
+
+        if (strlen($nova) < 8 || strlen($nova) > 200 || !preg_match('/(?=.*[A-Za-z])(?=.*\d).{8,}/', $nova)) {
+            $this->responder(422, [
+                'ok' => false,
+                'mensagem' => 'A senha deve ter entre 8 e 200 caracteres e incluir letras e números.'
             ]);
         }
 
@@ -389,9 +408,24 @@ private const PREFERENCIAS = [
         }
     }
 
+    private function responderSalvar(int $status, array $dados): never
+    {
+        if (!querJson()) {
+            $_SESSION['perfil_flash'] = [
+                'tipo' => $status >= 400 ? 'erro' : 'sucesso',
+                'mensagem' => (string) ($dados['mensagem'] ?? ''),
+            ];
+            header('Location: ' . url('perfil'));
+            exit;
+        }
+
+        $this->responder($status, $dados);
+    }
+
     private function responder(int $status, array $dados): never
     {
         http_response_code($status);
+        header('Content-Type: application/json; charset=utf-8');
 
         echo json_encode(
             $dados,

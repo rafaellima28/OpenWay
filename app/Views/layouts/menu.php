@@ -4,12 +4,14 @@ $itensMenu = [
     'mapa'     => ['Mapa',     'mapa'],
     'trajetos' => ['Trajetos', 'trajeto'],
     'ajuda'    => ['Ajuda',    'ajuda'],
+    // TODO: mostrar só para quem está logado quando o perfil for ligado ao banco
+    'perfil'   => ['Perfil',   'usuario'],
 ];
 $paginaAtual = $paginaAtual ?? '';
 ?>
 <nav class="menu" aria-label="Menu principal">
     <a class="menu-marca" href="<?= e(URL_INICIO) ?>">
-        <span class="menu-marca-icone"><?= icone('pin') ?></span>
+        <img class="menu-marca-logo" src="<?= BASE_URL ?>/assets/img/logo.svg" width="48" height="47" alt="Logo">
         <span>
             <strong><?= e(APP_NOME) ?></strong>
             <small>IFPE Igarassu</small>
@@ -22,6 +24,9 @@ $paginaAtual = $paginaAtual ?? '';
             <a class="menu-link" href="<?= e(url($chave)) ?>"<?= $paginaAtual === $chave ? ' aria-current="page"' : '' ?>>
                 <?= icone($icone) ?>
                 <span><?= e($rotulo) ?></span>
+<?php if ($paginaAtual === $chave): ?>
+                <span class="menu-indicador" aria-hidden="true"></span>
+<?php endif; ?>
             </a>
         </li>
 <?php endforeach; ?>

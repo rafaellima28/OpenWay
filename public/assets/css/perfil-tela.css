@@ -1,0 +1,625 @@
+/* OpenWay - tela "Meu perfil" (visual do layout). Prefixo das classes: pf- */
+
+.pf {
+    --pf-borda: #d3e4f9;
+    --pf-linha: #dbe7f5;
+    --pf-fundo-linha: #eaf3fe;
+    --pf-chip: #dcebfd;
+}
+
+/* ---------- Título ---------- */
+.pf-topo {
+    padding-top: 6px;
+}
+
+.pf-topo h1 {
+    margin: 0;
+    font-size: 2.75rem;
+    font-weight: 800;
+    line-height: 1.15;
+    color: var(--azul-escuro);
+}
+
+.pf-topo h1 span {
+    color: var(--azul);
+}
+
+.pf-topo p {
+    margin: 2px 0 0;
+    font-size: 1.35rem;
+    color: var(--azul-texto);
+}
+
+/* ---------- Cartões ---------- */
+.pf-cartao {
+    background: #fff;
+    border: 2px solid var(--pf-borda);
+    border-radius: 28px;
+    padding: 24px;
+}
+
+.pf-cartao__topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.pf-cartao__titulo {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 800;
+    line-height: 1.2;
+    color: var(--azul-escuro);
+}
+
+.pf-cartao__titulo img,
+.pf-icone-titulo {
+    flex: none;
+}
+
+.pf-icone-titulo {
+    width: 28px;
+    height: 28px;
+    color: var(--azul);
+    stroke-width: 1.8;
+}
+
+/* ---------- Resumo ---------- */
+.pf-resumo {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-top: 28px;
+    padding: 19px 8px 19px 31px;
+}
+
+.pf-avatar {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 108px;
+    height: 108px;
+    border-radius: 50%;
+    background: var(--azul);
+    color: #fff;
+    font-size: 2.75rem;
+    font-weight: 800;
+    letter-spacing: 0.01em;
+}
+
+.pf-identidade h2 {
+    margin: 0;
+    font-size: 2rem;
+    font-weight: 800;
+    line-height: 1.2;
+    color: var(--azul-escuro);
+}
+
+.pf-identidade p {
+    margin: 2px 0 8px;
+    font-size: 1.2rem;
+    color: var(--azul-texto);
+}
+
+.pf-selo {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 3px 12px 3px 11px;
+    border-radius: 999px;
+    background: #d8f3e2;
+    color: #146c3a;
+    font-size: 0.95rem;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+.pf-selo i {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #17a04d;
+}
+
+.pf-numeros {
+    list-style: none;
+    margin: 0 0 0 auto;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 244px);
+}
+
+.pf-numeros li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0 8px;
+    border-left: 1px solid var(--pf-linha);
+    text-align: center;
+}
+
+.pf-numeros__icone {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #dfeeff;
+}
+
+.pf-numeros__rotulo {
+    margin-top: 6px;
+    font-size: 1.05rem;
+    color: var(--azul-texto);
+}
+
+.pf-numeros__valor {
+    font-size: 1.9rem;
+    font-weight: 800;
+    line-height: 1.3;
+    color: var(--azul-escuro);
+}
+
+/* ---------- Duas colunas ---------- */
+.pf-colunas {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 26px;
+    margin-top: 26px;
+}
+
+.pf-coluna {
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+    min-width: 0;
+}
+
+/* o último cartão de cada coluna ocupa o resto, para as duas terminarem alinhadas */
+.pf-coluna > .pf-cartao:last-child {
+    flex: 1;
+}
+
+/* ---------- Dados pessoais ---------- */
+.pf-dados {
+    padding-bottom: 38px;
+}
+
+.pf-botao {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 38px;
+    padding: 0 18px;
+    border: 1.5px solid var(--azul);
+    border-radius: 999px;
+    background: #fff;
+    color: var(--azul);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.pf-botao svg {
+    width: 18px;
+    height: 18px;
+}
+
+.pf-lista-dados {
+    margin: 20px 0 0;
+    padding: 0 0 18px;
+    display: grid;
+    gap: 4px;
+    font-size: 1.125rem;
+    border-bottom: 1px solid var(--pf-linha);
+}
+
+.pf-lista-dados > div {
+    display: grid;
+    grid-template-columns: 216px minmax(0, 1fr);
+    gap: 0;
+}
+
+.pf-lista-dados dt {
+    font-weight: 700;
+    color: var(--azul-escuro);
+}
+
+.pf-lista-dados dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.pf-bloco {
+    padding: 14px 0 16px;
+    border-bottom: 1px solid var(--pf-linha);
+}
+
+.pf-bloco__titulo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--azul-escuro);
+}
+
+.pf-chips {
+    list-style: none;
+    margin: 12px 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.pf-chips li {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 36px;
+    padding: 0 16px;
+    border-radius: 999px;
+    background: var(--pf-chip);
+    color: var(--azul);
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+/* ---------- Linhas de ação (Alterar senha, Sair, Privacidade) ---------- */
+.pf-acao {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    text-align: left;
+    cursor: pointer;
+}
+
+.pf-dados .pf-acao {
+    margin-top: 14px;
+}
+
+.pf-acao > img {
+    flex: none;
+}
+
+.pf-acao__texto {
+    flex: 1;
+    min-width: 0;
+    display: grid;
+}
+
+.pf-acao__texto strong {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--azul-escuro);
+}
+
+.pf-acao__texto small {
+    font-size: 0.875rem;
+    color: var(--azul-texto);
+}
+
+.pf-chevron {
+    flex: none;
+    width: 22px;
+    height: 22px;
+    color: var(--azul-escuro);
+}
+
+/* ---------- Segurança e acesso ---------- */
+.pf-seguranca {
+    padding-bottom: 30px;
+}
+
+.pf-acoes-duplas {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    margin-top: 16px;
+}
+
+.pf-acao--compacta {
+    gap: 12px;
+}
+
+.pf-acao--compacta .pf-acao__texto strong {
+    font-size: 1.05rem;
+}
+
+.pf-acao--compacta .pf-acao__texto small {
+    font-size: 0.75rem;
+}
+
+/* ---------- Seus relatos e Rotas favoritas ---------- */
+.pf-relatos {
+    padding-bottom: 37px;
+}
+
+.pf-ver-todos {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--azul);
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.pf-ver-todos svg {
+    width: 20px;
+    height: 20px;
+    color: var(--azul-escuro);
+}
+
+.pf-linhas {
+    list-style: none;
+    margin: 16px 0 0;
+    padding: 0;
+    display: grid;
+    gap: 8px;
+}
+
+.pf-linha {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    min-height: 64px;
+    padding: 8px 14px 8px 20px;
+    border: 0;
+    border-radius: 14px;
+    background: var(--pf-fundo-linha);
+    text-align: left;
+    cursor: pointer;
+}
+
+.pf-linha > img {
+    flex: none;
+}
+
+.pf-linha__texto {
+    flex: 1;
+    min-width: 0;
+    display: grid;
+}
+
+.pf-linha__texto strong {
+    font-size: 1.125rem;
+    font-weight: 800;
+    line-height: 1.3;
+    color: var(--azul-escuro);
+}
+
+.pf-linha__texto small {
+    font-size: 0.875rem;
+    color: var(--azul-texto);
+}
+
+.pf-situacao {
+    flex: none;
+    padding: 2px 14px;
+    border-radius: 999px;
+    font-size: 0.875rem;
+    font-weight: 700;
+    line-height: 1.6;
+}
+
+.pf-situacao--ambar {
+    background: #fdecc9;
+    color: #8f5600;
+}
+
+.pf-situacao--verde {
+    background: #d4f2dd;
+    color: #17703a;
+}
+
+.pf-situacao--azul {
+    background: #dbe8fb;
+    color: #1d5cb8;
+}
+
+.pf-rotas .pf-linha {
+    min-height: 60px;
+}
+
+/* ---------- Telas menores ---------- */
+@media (max-width: 1200px) {
+    .pf-resumo {
+        flex-wrap: wrap;
+        padding: 21px 24px;
+    }
+
+    .pf-numeros {
+        flex-basis: 100%;
+        margin: 8px 0 0;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        padding-top: 18px;
+        border-top: 1px solid var(--pf-linha);
+    }
+
+    .pf-numeros li:first-child {
+        border-left: 0;
+    }
+}
+
+@media (max-width: 1000px) {
+    .pf-colunas {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 640px) {
+    .pf-topo h1 {
+        font-size: 2.1rem;
+    }
+
+    .pf-topo p {
+        font-size: 1.05rem;
+    }
+
+    .pf-cartao {
+        padding: 20px 16px;
+        border-radius: 22px;
+    }
+
+    .pf-resumo {
+        gap: 16px;
+    }
+
+    .pf-avatar {
+        width: 84px;
+        height: 84px;
+        font-size: 2rem;
+    }
+
+    .pf-identidade h2 {
+        font-size: 1.5rem;
+    }
+
+    .pf-numeros__rotulo {
+        font-size: 0.8rem;
+    }
+
+    .pf-cartao__topo {
+        flex-wrap: wrap;
+    }
+
+    .pf-lista-dados > div {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0;
+    }
+
+    .pf-dados {
+        padding-bottom: 24px;
+    }
+
+    .pf-acoes-duplas {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .pf-linha {
+        flex-wrap: wrap;
+    }
+}
+
+/* Estados vazios das seções do perfil. */
+.pf-vazio {
+    display: block;
+    padding: 16px 18px;
+    border: 1px dashed var(--pf-borda);
+    border-radius: 14px;
+    color: var(--azul-texto);
+    background: #f8fbff;
+    font-size: 0.98rem;
+    line-height: 1.5;
+}
+
+/* ---------- Modal Editar perfil ---------- */
+.pf-modal { width: min(680px, calc(100% - 28px)); max-width: 680px; max-height: min(92vh, 900px); padding: 0; border: 0; border-radius: 28px; background: transparent; color: var(--azul-escuro); overflow: visible; }
+.pf-modal::backdrop { background: rgba(13, 43, 83, .58); backdrop-filter: blur(3px); }
+.pf-modal[open] { animation: pf-modal-entrada 260ms cubic-bezier(.22,1,.36,1) both; }
+.pf-modal.pf-modal--saindo { animation: pf-modal-saida 180ms ease-in both; }
+@keyframes pf-modal-entrada { from { opacity: 0; transform: translateX(40px); } to { opacity: 1; transform: none; } }
+@keyframes pf-modal-saida { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateX(-40px); } }
+.pf-modal__cartao { position: relative; max-height: min(92vh, 900px); overflow-y: auto; padding: 42px 48px 34px; border-radius: 28px; background: #fff; box-shadow: 0 24px 80px rgba(8,35,75,.24); }
+.pf-modal__fechar { position: absolute; top: 17px; right: 20px; border: 0; background: transparent; color: #285d9d; font-size: 30px; line-height: 1; cursor: pointer; }
+.pf-modal__cabecalho { padding: 0 0 24px; margin-bottom: 28px; border-bottom: 1px solid #dce5ef; text-align: center; }
+.pf-modal__cabecalho h2 { margin: 0; color: #142f52; font-size: clamp(1.7rem, 4vw, 2.2rem); }
+.pf-modal__cabecalho p { margin: 8px 0 0; color: #687787; font-size: 1.05rem; }
+.pf-modal__campo { display: flex; align-items: center; gap: 14px; min-height: 62px; padding: 0 18px; border: 1.5px solid #bdcbd9; border-radius: 14px; }
+.pf-modal__campo:focus-within { border-color: #1976d2; box-shadow: 0 0 0 3px rgba(25,118,210,.13); }
+.pf-modal__campo img { flex: none; }
+.pf-modal__campo input { width: 100%; min-width: 0; border: 0; outline: 0; color: #263c55; font: inherit; background: transparent; }
+.pf-modal__grupo { min-width: 0; padding: 0; margin: 24px 0 0; border: 0; }
+.pf-modal__grupo legend { margin-bottom: 12px; color: #20364f; font-weight: 700; }
+.pf-modal__info { color: #1976d2; }
+.pf-modal__opcoes { display: flex; flex-wrap: wrap; gap: 10px; }
+.pf-modal__opcoes label { position: relative; cursor: pointer; }
+.pf-modal__opcoes input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.pf-modal__opcoes span { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 8px 17px; border: 1px solid #cbd6e1; border-radius: 13px; color: #536578; background: #fff; transition: background .16s, border-color .16s, color .16s; }
+.pf-modal__opcoes input:checked + span { border-color: #1976d2; color: #155da9; background: #e8f2ff; box-shadow: inset 0 0 0 1px #1976d2; }
+.pf-modal__opcoes input:focus-visible + span { outline: 3px solid rgba(25,118,210,.25); outline-offset: 2px; }
+.pf-modal__outra { width: 100%; min-height: 48px; margin-top: 13px; padding: 10px 14px; border: 1px solid #bdcbd9; border-radius: 12px; font: inherit; }
+.pf-modal__outra[hidden] { display: none; }
+.pf-modal__acoes, .pf-modal__sucesso { display: grid; gap: 14px; margin-top: 30px; }
+.pf-modal__salvar { min-height: 60px; border: 0; border-radius: 999px; color: #fff; background: #0875df; font: inherit; font-weight: 700; cursor: pointer; }
+.pf-modal__salvar:disabled { opacity: .65; cursor: wait; }
+.pf-modal__cancelar { min-height: 42px; border: 0; color: #28639f; background: transparent; font: inherit; cursor: pointer; }
+.pf-modal__feedback { margin-top: 16px; color: #b42318; text-align: center; }
+.pf-modal__sucesso { text-align: center; }
+.pf-modal__sucesso-icone { display: grid; place-items: center; width: 54px; height: 54px; margin: 0 auto; border-radius: 50%; color: #147a43; background: #e5f6ec; font-size: 30px; }
+.pf-modal__sucesso strong { color: #176b3b; font-size: 1.15rem; }
+.pf-modal__sucesso p { margin: -5px 0 8px; color: #687787; }
+@media (max-width: 600px) { .pf-modal__cartao { padding: 38px 22px 24px; border-radius: 22px; } .pf-modal__opcoes--vinculo label { flex: 1 1 42%; } .pf-modal__opcoes--vinculo span { width: 100%; } }
+@media (prefers-reduced-motion: reduce) { .pf-modal[open], .pf-modal.pf-modal--saindo { animation: none; } }
+.pf-modal__opcoes--deficiencias span { gap: 7px; }
+.pf-modal__opcoes--deficiencias img { flex: none; object-fit: contain; }
+
+/* ---------- Modal alterar senha ---------- */
+.pf-modal__sucesso[hidden], [data-sucesso-senha][hidden] { display: none; }
+.pf-modal__sucesso:not([hidden]), [data-sucesso-senha]:not([hidden]) { display: flex; flex-direction: column; gap: 20px; min-height: 330px; text-align: center; }
+.pf-modal.pf-modal--concluido { max-height: 96vh; }
+.pf-modal__cartao--concluido { height: min(685px, 96vh); min-height: min(685px, 96vh); max-height: 96vh; padding: 0; overflow: hidden; }
+.pf-modal__cartao--concluido > :not(.pf-modal__fechar):not(.pf-modal__sucesso) { display: none !important; }
+.pf-modal__cartao--concluido .pf-modal__fechar { z-index: 2; }
+.pf-modal__cartao--concluido .pf-modal__sucesso:not([hidden]) { position: absolute; inset: 0; display: flex; flex-direction: column; padding: 47px; margin: 0; background: #fff; }
+.pf-modal .sucesso__meio { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 30px; text-align: center; }
+.pf-modal .sucesso__icone { width: 132px; height: 132px; flex: none; animation: sucesso-icone .6s cubic-bezier(.34,1.56,.64,1) both; }
+.pf-modal .sucesso__circulo { fill: #086ee5; }
+.pf-modal .sucesso__check { fill: none; stroke: #fff; stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0; animation: sucesso-check .45s ease-out .45s both; }
+.pf-modal .sucesso__titulo { max-width: 440px; margin: 0; color: #0a285f; font-size: 34.8px; font-weight: 700; line-height: 44px; animation: sucesso-subir .5s ease-out .6s both; }
+.pf-modal .sucesso__descricao { margin: 0; color: #687787; animation: sucesso-subir .5s ease-out .7s both; }
+.pf-modal__cartao--concluido .pf-modal__sucesso > .pf-modal__salvar { flex: none; width: 100%; height: 60px; min-height: 60px; border: 0; border-radius: 999px; color: #fff; background: #086ee5; font: inherit; font-size: 22px; font-weight: 700; cursor: pointer; animation: sucesso-subir .5s ease-out .8s both; }
+@keyframes sucesso-icone { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: scale(1); } }
+@keyframes sucesso-check { from { stroke-dashoffset: 1; opacity: 0; } 1% { opacity: 1; } to { stroke-dashoffset: 0; opacity: 1; } }
+@keyframes sucesso-subir { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.pf-senha__campo { display: flex; align-items: center; gap: 13px; min-height: 62px; padding: 0 16px; margin-top: 16px; border: 1.5px solid #bdcbd9; border-radius: 14px; }
+.pf-senha__campo:focus-within { border-color: #1976d2; box-shadow: 0 0 0 3px rgba(25,118,210,.13); }
+.pf-senha__campo > img { flex: none; }
+.pf-senha__campo > input { flex: 1; width: 100%; min-width: 0; border: 0; outline: 0; background: transparent; color: #263c55; font: inherit; }
+.pf-senha__olho { display: grid; place-items: center; flex: none; width: 32px; height: 32px; padding: 3px; border: 0; background: transparent; color: #7890a9; cursor: pointer; }
+.pf-senha__olho svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.pf-senha__olho-risco { opacity: 1; }
+.pf-senha__olho--ativo .pf-senha__olho-risco { opacity: 0; }
+.pf-senha__dica { margin: 14px 0 0; color: #687787; font-size: .92rem; line-height: 1.5; }
+.pf-modal--senha .pf-modal__cartao { width: 100%; }
+
+/* Modal informativo: Sobre o OpenWay e seus dados. */
+.pf-modal--sobre { width: min(760px, calc(100% - 28px)); }
+.pf-sobre__cartao { max-height: min(88vh, 820px); padding: 38px 42px 30px; }
+.pf-sobre__cartao .pf-modal__cabecalho { margin-bottom: 22px; }
+.pf-sobre__conteudo { display: grid; gap: 18px; max-height: min(56vh, 510px); overflow-y: auto; padding: 2px 5px 4px 0; }
+.pf-sobre__secao { padding: 17px 19px; border: 1px solid #dce6f0; border-radius: 16px; background: #fbfdff; }
+.pf-sobre__secao h3 { display: flex; align-items: center; gap: 11px; margin: 0 0 9px; color: #173b65; font-size: 1.08rem; }
+.pf-sobre__secao h3 img { width: 25px; height: 25px; flex: none; object-fit: contain; }
+.pf-sobre__secao p { margin: 7px 0 0; color: #596b7e; font-size: .96rem; line-height: 1.62; }
+.pf-sobre__nota { border-color: #c8def5; background: #f1f7ff; }
+.pf-sobre__acoes { margin-top: 22px; }
+.pf-sobre__acoes .pf-modal__salvar { min-height: 54px; }
+@media (max-width: 600px) { .pf-sobre__cartao { padding: 38px 18px 22px; } .pf-sobre__conteudo { max-height: 58vh; } .pf-sobre__secao { padding: 15px; } }
+
+/* Modais "Ver todos" */
+.pf-modal--lista { width: min(760px, calc(100% - 28px)); }
+.pf-lista-modal__cartao { max-height: min(88vh, 820px); padding: 38px 42px 30px; }
+.pf-lista-modal__itens { display: grid; gap: 10px; max-height: min(55vh, 500px); overflow-y: auto; padding: 2px 5px 4px 0; }
+.pf-lista-modal__itens .pf-linha { width: 100%; min-height: 68px; padding: 13px 15px; border: 1px solid #dce6f0; border-radius: 14px; background: #fbfdff; }
+.pf-lista-modal__vazio { display: grid; justify-items: center; gap: 12px; padding: 42px 22px; border: 1px dashed #c8d8e8; border-radius: 18px; background: #f7faff; color: #173b65; text-align: center; }
+.pf-lista-modal__vazio img { object-fit: contain; opacity: .9; }
+.pf-lista-modal__vazio strong { font-size: 1.08rem; }
+.pf-lista-modal__vazio p { max-width: 420px; margin: 0; color: #687787; line-height: 1.55; }
+@media (max-width: 600px) { .pf-lista-modal__cartao { padding: 38px 18px 22px; } .pf-lista-modal__itens .pf-linha { align-items: flex-start; flex-wrap: wrap; } }

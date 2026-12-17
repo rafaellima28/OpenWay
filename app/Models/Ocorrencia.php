@@ -114,4 +114,49 @@ class Ocorrencia
 
         return $stmt->fetchAll();
     }
+
+    /** Lista os relatos feitos por uma pessoa autenticada. */
+    public static function listarPorUsuario(PDO $pdo, int $usuarioId, ?int $limite = 5): array
+    {
+        $sql = 'SELECT
+                o.id,
+                o.tipo_problema,
+                o.status,
+                o.created_at,
+                r.nome AS recurso_nome,
+                l.nome AS local_nome
+             FROM ocorrencias o
+             INNER JOIN recursos r ON r.id = o.recurso_id
+             INNER JOIN locais l ON l.id = r.local_id
+             WHERE o.usuario_id = :usuario_id
+             ORDER BY o.created_at DESC, o.id DESC';
+
+        if ($limite !== null) {
+            $sql .= ' LIMIT ' . max(1, min(20, $limite));
+        }
+
+        $stmt = $pdo->prepare($sql);
+        $stmt->execute([':usuario_id' => $usuarioId]);
+
+        return $stmt->fetchAll();
+    }
+
+    /** Retorna os totais de relatos do usuário para os indicadores do perfil. */
+    public static function resumoPorUsuario(PDO $pdo, int $usuarioId): array
+    {
+        $stmt = $pdo->prepare(
+            "SELECT
+                COUNT(*) AS total,
+                SUM(CASE WHEN status IN ('aberta', 'em_analise') THEN 1 ELSE 0 END) AS pendentes
+             FROM ocorrencias
+             WHERE usuario_id = :usuario_id"
+        );
+        $stmt->execute([':usuario_id' => $usuarioId]);
+        $resumo = $stmt->fetch() ?: [];
+
+        return [
+            'total' => (int) ($resumo['total'] ?? 0),
+            'pendentes' => (int) ($resumo['pendentes'] ?? 0),
+        ];
+    }
 }

@@ -7,11 +7,6 @@ declare(strict_types=1);
  */
 class PaginaController
 {
-    public function mapa(): void
-    {
-        $this->emBreve('Mapa do campus', 'mapa', 'Aqui ficará o mapa do campus com os recursos de acessibilidade.');
-    }
-
     public function buscar(): void
     {
         $this->emBreve('Buscar local', 'inicio', 'A busca por bloco ou sala ainda está em desenvolvimento.');

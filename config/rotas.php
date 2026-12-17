@@ -8,7 +8,7 @@ declare(strict_types=1);
  */
 return [
     'inicio'             => ['InicioController', 'index'],
-    'mapa'               => ['PaginaController', 'mapa'],
+    'mapa'               => ['MapaController', 'index'],
     'buscar'             => ['LocalController', 'buscar'],
     'trajetos'           => ['TrajetoController', 'lista'],
     'trajeto'            => ['TrajetoController', 'ver'],
@@ -18,6 +18,11 @@ return [
     'recurso'            => ['LocalController', 'fichaRecurso'],
     'recursos'           => ['CategoriaController', 'index'],
 
+    // Meu perfil: mantém o layout próprio e carrega os dados da conta autenticada.
+    'perfil'             => ['PerfilTelaController', 'index'],
+    'perfil/salvar'      => ['PerfilController', 'salvar'],
+    'perfil/senha'       => ['PerfilController', 'senha'],
+    
     // Avisar um problema (porta de entrada + tela 5 em desenvolvimento)
     // Avisar um problema
     'reportar'                => ['ReportarController', 'index'],

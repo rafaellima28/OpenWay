@@ -29,6 +29,8 @@ function icone(string $nome, string $classe = ''): string
         'trajeto'     => '<circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h6a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h6"/>',
         'relogio'     => '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
         'predio'      => '<path d="M5 21V4a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v17"/><path d="M15 9h3a1 1 0 0 1 1 1v11"/><path d="M3 21h18"/><path d="M9 7h2M9 11h2M9 15h2"/>',
+        'escada'      => '<path d="M4 20h4v-4h4v-4h4V8h4"/><path d="M4 20h16"/>',
+        'piso_areia'  => '<path d="M3 17c3-3 6 3 9 0s6 3 9 0"/><path d="M3 12c3-3 6 3 9 0s6 3 9 0"/>',
         'proibido'    => '<circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/>',
 
         // Interface
@@ -41,6 +43,8 @@ function icone(string $nome, string $classe = ''): string
         'chevron'     => '<path d="M9 5.5l6.5 6.5L9 18.5"/>',
         'fechar'      => '<path d="M6 6l12 12M18 6L6 18"/>',
         'camera'      => '<path d="M4 8.5h3.2L9 6h6l1.8 2.5H20V19H4z"/><circle cx="12" cy="13.5" r="3.4"/>',
+        'usuario'     => '<circle cx="12" cy="8" r="3.8"/><path d="M4.5 20.5c.6-3.8 3.6-6 7.5-6s6.9 2.2 7.5 6"/>',
+        'editar'      => '<path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/><path d="M14.5 5.5l3 3"/>',
         'casa'        => '<path d="M3.5 11.5 12 4l8.5 7.5"/><path d="M5.5 10v10h13V10"/><path d="M10 20v-6h4v6"/>',
     ];
 
