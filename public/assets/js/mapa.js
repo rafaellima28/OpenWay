@@ -267,7 +267,12 @@
 
         var dl = document.createElement('dl');
         dl.className = 'mapa-dados';
-        [['Piso', p.piso || 'Não informado na planta'], ['Situação', 'Não verificado em campo']].forEach(function (par) {
+        var situacao = (D.status && D.status[p.status]) || 'Não verificado';
+        var linhas = [['Piso', p.piso || 'Não informado na planta'], ['Situação oficial', situacao]];
+        if (p.avisos > 0) {
+            linhas.push(['Avisos da comunidade', p.avisos + (p.avisos === 1 ? ' aviso de problema aberto' : ' avisos de problema abertos')]);
+        }
+        linhas.forEach(function (par) {
             dl.appendChild(texto('dt', '', par[0]));
             dl.appendChild(texto('dd', '', par[1]));
         });
@@ -289,15 +294,107 @@
             if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); mostrarPonto(g.dataset.ponto, false); }
         });
     });
-    Array.prototype.forEach.call(document.querySelectorAll('[data-ir]'), function (b) {
-        b.addEventListener('click', function () {
-            var id = b.dataset.ir;
-            var chip = chips.filter(function (c) { return c.dataset.camada === D.pontos[id].camada; })[0];
-            if (chip && chip.getAttribute('aria-pressed') !== 'true') { chip.setAttribute('aria-pressed', 'true'); atualizarCamadas(); }
-            mostrarPonto(id, true);
-            quadro.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+
+    /* ---------- Pesquisa dos pontos fixos já cadastrados no mapa ---------- */
+    var campoPesquisa = document.getElementById('mapa-pesquisa-campo');
+    var resultadosPesquisa = document.getElementById('mapa-pesquisa-resultados');
+
+    function normalizarBusca(valor) {
+        return String(valor || '')
+            .normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '')
+            .toLocaleLowerCase('pt-BR')
+            .trim();
+    }
+
+    function rotuloCamada(chave) {
+        return D.camadas[chave] ? D.camadas[chave].rotulo : chave;
+    }
+
+    function desenharResultados(termo) {
+        resultadosPesquisa.textContent = '';
+        var busca = normalizarBusca(termo);
+
+        if (!busca) {
+            resultadosPesquisa.hidden = true;
+            campoPesquisa.setAttribute('aria-expanded', 'false');
+            return [];
+        }
+
+        var encontrados = Object.keys(D.pontos).map(function (id) {
+            return { id: id, ponto: D.pontos[id] };
+        }).filter(function (item) {
+            var p = item.ponto;
+            var alvo = normalizarBusca([
+                p.nome,
+                p.local,
+                rotuloCamada(p.camada),
+                p.texto
+            ].join(' '));
+            return alvo.indexOf(busca) !== -1;
+        }).sort(function (a, b) {
+            return a.ponto.nome.localeCompare(b.ponto.nome, 'pt-BR');
         });
-    });
+
+        resultadosPesquisa.hidden = false;
+        campoPesquisa.setAttribute('aria-expanded', 'true');
+
+        if (!encontrados.length) {
+            var vazio = document.createElement('p');
+            vazio.className = 'mapa-pesquisa__sem-resultado';
+            vazio.textContent = 'Nenhum ponto fixo encontrado. Tente outro nome ou categoria.';
+            resultadosPesquisa.appendChild(vazio);
+            return encontrados;
+        }
+
+        encontrados.slice(0, 8).forEach(function (item) {
+            var botao = document.createElement('button');
+            botao.type = 'button';
+            botao.className = 'mapa-pesquisa__resultado';
+            botao.setAttribute('role', 'option');
+            botao.appendChild(texto('strong', '', item.ponto.nome));
+            botao.appendChild(texto('small', '', rotuloCamada(item.ponto.camada) + ' · ' + (item.ponto.local || 'Campus')));
+            botao.addEventListener('click', function () {
+                // A pesquisa pode encontrar pontos mesmo quando sua camada está desligada.
+                chips.forEach(function (chip) {
+                    var ativa = chip.dataset.camada === item.ponto.camada;
+                    chip.setAttribute('aria-pressed', ativa ? 'true' : 'false');
+                });
+                atualizarCamadas();
+                mostrarPonto(item.id, true);
+                resultadosPesquisa.hidden = true;
+                campoPesquisa.setAttribute('aria-expanded', 'false');
+                campoPesquisa.value = item.ponto.nome;
+            });
+            resultadosPesquisa.appendChild(botao);
+        });
+
+        return encontrados;
+    }
+
+    if (campoPesquisa && resultadosPesquisa) {
+        campoPesquisa.addEventListener('input', function () {
+            desenharResultados(campoPesquisa.value);
+        });
+        campoPesquisa.addEventListener('keydown', function (evento) {
+            if (evento.key === 'Escape') {
+                resultadosPesquisa.hidden = true;
+                campoPesquisa.setAttribute('aria-expanded', 'false');
+            } else if (evento.key === 'Enter') {
+                var primeiro = resultadosPesquisa.querySelector('.mapa-pesquisa__resultado');
+                if (primeiro) {
+                    evento.preventDefault();
+                    primeiro.click();
+                }
+            }
+        });
+        document.addEventListener('click', function (evento) {
+            if (!evento.target.closest('.mapa-pesquisa')) {
+                resultadosPesquisa.hidden = true;
+                campoPesquisa.setAttribute('aria-expanded', 'false');
+            }
+        });
+    }
 
     /* ---------- Caminhos (grafo das passarelas) ---------- */
     var no = D.nos;
@@ -468,6 +565,8 @@
         verTudo();
         animarPontos();
         desenharRota();
+        // Veio da busca ou de um aviso enviado: abre já com o ponto escolhido em destaque.
+        if (D.selecionado && D.pontos[D.selecionado]) { mostrarPonto(D.selecionado, true); }
     } finally {
         // Revela o mapa mesmo se o cálculo da rota falhar.
         requestAnimationFrame(revelarMapa);

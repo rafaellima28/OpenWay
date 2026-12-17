@@ -22,6 +22,14 @@ class InicioController
 
         try {
             $pdo = conectar();
+
+            // Prévia do mapa: pontos do banco (se não houver nenhum, fica o de config/mapa.php)
+            $pontosBanco = Local::pontosDoMapa($pdo, $mapa['camadas']);
+            if ($pontosBanco !== []) {
+                // Preserva os pontos fixos da planta e acrescenta os pontos vinculados ao banco.
+                $mapa['pontos'] = array_replace($mapa['pontos'], $pontosBanco);
+            }
+
             $avisos = Aviso::vigentes($pdo);
             $atividades = $this->atividades($pdo);
         } catch (Throwable $erro) {

@@ -48,7 +48,7 @@ $imagem = BASE_URL . '/assets/img/mapa/' . $mapa['imagem'];
             </div>
 
             <div class="mapa-quadro" id="mapa-quadro" tabindex="0"
-                 aria-label="Mapa do campus. Arraste para mover. Use as setas do teclado para mover e as teclas mais e menos para aproximar. A lista de pontos abaixo traz as mesmas informações em texto.">
+                 aria-label="Mapa do campus. Arraste para mover. Use as setas do teclado para mover e as teclas mais e menos para aproximar.">
 
                 <svg id="mapa-svg" class="mapa-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 <?= $larg ?> <?= $alt ?>" role="group" aria-label="Planta do campus com pontos de acessibilidade">
                     <defs>
@@ -87,18 +87,28 @@ $imagem = BASE_URL . '/assets/img/mapa/' . $mapa['imagem'];
 <?php
     $camada = $camadas[$p['camada']];
     $oculto = $filtro !== '' && $filtro !== $p['camada'];
+    $avisos = (int) ($p['avisos'] ?? 0);
+    $situacao = Local::STATUS_RECURSO[$p['status'] ?? 'nao_verificado'][0] ?? 'Não verificado';
+    $rotuloPonto = $p['nome'] . ', ' . $camada['rotulo'] . '. ' . $situacao . '.'
+        . ($avisos > 0 ? ' ' . $avisos . ($avisos === 1 ? ' aviso de problema aberto.' : ' avisos de problema abertos.') : '');
 ?>
-                        <g class="pt<?= $oculto ? ' oculto' : '' ?>" data-ponto="<?= e((string) $id) ?>" data-camada="<?= e($p['camada']) ?>"
+                        <g class="pt<?= $oculto ? ' oculto' : '' ?><?= $avisos > 0 ? ' pt--aviso' : '' ?>" data-ponto="<?= e((string) $id) ?>" data-camada="<?= e($p['camada']) ?>"
                            data-x="<?= (int) $p['x'] ?>" data-y="<?= (int) $p['y'] ?>"
                            transform="translate(<?= (int) $p['x'] ?> <?= (int) $p['y'] ?>) scale(1.6)"
                            role="button" tabindex="0" aria-pressed="false"
-                           aria-label="<?= e($p['nome'] . ', ' . $camada['rotulo'] . '. Não verificado em campo.') ?>"
+                           aria-label="<?= e($rotuloPonto) ?>"
                            style="--cor: <?= e($camada['cor']) ?>">
                             <circle class="pt-toque" r="26"/>
                             <g class="pt-visual">
                                 <circle class="pt-aro" r="22"/>
                                 <circle class="pt-bola" r="17"/>
                                 <g class="pt-icone" transform="translate(-10 -10) scale(0.8333)"><?= $iconeInterno($camada['icone']) ?></g>
+<?php if ($avisos > 0): ?>
+                                <g class="pt-badge" aria-hidden="true">
+                                    <circle cx="17" cy="-17" r="10"/>
+                                    <text x="17" y="-12.5" text-anchor="middle"><?= $avisos > 9 ? '9+' : $avisos ?></text>
+                                </g>
+<?php endif; ?>
                             </g>
                         </g>
 <?php endforeach; ?>
@@ -118,6 +128,7 @@ $imagem = BASE_URL . '/assets/img/mapa/' . $mapa['imagem'];
                 <li><span class="leg leg--rota"></span> Caminho escolhido</li>
                 <li><span class="leg leg--passarela"></span> Passarelas cobertas e elevada</li>
                 <li><span class="leg leg--areia"></span> Piso de areia compactada</li>
+                <li><span class="leg leg--aviso"></span> Ponto com aviso de problema aberto</li>
             </ul>
 
             <p class="mapa-fonte">Fonte: <?= e($mapa['fonte']) ?> Distâncias estimadas pela escala 1:250.</p>
@@ -146,7 +157,7 @@ $imagem = BASE_URL . '/assets/img/mapa/' . $mapa['imagem'];
                 <p id="rota-resumo" class="mapa-resumo" role="status" aria-live="polite"></p>
                 <div id="rota-avisos"></div>
                 <ol id="rota-passos" class="mapa-passos"></ol>
-                <noscript><p class="mapa-vazio">Ative o JavaScript para ver o caminho passo a passo. A lista de pontos abaixo continua disponível.</p></noscript>
+                <noscript><p class="mapa-vazio">Ative o JavaScript para ver o caminho passo a passo.</p></noscript>
             </section>
 
             <section class="ini-cartao" id="ponto-detalhe" aria-labelledby="h-detalhe" aria-live="polite">
@@ -158,27 +169,6 @@ $imagem = BASE_URL . '/assets/img/mapa/' . $mapa['imagem'];
 
         </aside>
     </div>
-
-    <section class="ini-cartao" aria-labelledby="h-lista">
-        <h2 id="h-lista">Todos os pontos, em texto</h2>
-<?php foreach ($camadas as $chave => $camada): ?>
-<?php
-    $itens = array_filter($pontos, static fn(array $p): bool => $p['camada'] === $chave);
-    if ($itens === []) { continue; }
-?>
-        <h3 class="mapa-lista-titulo"><?= icone($camada['icone']) ?> <?= e($camada['rotulo']) ?></h3>
-        <ul class="mapa-lista">
-<?php foreach ($itens as $id => $p): ?>
-            <li>
-                <button class="mapa-item" type="button" data-ir="<?= e((string) $id) ?>">
-                    <strong><?= e($p['nome']) ?></strong>
-                    <small><?= e($p['local']) ?> · não verificado em campo</small>
-                </button>
-            </li>
-<?php endforeach; ?>
-        </ul>
-<?php endforeach; ?>
-    </section>
 
     <script type="application/json" id="mapa-dados"><?= $dadosJson ?></script>
 </div>

@@ -8,12 +8,12 @@ $iconePorTipo = ['bloco' => 'predio', 'sala' => 'entrada'];
     <header class="busca-topo">
         <h1 id="titulo" tabindex="-1">Resultados da busca</h1>
 
-        <label class="busca-label" for="busca-q">Buscar por bloco ou sala</label>
+        <label class="busca-label" for="busca-q">Buscar por bloco, sala ou recurso</label>
         <form class="ini-busca busca-form" data-recentes role="search" action="<?= BASE_URL ?>/index.php" method="get">
             <input type="hidden" name="pagina" value="buscar">
             <?= icone('busca') ?>
             <input id="busca-q" name="q" type="search" maxlength="60" autocomplete="off"
-                   placeholder="Buscar bloco ou sala" value="<?= e($q) ?>">
+                   placeholder="Buscar bloco, sala ou recurso (ex.: rampa)" value="<?= e($q) ?>">
             <button class="ini-btn ini-btn--primario ini-busca-btn" type="submit">Buscar</button>
         </form>
 
@@ -28,7 +28,7 @@ $iconePorTipo = ['bloco' => 'predio', 'sala' => 'entrada'];
     </header>
 
 <?php if ($q === ''): ?>
-    <p class="busca-resumo" role="status">Digite o nome de um bloco ou sala para buscar.</p>
+    <p class="busca-resumo" role="status">Digite o nome de um bloco, sala ou recurso (como rampa ou banheiro) para buscar.</p>
 
 <?php elseif ($erro): ?>
     <p class="ini-aviso ini-aviso--urgente" role="alert">
@@ -61,11 +61,12 @@ $iconePorTipo = ['bloco' => 'predio', 'sala' => 'entrada'];
 <?php
             $meta = array_filter([
                 $local['tipo'] ?? '',
-                !empty($local['bloco']) ? 'Bloco: ' . $local['bloco'] : '',
-                !empty($local['andar']) ? 'Andar: ' . $local['andar'] : '',
+                !empty($local['bloco']) ? (!empty($local['origem_mapa']) ? 'Localização: ' : 'Bloco: ') . $local['bloco'] : '',
+                !empty($local['andar']) ? 'Andar/Piso: ' . $local['andar'] : '',
             ]);
-            $iconeLocal = $iconePorTipo[strtolower((string) $local['tipo'])] ?? 'pin';
-            $listaRecursos = $recursos[(int) $local['id']] ?? [];
+            $chaveIcone = !empty($local['categoria_mapa']) ? $local['categoria_mapa'] : strtolower((string) $local['tipo']);
+            $iconeLocal = $iconePorTipo[$chaveIcone] ?? 'pin';
+            $listaRecursos = !empty($local['origem_mapa']) ? [] : ($recursos[(int) $local['id']] ?? []);
 ?>
             <li class="busca-item">
                 <div class="busca-item-topo">
@@ -79,11 +80,19 @@ $iconePorTipo = ['bloco' => 'predio', 'sala' => 'entrada'];
                     </div>
 
                     <div class="busca-botoes">
+<?php if (!empty($local['origem_mapa'])): ?>
+                        <a class="ini-btn ini-btn--primario" href="<?= e(url('local', ['ponto' => $local['ponto_chave']])) ?>">
+                            Ver ficha do local
+                            <span class="sr-only"> de <?= e($local['nome']) ?></span>
+                        </a>
+                        <a class="ini-btn ini-btn--contorno" href="<?= e(url('mapa', ['ponto' => $local['ponto_chave']])) ?>">
+<?php else: ?>
                         <a class="ini-btn ini-btn--primario" href="<?= e(url('local', ['id' => $local['id']])) ?>">
                             Ver ficha do local
                             <span class="sr-only"> de <?= e($local['nome']) ?></span>
                         </a>
                         <a class="ini-btn ini-btn--contorno" href="<?= e(url('mapa', ['local' => $local['id']])) ?>">
+<?php endif; ?>
                             Ver no mapa<span class="sr-only"> de <?= e($local['nome']) ?></span>
                         </a>
                     </div>
@@ -130,17 +139,6 @@ $iconePorTipo = ['bloco' => 'predio', 'sala' => 'entrada'];
         </ul>
 
         <aside class="busca-lateral" aria-label="Informações do campus">
-            <section class="ini-cartao" aria-labelledby="h-planta">
-                <h2 id="h-planta">Planta do campus</h2>
-                <div class="ini-mapa-previa busca-planta">
-                    <div>
-                        <?= icone('mapa') ?>
-                        <p><strong>Planta do campus em preparação</strong></p>
-                    </div>
-                </div>
-                <a class="ini-btn ini-btn--contorno" href="<?= e(URL_MAPA) ?>">Ver tudo no mapa</a>
-            </section>
-
             <section class="ini-cartao ini-contribua" aria-labelledby="h-contribua">
                 <h2 id="h-contribua">Ajude a manter o guia atualizado</h2>
                 <p>Encontrou um bebedouro quebrado ou uma rampa interditada? Avise para a equipe do campus.</p>

@@ -159,6 +159,7 @@ class ReportarController
             }
 
             $_SESSION['ocorrencia_confirmada'] = $ocorrenciaId;
+            $_SESSION['ocorrencia_recurso']    = (int) $dados['recurso_id'];
 
             unset($_SESSION['modo_visitante']);
 
@@ -252,12 +253,14 @@ class ReportarController
             exit;
         }
 
-        unset($_SESSION['ocorrencia_confirmada']);
+        $recursoId = is_int($_SESSION['ocorrencia_recurso'] ?? null) ? $_SESSION['ocorrencia_recurso'] : 0;
+
+        unset($_SESSION['ocorrencia_confirmada'], $_SESSION['ocorrencia_recurso']);
 
         $this->desenhar(
             'Aviso enviado',
             'reportar/confirmacao.php',
-            compact('ocorrenciaId'),
+            compact('ocorrenciaId', 'recursoId'),
             ['reportar.css']
         );
     }

@@ -5,6 +5,13 @@ $tipos = [
     'sala' => 'Sala',
     'area_externa' => 'Área externa',
     'portaria' => 'Portaria',
+    'entrada' => 'Entrada',
+    'banheiro' => 'Banheiros',
+    'rampa' => 'Rampa',
+    'vaga_pcd' => 'Vaga PCD',
+    'escada' => 'Escada',
+    'atencao' => 'Ponto de atenção',
+    'piso_areia' => 'Piso de areia',
 ];
 
 $tipoChave = $local['tipo'] ?? '';
@@ -16,6 +23,13 @@ $icones = [
     'sala' => 'entrada',
     'area_externa' => 'mapa',
     'portaria' => 'pin',
+    'entrada' => 'entrada',
+    'banheiro' => 'banheiro',
+    'rampa' => 'rampa',
+    'vaga_pcd' => 'vaga_pcd',
+    'escada' => 'escada',
+    'atencao' => 'alerta',
+    'piso_areia' => 'piso_areia',
 ];
 
 $iconeLocal = $icones[$tipoChave] ?? 'pin';
@@ -74,20 +88,20 @@ $iconeLocal = $icones[$tipoChave] ?? 'pin';
 
             <?php if (!empty($local['bloco'])): ?>
                 <div>
-                    <dt>Bloco</dt>
+                    <dt><?= !empty($local['origem_mapa']) ? 'Localização' : 'Bloco' ?></dt>
                     <dd><?= e($local['bloco']) ?></dd>
                 </div>
             <?php endif; ?>
 
             <?php if (!empty($local['andar'])): ?>
                 <div>
-                    <dt>Andar</dt>
+                    <dt><?= !empty($local['origem_mapa']) ? 'Piso' : 'Andar' ?></dt>
                     <dd><?= e($local['andar']) ?></dd>
                 </div>
             <?php endif; ?>
 
             <div>
-                <dt>Tipo de ambiente</dt>
+                <dt><?= !empty($local['origem_mapa']) ? 'Categoria do ponto' : 'Tipo de ambiente' ?></dt>
                 <dd><?= e($tipoLocal) ?></dd>
             </div>
 

@@ -20,8 +20,8 @@
         <form class="ini-busca" data-recentes role="search" action="<?= BASE_URL ?>/index.php" method="get">
             <input type="hidden" name="pagina" value="buscar">
             <?= icone('busca') ?>
-            <label class="sr-only" for="busca-q">Buscar bloco ou sala</label>
-            <input id="busca-q" name="q" type="search" maxlength="60" autocomplete="off" placeholder="Buscar bloco ou sala">
+            <label class="sr-only" for="busca-q">Buscar bloco, sala ou recurso</label>
+            <input id="busca-q" name="q" type="search" maxlength="60" autocomplete="off" placeholder="Buscar bloco, sala ou recurso (ex.: rampa)">
             <button class="ini-btn ini-btn--primario ini-busca-btn" type="submit">Buscar</button>
         </form>
     </header>
@@ -59,8 +59,9 @@
 <?php foreach ($mapa['pontos'] as $ponto): ?>
 <?php if (isset($ponto['x'], $ponto['y'], $mapa['camadas'][$ponto['camada']])): ?>
                         <a href="<?= e(url('mapa', ['categoria' => $ponto['camada']])) ?>">
-                            <title><?= e($ponto['nome']) ?></title>
-                            <circle cx="<?= (int) $ponto['x'] ?>" cy="<?= (int) $ponto['y'] ?>" r="30" fill="<?= e($mapa['camadas'][$ponto['camada']]['cor']) ?>" stroke="#fff" stroke-width="8"/>
+<?php $comAviso = (int) ($ponto['avisos'] ?? 0) > 0; ?>
+                            <title><?= e($ponto['nome'] . ($comAviso ? ' (com aviso de problema)' : '')) ?></title>
+                            <circle cx="<?= (int) $ponto['x'] ?>" cy="<?= (int) $ponto['y'] ?>" r="<?= $comAviso ? 36 : 30 ?>" fill="<?= e($mapa['camadas'][$ponto['camada']]['cor']) ?>" stroke="<?= $comAviso ? '#b3261e' : '#fff' ?>" stroke-width="<?= $comAviso ? 14 : 8 ?>"/>
                         </a>
 <?php endif; ?>
 <?php endforeach; ?>

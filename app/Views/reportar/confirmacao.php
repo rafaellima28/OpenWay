@@ -41,9 +41,9 @@
             a tornar o campus mais acessível para todos.
         </p>
 
-        <a href="<?= htmlspecialchars(url('mapa'), ENT_QUOTES, 'UTF-8') ?>"
+        <a href="<?= htmlspecialchars($recursoId > 0 ? url('mapa', ['ponto' => $recursoId]) : url('mapa'), ENT_QUOTES, 'UTF-8') ?>"
            class="confirmacao-aviso__botao">
-            Voltar ao mapa
+            <?= $recursoId > 0 ? 'Ver o ponto no mapa' : 'Voltar ao mapa' ?>
         </a>
 
         <a href="<?= htmlspecialchars(url('inicio'), ENT_QUOTES, 'UTF-8') ?>"

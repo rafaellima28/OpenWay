@@ -17,7 +17,20 @@ class MapaController
         $categoriasApp = require BASE_PATH . '/config/categorias.php';
 
         $camadas  = $mapa['camadas'];
-        $pontos   = $mapa['pontos'];
+        // Os pontos vêm do banco (recursos + posição dos locais). Se o banco falhar ou não tiver
+        // nenhum ponto com posição, usa os pontos de config/mapa.php para o mapa nunca ficar vazio.
+        $pontos = $mapa['pontos'];
+
+        try {
+            $doBanco = Local::pontosDoMapa(conectar(), $camadas);
+            if ($doBanco !== []) {
+                // Os pontos relacionais complementam, não substituem, os pontos fixos da planta.
+                $pontos = array_replace($pontos, $doBanco);
+            }
+        } catch (Throwable $erro) {
+            registrarErro($erro);
+        }
+
         $destinos = $mapa['destinos'];
 
         // Camada pedida pela URL (só vale se existir no mapa)
@@ -26,6 +39,23 @@ class MapaController
         $semPontos = ($filtro === '' && $categoria !== '' && isset($categoriasApp[$categoria]))
             ? (string) $categoriasApp[$categoria]['rotulo']
             : '';
+
+        // Ponto a destacar ao abrir: ?ponto=<id do recurso> ou ?local=<id do local> (vem da busca e do aviso enviado)
+        $selecionado = '';
+        $pedidoPontoRaw = is_string($_GET['ponto'] ?? null) ? $_GET['ponto'] : '';
+        $pedidoPonto = filter_var($pedidoPontoRaw, FILTER_VALIDATE_INT);
+        $pedidoLocal = filter_var($_GET['local'] ?? null, FILTER_VALIDATE_INT);
+
+        foreach ($pontos as $chavePonto => $ponto) {
+            if (
+                ($pedidoPontoRaw !== '' && (string) $chavePonto === $pedidoPontoRaw)
+                || ($pedidoPonto !== false && $pedidoPonto !== null && ($ponto['recurso_id'] ?? 0) === $pedidoPonto)
+                || ($pedidoLocal !== false && $pedidoLocal !== null && ($ponto['local_id'] ?? 0) === $pedidoLocal)
+            ) {
+                $selecionado = (string) $chavePonto;
+                break;
+            }
+        }
 
         // Origem e destino do caminho (só valem se existirem)
         $de   = $this->texto('de');
@@ -46,6 +76,8 @@ class MapaController
             'de'       => $de,
             'para'     => $para,
             'filtro'   => $filtro,
+            'selecionado' => $selecionado,
+            'status'   => array_map(static fn (array $s): string => $s[0], Local::STATUS_RECURSO),
             'urlAvisar' => url('reportar'),
         ];
         $dadosJson = json_encode(

@@ -24,32 +24,45 @@ class LocalController
         $erro = false;
         $recursosOk = true;
         $pdo = null;
+        $categorias = require BASE_PATH . '/config/categorias.php';
 
         if ($q !== '') {
+            // A planta é uma fonte de dados independente: seus pontos continuam
+            // pesquisáveis mesmo quando não há conexão com o banco relacional.
+            $mapa = require BASE_PATH . '/config/mapa.php';
+            $fixos = $tipo === '' ? Local::buscarPontosFixos($q, $mapa) : [];
+            $locais = [];
+
             try {
                 $pdo = conectar();
-                $resultados = Local::buscar($pdo, $q, $tipo);
-            }  catch (Throwable $e) {
+                $locais = Local::buscar(
+                    $pdo,
+                    $q,
+                    $tipo,
+                    30,
+                    Local::categoriasDoTermo($q, $categorias)
+                );
+            } catch (Throwable $e) {
                 registrarErro($e);
-
                 error_log(
-                    '[OpenWay - Ficha] '
+                    '[OpenWay - Busca] '
                     . $e->getMessage()
                     . ' em '
                     . $e->getFile()
                     . ':'
                     . $e->getLine()
                 );
+                $erro = $fixos === [];
+            }
 
-                  $erro = true;
-                }
+            $resultados = array_slice(array_merge($fixos, $locais), 0, 30);
 
-            if (!$erro && $resultados !== []) {
+            if ($pdo instanceof PDO && $locais !== []) {
                 try {
-                    $recursos = Local::recursosDosLocais(
-                        $pdo,
-                        array_column($resultados, 'id')
-                    );
+                    $idsLocais = array_values(array_filter(array_column($locais, 'id'), static fn ($id): bool => $id !== null));
+                    $recursos = $idsLocais !== []
+                        ? Local::recursosDosLocais($pdo, $idsLocais)
+                        : [];
                 } catch (Throwable $e) {
                     registrarErro($e);
                     $recursosOk = false;
@@ -57,7 +70,6 @@ class LocalController
             }
         }
 
-        $categorias = require BASE_PATH . '/config/categorias.php';
         $tiposFiltro = Local::TIPOS_FILTRO;
         $statusRecurso = Local::STATUS_RECURSO;
 
@@ -85,18 +97,34 @@ class LocalController
         $local = null;
         $recursos = [];
         $erro = false;
+        $pontoChave = is_string($_GET['ponto'] ?? null) ? $_GET['ponto'] : '';
+
+        if ($pontoChave !== '') {
+            $mapa = require BASE_PATH . '/config/mapa.php';
+            if (isset($mapa['pontos'][$pontoChave])) {
+                $ponto = $mapa['pontos'][$pontoChave];
+                $camada = (string) ($ponto['camada'] ?? '');
+                $local = [
+                    'id' => null,
+                    'nome' => (string) ($ponto['nome'] ?? $pontoChave),
+                    'tipo' => $camada,
+                    'bloco' => (string) ($ponto['local'] ?? ''),
+                    'andar' => (string) ($ponto['piso'] ?? ''),
+                    'descricao' => (string) ($ponto['texto'] ?? ''),
+                    'ponto_chave' => $pontoChave,
+                    'categoria_mapa' => $camada,
+                    'origem_mapa' => true,
+                ];
+            }
+        }
 
         try {
-            if ($id !== false && $id !== null && $id > 0) {
+            if ($local === null && $id !== false && $id !== null && $id > 0) {
                 $pdo = conectar();
-
                 $local = Local::buscarPorId($pdo, $id);
 
                 if ($local !== null) {
-                    $recursos = Local::recursosDoLocal(
-                        $pdo,
-                        (int) $local['id']
-                    );
+                    $recursos = Local::recursosDoLocal($pdo, (int) $local['id']);
                 }
             }
         } catch (Throwable $e) {

@@ -42,6 +42,7 @@ $arquivos = [
     'migracao_perfil_2026_12.sql',
     'seed.sql',
     'dados_teste_trajetos.sql',
+    'mapa_pontos.sql',
 ];
 
 foreach ($arquivos as $nome) {
