@@ -204,7 +204,7 @@ body.com-menu {
 }
 
 .menu-rodape {
-    margin: auto 0 0;
+    margin: 0;
     padding: 0 8px;
     font-size: 0.8rem;
     color: var(--azul-texto);
@@ -297,6 +297,13 @@ body.com-menu {
 
 .menu-conta form {
     margin: 0;
+}
+
+@media (min-width: 901px) {
+    .menu .menu-acesso,
+    .menu .menu-conta {
+        margin-top: auto;
+    }
 }
 
 /* ---------- Celular: menu vira barra inferior ---------- */
