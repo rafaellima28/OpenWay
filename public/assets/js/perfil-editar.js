@@ -268,3 +268,74 @@
         fechar();
     });
 })();
+
+(function () {
+    'use strict';
+
+    const config = {
+        relatos: 'modal-todos-relatos',
+        rotas: 'modal-todas-rotas'
+    };
+    const reduzido = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let fechando = false;
+    let modalAtivo = null;
+    let focoAnterior = null;
+
+    function abrir(tipo) {
+        const id = config[tipo];
+        const modal = id ? document.getElementById(id) : null;
+        if (!modal || typeof modal.showModal !== 'function') return;
+
+        document.querySelectorAll('dialog[open]').forEach(function (outro) {
+            if (outro !== modal) outro.close();
+        });
+
+        modalAtivo = modal;
+        focoAnterior = document.activeElement;
+        fechando = false;
+        modal.classList.remove('pf-modal--saindo');
+        modal.showModal();
+
+        const fecharBotao = modal.querySelector('[data-fechar-modal-lista]');
+        if (fecharBotao) fecharBotao.focus({ preventScroll: true });
+    }
+
+    function fechar(modal) {
+        if (!modal || fechando || !modal.open) return;
+        if (reduzido.matches) {
+            modal.close();
+            if (focoAnterior) focoAnterior.focus({ preventScroll: true });
+            modalAtivo = null;
+            return;
+        }
+
+        fechando = true;
+        modal.classList.add('pf-modal--saindo');
+        window.setTimeout(function () {
+            modal.close();
+            modal.classList.remove('pf-modal--saindo');
+            fechando = false;
+            if (focoAnterior) focoAnterior.focus({ preventScroll: true });
+            modalAtivo = null;
+        }, 180);
+    }
+
+    document.querySelectorAll('[data-abrir-modal-lista]').forEach(function (botao) {
+        botao.addEventListener('click', function () {
+            abrir(botao.getAttribute('data-abrir-modal-lista'));
+        });
+    });
+
+    document.querySelectorAll('.pf-modal--lista').forEach(function (modal) {
+        modal.querySelectorAll('[data-fechar-modal-lista]').forEach(function (botao) {
+            botao.addEventListener('click', function () { fechar(modal); });
+        });
+        modal.addEventListener('click', function (evento) {
+            if (evento.target === modal) fechar(modal);
+        });
+        modal.addEventListener('cancel', function (evento) {
+            evento.preventDefault();
+            fechar(modal);
+        });
+    });
+})();

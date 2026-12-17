@@ -612,3 +612,14 @@
 .pf-sobre__acoes { margin-top: 22px; }
 .pf-sobre__acoes .pf-modal__salvar { min-height: 54px; }
 @media (max-width: 600px) { .pf-sobre__cartao { padding: 38px 18px 22px; } .pf-sobre__conteudo { max-height: 58vh; } .pf-sobre__secao { padding: 15px; } }
+
+/* Modais "Ver todos" */
+.pf-modal--lista { width: min(760px, calc(100% - 28px)); }
+.pf-lista-modal__cartao { max-height: min(88vh, 820px); padding: 38px 42px 30px; }
+.pf-lista-modal__itens { display: grid; gap: 10px; max-height: min(55vh, 500px); overflow-y: auto; padding: 2px 5px 4px 0; }
+.pf-lista-modal__itens .pf-linha { width: 100%; min-height: 68px; padding: 13px 15px; border: 1px solid #dce6f0; border-radius: 14px; background: #fbfdff; }
+.pf-lista-modal__vazio { display: grid; justify-items: center; gap: 12px; padding: 42px 22px; border: 1px dashed #c8d8e8; border-radius: 18px; background: #f7faff; color: #173b65; text-align: center; }
+.pf-lista-modal__vazio img { object-fit: contain; opacity: .9; }
+.pf-lista-modal__vazio strong { font-size: 1.08rem; }
+.pf-lista-modal__vazio p { max-width: 420px; margin: 0; color: #687787; line-height: 1.55; }
+@media (max-width: 600px) { .pf-lista-modal__cartao { padding: 38px 18px 22px; } .pf-lista-modal__itens .pf-linha { align-items: flex-start; flex-wrap: wrap; } }

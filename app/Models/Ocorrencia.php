@@ -116,11 +116,9 @@ class Ocorrencia
     }
 
     /** Lista os relatos feitos por uma pessoa autenticada. */
-    public static function listarPorUsuario(PDO $pdo, int $usuarioId, int $limite = 5): array
+    public static function listarPorUsuario(PDO $pdo, int $usuarioId, ?int $limite = 5): array
     {
-        $limite = max(1, min(20, $limite));
-        $stmt = $pdo->prepare(
-            'SELECT
+        $sql = 'SELECT
                 o.id,
                 o.tipo_problema,
                 o.status,
@@ -131,9 +129,13 @@ class Ocorrencia
              INNER JOIN recursos r ON r.id = o.recurso_id
              INNER JOIN locais l ON l.id = r.local_id
              WHERE o.usuario_id = :usuario_id
-             ORDER BY o.created_at DESC, o.id DESC
-             LIMIT ' . $limite
-        );
+             ORDER BY o.created_at DESC, o.id DESC';
+
+        if ($limite !== null) {
+            $sql .= ' LIMIT ' . max(1, min(20, $limite));
+        }
+
+        $stmt = $pdo->prepare($sql);
         $stmt->execute([':usuario_id' => $usuarioId]);
 
         return $stmt->fetchAll();

@@ -62,7 +62,7 @@ class PerfilTelaController
             }
 
             $resumoRelatos = Ocorrencia::resumoPorUsuario($pdo, (int) $usuario['id']);
-            $relatosBanco = Ocorrencia::listarPorUsuario($pdo, (int) $usuario['id'], 5);
+            $relatosBanco = Ocorrencia::listarPorUsuario($pdo, (int) $usuario['id'], null);
         } catch (Throwable $erro) {
             registrarErro($erro);
             http_response_code(500);
@@ -112,6 +112,7 @@ class PerfilTelaController
                 ['rotulo' => 'Contribuições', 'valor' => $resumoRelatos['total'], 'icone' => 'contribuicoes.svg'],
             ],
             'relatos' => $relatos,
+            'relatos_recentes' => array_slice($relatos, 0, 5),
             // O projeto ainda não possui tabela/funcionalidade para salvar rotas favoritas.
             'rotas' => [],
         ];

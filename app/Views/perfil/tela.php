@@ -133,12 +133,12 @@ $iniciais = mb_strtoupper(
                         <img src="<?= e($img) ?>relatos.svg" width="28" height="28" alt="">
                         Seus relatos
                     </h2>
-                    <button class="pf-ver-todos" type="button">Ver todos <?= icone('chevron') ?></button>
+                    <button class="pf-ver-todos" type="button" data-abrir-modal-lista="relatos" aria-haspopup="dialog" aria-controls="modal-todos-relatos">Ver todos <?= icone('chevron') ?></button>
                 </div>
 
                 <ul class="pf-linhas">
-<?php if ($perfil['relatos']): ?>
-<?php foreach ($perfil['relatos'] as $relato): ?>
+<?php if ($perfil['relatos_recentes']): ?>
+<?php foreach ($perfil['relatos_recentes'] as $relato): ?>
                     <li>
                         <div class="pf-linha">
                             <img src="<?= e($img) ?>pin.svg" width="24" height="24" alt="">
@@ -162,7 +162,7 @@ $iniciais = mb_strtoupper(
                         <img src="<?= e($img) ?>rotas-favoritas.svg" width="26" height="26" alt="">
                         Rotas favoritas
                     </h2>
-                    <button class="pf-ver-todos" type="button">Ver todos <?= icone('chevron') ?></button>
+                    <button class="pf-ver-todos" type="button" data-abrir-modal-lista="rotas" aria-haspopup="dialog" aria-controls="modal-todas-rotas">Ver todos <?= icone('chevron') ?></button>
                 </div>
 
                 <ul class="pf-linhas">
@@ -333,5 +333,65 @@ $iniciais = mb_strtoupper(
     </div>
 </dialog>
 
-<script src="<?= e(BASE_URL) ?>/assets/js/perfil-editar.js?v=6" defer></script>
+<dialog class="pf-modal pf-modal--lista" id="modal-todos-relatos" aria-labelledby="modal-todos-relatos-titulo">
+    <div class="pf-modal__cartao pf-lista-modal__cartao">
+        <button class="pf-modal__fechar" type="button" aria-label="Fechar" data-fechar-modal-lista>×</button>
+        <header class="pf-modal__cabecalho">
+            <h2 id="modal-todos-relatos-titulo">Seus relatos</h2>
+            <p>Acompanhe os problemas que você comunicou no campus.</p>
+        </header>
+        <?php if (!empty($perfil['relatos'])): ?>
+        <ul class="pf-linhas pf-lista-modal__itens">
+            <?php foreach ($perfil['relatos'] as $relato): ?>
+            <li>
+                <div class="pf-linha">
+                    <img src="<?= e($img) ?>pin.svg" width="24" height="24" alt="">
+                    <span class="pf-linha__texto">
+                        <strong><?= e($relato['titulo']) ?></strong>
+                        <small><?= e($relato['local']) ?></small>
+                    </span>
+                    <span class="pf-situacao pf-situacao--<?= e($relato['tom']) ?>"><?= e($relato['situacao']) ?></span>
+                </div>
+            </li>
+            <?php endforeach; ?>
+        </ul>
+        <?php else: ?>
+        <div class="pf-lista-modal__vazio" role="status">
+            <img src="<?= e($img) ?>relatos.svg" width="42" height="42" alt="">
+            <strong>Você ainda não registrou nenhum relato.</strong>
+            <p>Quando você comunicar um problema no campus, ele aparecerá aqui.</p>
+        </div>
+        <?php endif; ?>
+        <div class="pf-modal__acoes"><button class="pf-modal__salvar" type="button" data-fechar-modal-lista>Fechar</button></div>
+    </div>
+</dialog>
+
+<dialog class="pf-modal pf-modal--lista" id="modal-todas-rotas" aria-labelledby="modal-todas-rotas-titulo">
+    <div class="pf-modal__cartao pf-lista-modal__cartao">
+        <button class="pf-modal__fechar" type="button" aria-label="Fechar" data-fechar-modal-lista>×</button>
+        <header class="pf-modal__cabecalho">
+            <h2 id="modal-todas-rotas-titulo">Rotas favoritas</h2>
+            <p>Consulte os trajetos que você salvou para acessar rapidamente.</p>
+        </header>
+        <?php if (!empty($perfil['rotas'])): ?>
+        <ul class="pf-linhas pf-lista-modal__itens">
+            <?php foreach ($perfil['rotas'] as $rota): ?>
+            <li><div class="pf-linha">
+                <img src="<?= e($img) ?>pin.svg" width="24" height="24" alt="">
+                <span class="pf-linha__texto"><strong><?= e($rota['origem']) ?> → <?= e($rota['destino']) ?></strong><small><?= e($rota['detalhe']) ?></small></span>
+            </div></li>
+            <?php endforeach; ?>
+        </ul>
+        <?php else: ?>
+        <div class="pf-lista-modal__vazio" role="status">
+            <img src="<?= e($img) ?>rotas-favoritas.svg" width="42" height="42" alt="">
+            <strong>Você ainda não salvou nenhuma rota favorita.</strong>
+            <p>Quando você favoritar um trajeto, ele ficará disponível nesta seção.</p>
+        </div>
+        <?php endif; ?>
+        <div class="pf-modal__acoes"><button class="pf-modal__salvar" type="button" data-fechar-modal-lista>Fechar</button></div>
+    </div>
+</dialog>
+
+<script src="<?= e(BASE_URL) ?>/assets/js/perfil-editar.js?v=7" defer></script>
 
